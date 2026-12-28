@@ -1,14 +1,14 @@
 {
   "title": "La niña que cayó 3.000 metros desde un avión",
   "subtitle": "El milagro real de Juliane Koepcke (1971)",
-  "voice": "es-MX-JorgeNeural",
-  "rate": "+8%",
+  "voice": "es-CO-GonzaloNeural",
+  "rate": "+12%",
   "pitch": "+0Hz",
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "leadInSeconds": 0.15,
-  "tailOutSeconds": 0.7,
+  "leadInSeconds": 0.0,
+  "tailOutSeconds": 0.25,
   "backgroundMusic": {
     "src": "music/bg.mp3",
     "volume": 0.12,

@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Generate Spanish voiceover MP3 via Edge TTS and export scene + word timings.
 
+Synthesizes the entire script in ONE continuous Edge TTS request so prosody
+stays fluid with zero artificial pauses between scenes, trims long leading/
+trailing silences with ffmpeg (when available), and shifts WordBoundary
+timestamps accurately to match.
+
 Outputs:
   - public/audio/narration.mp3
   - src/data/timing.json
 
 Usage:
   python3 scripts/generate_audio.py
-  python3 scripts/generate_audio.py --script scripts/script.json --voice es-MX-JorgeNeural
+  python3 scripts/generate_audio.py --script scripts/script.json --voice es-VE-SebastianNeural
 """
 
 from __future__ import annotations
@@ -17,7 +22,10 @@ import asyncio
 import json
 import math
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +33,11 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SCRIPT = ROOT / "scripts" / "script.json"
 DEFAULT_AUDIO_OUT = ROOT / "public" / "audio" / "narration.mp3"
 DEFAULT_TIMING_OUT = ROOT / "src" / "data" / "timing.json"
+
+DEFAULT_VOICE = "es-CO-GonzaloNeural"
+DEFAULT_RATE = "+12%"
+DEFAULT_LEAD_KEEP_SEC = 0.03
+DEFAULT_TAIL_KEEP_SEC = 0.22
 
 TICKS_PER_SECOND = 10_000_000  # Edge TTS offset/duration unit (100 ns)
 
@@ -186,8 +199,8 @@ def build_aligned_words(
             aligned_words.extend(sw)
 
         start_sec = 0.0 if idx == 0 else round(prev_end, 4)
-        # Close tiny pauses smoothly into the next scene boundary
-        end_sec = round(max(start_sec + 0.8, raw_end), 4)
+        # Keep tight natural boundaries without forcing artificial 0.8s extensions
+        end_sec = round(max(start_sec + 0.25, raw_end), 4)
         if idx == len(script_scenes) - 1:
             end_sec = round(max(end_sec, total_duration_sec), 4)
         scene_timings.append(
@@ -218,20 +231,27 @@ def build_aligned_words(
         )
         prev_end = end_sec
 
-    # Snap each scene's endSec halfway into the gap before the next scene's first word
+    # Snap each scene boundary tightly to the next scene's first spoken word
+    # (or midpoint when the natural breath gap is very short <= 0.12s).
     for idx in range(len(scene_timings) - 1):
         curr_id = scene_timings[idx]["id"]
         next_id = scene_timings[idx + 1]["id"]
         curr_words = words_by_scene.get(curr_id, [])
         next_words = words_by_scene.get(next_id, [])
         if curr_words and next_words:
-            gap_mid = (curr_words[-1]["endSec"] + next_words[0]["startSec"]) / 2.0
-            gap_mid = max(scene_timings[idx]["startSec"] + 0.8, gap_mid)
-            scene_timings[idx]["endSec"] = round(gap_mid, 4)
+            prev_word_end = curr_words[-1]["endSec"]
+            next_word_start = next_words[0]["startSec"]
+            gap = next_word_start - prev_word_end
+            if gap <= 0.12:
+                boundary = (prev_word_end + next_word_start) / 2.0
+            else:
+                boundary = max(prev_word_end, next_word_start - 0.04)
+            boundary = max(scene_timings[idx]["startSec"] + 0.25, boundary)
+            scene_timings[idx]["endSec"] = round(boundary, 4)
             scene_timings[idx]["durationSec"] = round(
                 scene_timings[idx]["endSec"] - scene_timings[idx]["startSec"], 4
             )
-            scene_timings[idx + 1]["startSec"] = round(gap_mid, 4)
+            scene_timings[idx + 1]["startSec"] = round(boundary, 4)
             scene_timings[idx + 1]["durationSec"] = round(
                 scene_timings[idx + 1]["endSec"] - scene_timings[idx + 1]["startSec"], 4
             )
@@ -282,6 +302,120 @@ def resolve_optional_audio(
     return background_music, resolved_sfx
 
 
+def build_continuous_paragraph(scenes: list[dict[str, Any]]) -> str:
+    """Join all scenes into one clean paragraph without artificial line breaks or double spaces."""
+    parts = [re.sub(r"\s+", " ", scene["text"].strip()) for scene in scenes if scene.get("text", "").strip()]
+    return " ".join(parts)
+
+
+def probe_audio_duration(audio_path: Path) -> float | None:
+    """Return actual audio duration in seconds via ffprobe if available."""
+    ffprobe_bin = shutil.which("ffprobe")
+    if not ffprobe_bin:
+        return None
+    try:
+        result = subprocess.run(
+            [
+                ffprobe_bin,
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "default=noprint_wrappers=1:nokey=1",
+                str(audio_path),
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        value = float(result.stdout.strip())
+        return value if value > 0 else None
+    except (subprocess.SubprocessError, ValueError):
+        return None
+
+
+def trim_edge_silence(
+    audio_path: Path,
+    raw_boundaries: list[dict[str, Any]],
+    lead_keep_sec: float,
+    tail_keep_sec: float,
+) -> tuple[float, float | None]:
+    """Trim unnecessary leading/trailing silence using WordBoundary times and ffmpeg.
+
+    Internal prosody is preserved untouched so WordBoundary sync never drifts.
+    Returns (trimmed_leading_sec, new_duration_sec_or_None).
+    """
+    if not raw_boundaries:
+        return 0.0, probe_audio_duration(audio_path)
+
+    first_word_start = raw_boundaries[0]["startSec"]
+    last_word_end = raw_boundaries[-1]["endSec"]
+    raw_duration = probe_audio_duration(audio_path)
+
+    trim_start = max(0.0, first_word_start - lead_keep_sec)
+    keep_end = last_word_end + tail_keep_sec
+    if raw_duration is not None:
+        keep_end = min(keep_end, raw_duration)
+
+    needs_lead_trim = trim_start > 0.02
+    needs_tail_trim = raw_duration is not None and (raw_duration - keep_end) > 0.08
+    if not needs_lead_trim and not needs_tail_trim:
+        return 0.0, raw_duration
+
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        print("WARN: ffmpeg not found; skipping MP3 leading/trailing silence trim.", file=sys.stderr)
+        return 0.0, raw_duration
+
+    keep_duration = max(0.5, keep_end - trim_start)
+    try:
+        with tempfile.NamedTemporaryFile(
+            suffix=".mp3",
+            dir=str(audio_path.parent),
+            delete=False,
+        ) as tmp_file:
+            tmp_path = Path(tmp_file.name)
+
+        subprocess.run(
+            [
+                ffmpeg_bin,
+                "-y",
+                "-loglevel",
+                "error",
+                "-ss",
+                f"{trim_start:.4f}",
+                "-i",
+                str(audio_path),
+                "-t",
+                f"{keep_duration:.4f}",
+                "-vn",
+                "-c:a",
+                "libmp3lame",
+                "-b:a",
+                "128k",
+                str(tmp_path),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        tmp_path.replace(audio_path)
+    except subprocess.SubprocessError as exc:
+        print(f"WARN: ffmpeg silence trim failed ({exc}); keeping raw MP3.", file=sys.stderr)
+        if "tmp_path" in locals() and tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+        return 0.0, raw_duration
+
+    # Shift every WordBoundary timestamp by the exact leading trim amount
+    for item in raw_boundaries:
+        item["startSec"] = round(max(0.0, item["startSec"] - trim_start), 4)
+        item["endSec"] = round(max(item["startSec"] + 0.04, item["endSec"] - trim_start), 4)
+
+    new_duration = probe_audio_duration(audio_path) or round(keep_duration, 4)
+    return round(trim_start, 4), round(new_duration, 4)
+
+
 async def synthesize(
     script_data: dict[str, Any],
     voice: str,
@@ -294,11 +428,13 @@ async def synthesize(
     if not scenes:
         raise ValueError("scripts/script.json must contain at least one scene")
 
-    full_text = " ".join(scene["text"].strip() for scene in scenes)
+    # Single continuous paragraph -> single Edge TTS call for natural fluid prosody
+    full_text = build_continuous_paragraph(scenes)
     fps = int(script_data.get("fps", 30))
     width = int(script_data.get("width", 1080))
     height = int(script_data.get("height", 1920))
-    tail_out = float(script_data.get("tailOutSeconds", 0.7))
+    lead_keep = max(0.0, float(script_data.get("leadInSeconds", DEFAULT_LEAD_KEEP_SEC)))
+    tail_out = max(0.05, float(script_data.get("tailOutSeconds", DEFAULT_TAIL_KEEP_SEC)))
 
     audio_out.parent.mkdir(parents=True, exist_ok=True)
     timing_out.parent.mkdir(parents=True, exist_ok=True)
@@ -353,10 +489,30 @@ async def synthesize(
 
     audio_out.write_bytes(bytes(audio_bytes))
 
-    # Determine total duration using word boundary end (plus tail) or estimated fallback
+    # Trim long leading/trailing silences while shifting timestamps identically
+    trimmed_lead_sec, probed_duration_sec = trim_edge_silence(
+        audio_out,
+        raw_boundaries,
+        lead_keep_sec=max(lead_keep, DEFAULT_LEAD_KEEP_SEC),
+        tail_keep_sec=tail_out,
+    )
+    if trimmed_lead_sec > 0:
+        print(f"Trimmed {trimmed_lead_sec:.3f}s leading silence (timestamps shifted).")
+
     estimated_duration = sum(float(s.get("durationInSeconds", 3.5)) for s in scenes)
-    audio_duration_sec = last_audio_end if last_audio_end > 1.0 else estimated_duration
-    total_duration_sec = round(audio_duration_sec + tail_out, 4)
+    if raw_boundaries:
+        speech_end_sec = raw_boundaries[-1]["endSec"]
+    else:
+        speech_end_sec = max(0.0, last_audio_end - trimmed_lead_sec)
+
+    if probed_duration_sec is not None and probed_duration_sec > 0.5:
+        audio_duration_sec = probed_duration_sec
+    elif speech_end_sec > 1.0:
+        audio_duration_sec = speech_end_sec
+    else:
+        audio_duration_sec = estimated_duration
+
+    total_duration_sec = round(max(audio_duration_sec, speech_end_sec + tail_out), 4)
 
     scene_timings, aligned_words = build_aligned_words(
         scenes, raw_boundaries, audio_duration_sec
@@ -408,7 +564,7 @@ def build_estimated_timing(
     fps = int(script_data.get("fps", 30))
     width = int(script_data.get("width", 1080))
     height = int(script_data.get("height", 1920))
-    tail_out = float(script_data.get("tailOutSeconds", 0.7))
+    tail_out = max(0.05, float(script_data.get("tailOutSeconds", DEFAULT_TAIL_KEEP_SEC)))
 
     timing_out.parent.mkdir(parents=True, exist_ok=True)
     scene_timings: list[dict[str, Any]] = []
@@ -447,7 +603,7 @@ def build_estimated_timing(
         )
         words.extend(
             allocate_missing_scene_words(
-                split_display_words(scene["text"]), start_sec, max(start_sec + 0.3, end_sec - 0.12), scene["id"]
+                split_display_words(scene["text"]), start_sec, max(start_sec + 0.25, end_sec - 0.05), scene["id"]
             )
         )
         cursor = end_sec
@@ -490,8 +646,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--script", type=Path, default=DEFAULT_SCRIPT, help="Path to script JSON file.")
     parser.add_argument("--audio-out", type=Path, default=DEFAULT_AUDIO_OUT, help="Output MP3 path.")
     parser.add_argument("--timing-out", type=Path, default=DEFAULT_TIMING_OUT, help="Output timing JSON path.")
-    parser.add_argument("--voice", type=str, default=None, help="Override Edge TTS voice name.")
-    parser.add_argument("--rate", type=str, default=None, help="Override Edge TTS speech rate (e.g. +8%).")
+    parser.add_argument("--voice", type=str, default=None, help=f"Override Edge TTS voice name (default: {DEFAULT_VOICE}).")
+    parser.add_argument("--rate", type=str, default=None, help=f"Override Edge TTS speech rate (default: {DEFAULT_RATE}).")
     parser.add_argument("--pitch", type=str, default=None, help="Override Edge TTS pitch (e.g. +0Hz).")
     parser.add_argument(
         "--estimate-only",
@@ -508,8 +664,8 @@ def main() -> int:
         return 1
 
     script_data = json.loads(args.script.read_text(encoding="utf-8"))
-    voice = args.voice or script_data.get("voice", "es-MX-JorgeNeural")
-    rate = args.rate or script_data.get("rate", "+8%")
+    voice = args.voice or script_data.get("voice", DEFAULT_VOICE)
+    rate = args.rate or script_data.get("rate", DEFAULT_RATE)
     pitch = args.pitch or script_data.get("pitch", "+0Hz")
 
     if args.estimate_only:
