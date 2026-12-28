@@ -81,6 +81,21 @@ export interface TimingData {
   audioFile: string;
   hasAudio: boolean;
   loopSeamless?: boolean;
+  audioProcessing?: {
+    leadTrimmedSec: number;
+    leadKeepSec: number;
+    tailKeepSec: number;
+    internalSilence?: {
+      method: string;
+      detectedCount?: number;
+      shortenedCount?: number;
+      removedSec?: number;
+      thresholdDb?: number;
+      minSilenceSec?: number;
+      keepSilenceSec?: number;
+      newDurationSec?: number | null;
+    };
+  };
   sfx: ResolvedSfxCue[];
   fps: number;
   width: number;
