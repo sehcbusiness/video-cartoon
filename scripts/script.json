@@ -1,6 +1,6 @@
 {
-  "title": "El robo de Lufthansa (JFK, 1978)",
-  "subtitle": "Seis millones de dólares desaparecieron sin disparar un tiro",
+  "title": "La fuga de Alcatraz (1962)",
+  "subtitle": "Tres reclusos burlaron la prisión más segura del mundo",
   "voice": "es-MX-JorgeNeural",
   "rate": "+12%",
   "pitch": "+0Hz",
@@ -12,11 +12,11 @@
   "loopSeamless": true,
   "scenes": [
     {
-      "id": "scene-01-hook-airport-clock",
+      "id": "scene-01-hook-alcatraz-cell",
       "sceneType": "airport_clock",
       "chapter": "GANCHO",
-      "text": "A las cuatro de la mañana, seis millones de dólares en efectivo ya no están en el aeropuerto,",
-      "badge": "04:00 AM · JFK",
+      "text": "En la madrugada del doce de junio de mil novecientos sesenta y dos, un guardia alumbró una celda y descubrió que tres reclusos ya no estaban,",
+      "badge": "JUN 1962 · ALCATRAZ",
       "badgeColor": "red",
       "highlightColor": "yellow",
       "cameraMood": "impact",
@@ -29,39 +29,39 @@
         },
         {
           "file": "tick.mp3",
-          "offsetSec": 0.55,
+          "offsetSec": 0.65,
           "volume": 0.18,
-          "event": "clock_tick_1"
+          "event": "cell_tick_1"
         },
         {
           "file": "tick.mp3",
-          "offsetSec": 1.35,
+          "offsetSec": 1.5,
           "volume": 0.18,
-          "event": "clock_tick_2"
+          "event": "cell_tick_2"
         },
         {
           "file": "clock_chime.mp3",
-          "offsetSec": 2.4,
-          "volume": 0.2,
-          "event": "four_am_chime"
+          "offsetSec": 2.6,
+          "volume": 0.18,
+          "event": "night_chime"
         }
       ],
-      "durationInSeconds": 5.5,
+      "durationInSeconds": 5.6,
       "camera": {
         "zoomFrom": 1.0,
         "zoomTo": 1.32,
         "panXFrom": 0,
         "panXTo": 0,
         "panYFrom": -10,
-        "panYTo": 115
+        "panYTo": 110
       }
     },
     {
-      "id": "scene-02-hook-phone-call",
+      "id": "scene-02-hook-alarm-call",
       "sceneType": "phone_call",
       "chapter": "GANCHO",
-      "text": "y todo empezó por una llamada a las tres en punto,",
-      "badge": "03:00 AM · LLAMADA",
+      "text": "sobre las camas dormían cabezas falsas hechas con jabón, papel y cabello real,",
+      "badge": "CABEZAS FALSAS",
       "badgeColor": "yellow",
       "highlightColor": "red",
       "cameraMood": "tension",
@@ -74,27 +74,27 @@
         },
         {
           "file": "phone_ring.mp3",
-          "offsetSec": 0.25,
-          "volume": 0.26,
-          "event": "rotary_ring"
+          "offsetSec": 0.3,
+          "volume": 0.22,
+          "event": "alert_signal"
         }
       ],
-      "durationInSeconds": 3.8,
+      "durationInSeconds": 4.2,
       "camera": {
         "zoomFrom": 1.04,
-        "zoomTo": 1.3,
-        "panXFrom": -30,
-        "panXTo": 0,
-        "panYFrom": -35,
-        "panYTo": 75
+        "zoomTo": 1.28,
+        "panXFrom": -25,
+        "panXTo": 10,
+        "panYFrom": -30,
+        "panYTo": 70
       }
     },
     {
-      "id": "scene-03-vault-blueprint",
+      "id": "scene-03-island-blueprint",
       "sceneType": "vault_blueprint",
-      "chapter": "EL OBJETIVO",
-      "text": "en diciembre de mil novecientos setenta y ocho, el edificio doscientos sesenta y uno de Lufthansa guardaba fortunas recién llegadas de Alemania,",
-      "badge": "DIC 1978 · EDIF. 261",
+      "chapter": "LA ISLA",
+      "text": "rodeada por las aguas heladas de la bahía de San Francisco, la roca parecía imposible de escapar,",
+      "badge": "BAHÍA HELADA",
       "badgeColor": "blue",
       "highlightColor": "yellow",
       "cameraMood": "noir",
@@ -103,37 +103,37 @@
           "file": "whoosh.mp3",
           "offsetSec": 0.0,
           "volume": 0.18,
-          "event": "blueprint_in"
+          "event": "map_in"
         },
         {
           "file": "paper.mp3",
-          "offsetSec": 0.45,
+          "offsetSec": 0.5,
           "volume": 0.22,
-          "event": "blueprint_unfold"
+          "event": "map_unfold"
         },
         {
           "file": "pop.mp3",
-          "offsetSec": 2.2,
+          "offsetSec": 2.4,
           "volume": 0.16,
-          "event": "target_pin"
+          "event": "pin_island"
         }
       ],
-      "durationInSeconds": 7.4,
+      "durationInSeconds": 5.4,
       "camera": {
         "zoomFrom": 1.04,
-        "zoomTo": 1.32,
-        "panXFrom": 75,
-        "panXTo": -105,
-        "panYFrom": 80,
-        "panYTo": 50
+        "zoomTo": 1.3,
+        "panXFrom": 70,
+        "panXTo": -95,
+        "panYFrom": 75,
+        "panYTo": 45
       }
     },
     {
-      "id": "scene-04-crew-planning",
+      "id": "scene-04-morris-and-anglins",
       "sceneType": "crew_planning",
       "chapter": "EL PLAN",
-      "text": "Jimmy Burke y Tommy DeSimone armaron el golpe dentro de Nueva York desde un bar escondido,",
-      "badge": "BURKE & DESIMONE",
+      "text": "Frank Morris y los hermanos John y Clarence Anglin estudiaron cada rincón durante meses,",
+      "badge": "MORRIS & ANGLIN",
       "badgeColor": "red",
       "highlightColor": "yellow",
       "cameraMood": "noir",
@@ -146,33 +146,33 @@
         },
         {
           "file": "impact.mp3",
-          "offsetSec": 1.5,
-          "volume": 0.19,
-          "event": "table_slam"
+          "offsetSec": 1.4,
+          "volume": 0.18,
+          "event": "plan_hit"
         },
         {
           "file": "pop.mp3",
-          "offsetSec": 3.2,
+          "offsetSec": 3.0,
           "volume": 0.14,
-          "event": "name_tag"
+          "event": "crew_tag"
         }
       ],
-      "durationInSeconds": 5.8,
+      "durationInSeconds": 5.0,
       "camera": {
         "zoomFrom": 1.06,
         "zoomTo": 1.24,
-        "panXFrom": 65,
-        "panXTo": -45,
+        "panXFrom": 60,
+        "panXTo": -40,
         "panYFrom": 15,
         "panYTo": 55
       }
     },
     {
-      "id": "scene-05-inside-man",
+      "id": "scene-05-cell-vent",
       "sceneType": "inside_man",
-      "chapter": "LOS CÓMPLICES",
-      "text": "usaron empleados que conocían cada turno, cada clave y cada movimiento de las bóvedas,",
-      "badge": "CÓMPLICE INTERNO",
+      "chapter": "LA EXCAVACIÓN",
+      "text": "aprovechando la hora del ruido, rasparon el concreto húmedo alrededor de las rejillas de ventilación,",
+      "badge": "REJILLA DE AIRE",
       "badgeColor": "emerald",
       "highlightColor": "emerald",
       "cameraMood": "tension",
@@ -185,33 +185,33 @@
         },
         {
           "file": "lock.mp3",
-          "offsetSec": 1.6,
+          "offsetSec": 1.5,
           "volume": 0.22,
-          "event": "keycard_click"
+          "event": "vent_loosen"
         },
         {
           "file": "tick.mp3",
-          "offsetSec": 3.4,
-          "volume": 0.15,
-          "event": "shift_tick"
+          "offsetSec": 3.2,
+          "volume": 0.16,
+          "event": "scrape_tick"
         }
       ],
-      "durationInSeconds": 5.4,
+      "durationInSeconds": 5.2,
       "camera": {
         "zoomFrom": 1.02,
         "zoomTo": 1.28,
-        "panXFrom": 70,
-        "panXTo": -85,
+        "panXFrom": 65,
+        "panXTo": -80,
         "panYFrom": 10,
         "panYTo": 65
       }
     },
     {
-      "id": "scene-06-cargo-truck",
+      "id": "scene-06-spoons-and-tools",
       "sceneType": "cargo_truck",
-      "chapter": "EL GOLPE",
-      "text": "esa madrugada helada, una camioneta negra cruzó la zona de carga sin levantar sospechas,",
-      "badge": "03:12 AM · ACCESO",
+      "chapter": "HERRAMIENTAS",
+      "text": "usaron cucharas del comedor y un motor improvisado con una aspiradora para avanzar sin ser oídos,",
+      "badge": "CUCHARAS Y MOTOR",
       "badgeColor": "blue",
       "highlightColor": "yellow",
       "cameraMood": "tension",
@@ -224,33 +224,33 @@
         },
         {
           "file": "car.mp3",
-          "offsetSec": 0.35,
-          "volume": 0.22,
-          "event": "van_approach"
+          "offsetSec": 0.5,
+          "volume": 0.2,
+          "event": "motor_hum"
         },
         {
           "file": "door.mp3",
-          "offsetSec": 3.8,
-          "volume": 0.2,
-          "event": "van_door"
+          "offsetSec": 3.4,
+          "volume": 0.18,
+          "event": "cover_close"
         }
       ],
       "durationInSeconds": 5.4,
       "camera": {
         "zoomFrom": 1.08,
-        "zoomTo": 1.24,
-        "panXFrom": 90,
-        "panXTo": -75,
+        "zoomTo": 1.25,
+        "panXFrom": 80,
+        "panXTo": -70,
         "panYFrom": 10,
         "panYTo": 45
       }
     },
     {
-      "id": "scene-07-masked-breach",
+      "id": "scene-07-utility-corridor",
       "sceneType": "masked_breach",
-      "chapter": "EL GOLPE",
-      "text": "hombres enmascarados entraron en silencio aprovechando el cambio de guardia en la bodega,",
-      "badge": "ENTRADA SILENCIOSA",
+      "chapter": "EL PASILLO OCULTO",
+      "text": "detrás de los muros encontraron un pasillo estrecho con tuberías que subía hacia la parte superior,",
+      "badge": "PASILLO TÉCNICO",
       "badgeColor": "red",
       "highlightColor": "red",
       "cameraMood": "tension",
@@ -263,18 +263,18 @@
         },
         {
           "file": "footsteps.mp3",
-          "offsetSec": 0.4,
+          "offsetSec": 0.45,
           "volume": 0.22,
-          "event": "sneak_steps"
+          "event": "corridor_steps"
         },
         {
           "file": "door.mp3",
-          "offsetSec": 2.9,
-          "volume": 0.22,
-          "event": "bay_door_open"
+          "offsetSec": 2.8,
+          "volume": 0.2,
+          "event": "hatch_open"
         }
       ],
-      "durationInSeconds": 5.2,
+      "durationInSeconds": 5.0,
       "camera": {
         "zoomFrom": 1.02,
         "zoomTo": 1.26,
@@ -285,11 +285,11 @@
       }
     },
     {
-      "id": "scene-08-vault-doors",
+      "id": "scene-08-raincoat-raft",
       "sceneType": "vault_doors",
-      "chapter": "LA BÓVEDA",
-      "text": "sin disparar un solo tiro dentro del edificio, abrieron la puerta blindada con el código exacto,",
-      "badge": "0 DISPAROS",
+      "chapter": "LA BALSA",
+      "text": "reunieron más de cincuenta impermeables de lluvia para coser y sellar una balsa inflable,",
+      "badge": "50+ IMPERMEABLES",
       "badgeColor": "emerald",
       "highlightColor": "emerald",
       "cameraMood": "impact",
@@ -298,37 +298,37 @@
           "file": "riser.mp3",
           "offsetSec": 0.2,
           "volume": 0.18,
-          "event": "vault_tension"
+          "event": "raft_riser"
         },
         {
           "file": "lock.mp3",
-          "offsetSec": 2.5,
-          "volume": 0.26,
-          "event": "vault_unlock"
+          "offsetSec": 2.4,
+          "volume": 0.22,
+          "event": "seal_click"
         },
         {
           "file": "impact.mp3",
-          "offsetSec": 3.4,
-          "volume": 0.22,
-          "event": "vault_swing"
+          "offsetSec": 3.3,
+          "volume": 0.2,
+          "event": "raft_ready"
         }
       ],
-      "durationInSeconds": 5.8,
+      "durationInSeconds": 5.2,
       "camera": {
         "zoomFrom": 1.02,
-        "zoomTo": 1.36,
+        "zoomTo": 1.34,
         "panXFrom": 10,
         "panXTo": 0,
         "panYFrom": 10,
-        "panYTo": 105
+        "panYTo": 95
       }
     },
     {
-      "id": "scene-09-guards-tied",
+      "id": "scene-09-decoy-heads",
       "sceneType": "guards_tied",
-      "chapter": "LA BÓVEDA",
-      "text": "mientras los guardias quedaban atados en el suelo frío, cada segundo pesaba como plomo,",
-      "badge": "GUARDIAS REDUCIDOS",
+      "chapter": "EL ENGAÑO",
+      "text": "dejaron maniquíes bajo las sábanas para engañar el conteo nocturno mientras avanzaban en silencio,",
+      "badge": "CONTEO BURLADO",
       "badgeColor": "red",
       "highlightColor": "yellow",
       "cameraMood": "tension",
@@ -343,31 +343,31 @@
           "file": "heartbeat.mp3",
           "offsetSec": 0.6,
           "volume": 0.24,
-          "event": "tension_pulse_1"
+          "event": "pulse_1"
         },
         {
           "file": "heartbeat.mp3",
-          "offsetSec": 2.4,
+          "offsetSec": 2.3,
           "volume": 0.24,
-          "event": "tension_pulse_2"
+          "event": "pulse_2"
         }
       ],
-      "durationInSeconds": 5.4,
+      "durationInSeconds": 5.0,
       "camera": {
         "zoomFrom": 1.18,
         "zoomTo": 1.04,
-        "panXFrom": -55,
+        "panXFrom": -50,
         "panXTo": 45,
-        "panYFrom": 45,
+        "panYFrom": 40,
         "panYTo": -10
       }
     },
     {
-      "id": "scene-10-cash-stacks",
+      "id": "scene-10-roof-and-shore",
       "sceneType": "cash_stacks",
-      "chapter": "EL BOTÍN",
-      "text": "sacaron docenas de cajas llenas de billetes sin rastrear, listas para perderse en la noche,",
-      "badge": "$6.000.000 EFECTIVO",
+      "chapter": "LA NOCHE DEL ESCAPE",
+      "text": "treparon hasta el techo, bajaron por una tubería exterior y llegaron a la orilla rocosa,",
+      "badge": "RUMBO AL AGUA",
       "badgeColor": "emerald",
       "highlightColor": "emerald",
       "cameraMood": "impact",
@@ -380,33 +380,33 @@
         },
         {
           "file": "cash.mp3",
-          "offsetSec": 0.45,
-          "volume": 0.24,
-          "event": "bills_count"
+          "offsetSec": 0.6,
+          "volume": 0.2,
+          "event": "gear_rustle"
         },
         {
           "file": "impact.mp3",
-          "offsetSec": 2.8,
+          "offsetSec": 2.7,
           "volume": 0.2,
-          "event": "crate_drop"
+          "event": "shore_step"
         }
       ],
-      "durationInSeconds": 5.4,
+      "durationInSeconds": 5.0,
       "camera": {
         "zoomFrom": 1.04,
         "zoomTo": 1.28,
         "panXFrom": 0,
         "panXTo": 0,
-        "panYFrom": 35,
-        "panYTo": 85
+        "panYFrom": 30,
+        "panYTo": 80
       }
     },
     {
-      "id": "scene-11-silent-escape",
+      "id": "scene-11-into-the-bay",
       "sceneType": "silent_escape",
-      "chapter": "LA FUGA",
-      "text": "en poco más de una hora se esfumaron con todo antes de que sonara una sola alarma,",
-      "badge": "64 MINUTOS",
+      "chapter": "LA TRAVESÍA",
+      "text": "inflaron la balsa con un acordeón y remaron hacia las corrientes frías antes del amanecer,",
+      "badge": "CORRIENTE HELADA",
       "badgeColor": "yellow",
       "highlightColor": "yellow",
       "cameraMood": "tension",
@@ -415,37 +415,37 @@
           "file": "whoosh.mp3",
           "offsetSec": 0.0,
           "volume": 0.2,
-          "event": "escape_whoosh"
+          "event": "launch_whoosh"
         },
         {
           "file": "car.mp3",
-          "offsetSec": 0.8,
-          "volume": 0.22,
-          "event": "getaway_drive"
+          "offsetSec": 0.9,
+          "volume": 0.18,
+          "event": "current_flow"
         },
         {
           "file": "tick.mp3",
-          "offsetSec": 3.1,
+          "offsetSec": 3.0,
           "volume": 0.16,
-          "event": "clock_clear"
+          "event": "night_tick"
         }
       ],
-      "durationInSeconds": 5.4,
+      "durationInSeconds": 5.2,
       "camera": {
-        "zoomFrom": 1.28,
+        "zoomFrom": 1.26,
         "zoomTo": 1.04,
-        "panXFrom": 75,
+        "panXFrom": 70,
         "panXTo": -50,
         "panYFrom": 30,
         "panYTo": -10
       }
     },
     {
-      "id": "scene-12-morning-alarm",
+      "id": "scene-12-morning-search",
       "sceneType": "morning_alarm",
-      "chapter": "EL DESCUBRIMIENTO",
-      "text": "al amanecer saltaron las alarmas en el aeropuerto y la policía descubrió la bóveda vacía,",
-      "badge": "BÓVEDA VACÍA",
+      "chapter": "LA BÚSQUEDA",
+      "text": "cuando se dio la voz de alarma, patrullas y lanchas peinaron la isla sin encontrar a nadie,",
+      "badge": "OPERATIVO MASIVO",
       "badgeColor": "red",
       "highlightColor": "red",
       "cameraMood": "impact",
@@ -454,16 +454,16 @@
           "file": "alarm.mp3",
           "offsetSec": 0.1,
           "volume": 0.22,
-          "event": "vault_alarm"
+          "event": "prison_alarm"
         },
         {
           "file": "siren.mp3",
-          "offsetSec": 1.8,
+          "offsetSec": 1.7,
           "volume": 0.2,
-          "event": "police_siren"
+          "event": "search_siren"
         }
       ],
-      "durationInSeconds": 5.4,
+      "durationInSeconds": 5.0,
       "camera": {
         "zoomFrom": 1.06,
         "zoomTo": 1.24,
@@ -474,11 +474,11 @@
       }
     },
     {
-      "id": "scene-13-evidence-board",
+      "id": "scene-13-fbi-investigation",
       "sceneType": "evidence_board",
-      "chapter": "EL GIRO",
-      "text": "creían que el golpe perfecto era llevarse dinero en efectivo bajo una regla estricta de silencio,",
-      "badge": "REGLA DE SILENCIO",
+      "chapter": "LA INVESTIGACIÓN",
+      "text": "los investigadores reunieron cada pista en un expediente que mantuvo el caso abierto por décadas,",
+      "badge": "EXPEDIENTE FBI",
       "badgeColor": "blue",
       "highlightColor": "yellow",
       "cameraMood": "noir",
@@ -493,31 +493,31 @@
           "file": "paper.mp3",
           "offsetSec": 0.8,
           "volume": 0.2,
-          "event": "pin_photo"
+          "event": "file_pin"
         },
         {
           "file": "pop.mp3",
-          "offsetSec": 2.9,
+          "offsetSec": 2.8,
           "volume": 0.15,
-          "event": "string_connect"
+          "event": "clue_mark"
         }
       ],
-      "durationInSeconds": 5.8,
+      "durationInSeconds": 5.2,
       "camera": {
         "zoomFrom": 1.06,
         "zoomTo": 1.26,
         "panXFrom": 60,
         "panXTo": -45,
         "panYFrom": 25,
-        "panYTo": 80
+        "panYTo": 75
       }
     },
     {
-      "id": "scene-14-luxury-cars",
+      "id": "scene-14-debris-found",
       "sceneType": "luxury_cars",
-      "chapter": "EL ERROR",
-      "text": "pero el exceso de confianza hizo que muchos compraran autos lujosos y llamaran toda la atención,",
-      "badge": "LUJO INEXPLICABLE",
+      "chapter": "LAS PISTAS",
+      "text": "en la costa aparecieron restos de impermeable, un remo y una cartera envuelta en plástico,",
+      "badge": "RESTOS EN LA COSTA",
       "badgeColor": "yellow",
       "highlightColor": "red",
       "cameraMood": "tension",
@@ -529,34 +529,34 @@
           "event": "cut_whoosh"
         },
         {
-          "file": "car.mp3",
-          "offsetSec": 0.65,
-          "volume": 0.23,
-          "event": "luxury_rev"
+          "file": "paper.mp3",
+          "offsetSec": 0.8,
+          "volume": 0.2,
+          "event": "plastic_rustle"
         },
         {
           "file": "glass.mp3",
-          "offsetSec": 2.7,
-          "volume": 0.18,
-          "event": "glint_flash"
+          "offsetSec": 2.6,
+          "volume": 0.16,
+          "event": "water_gleam"
         }
       ],
-      "durationInSeconds": 5.8,
+      "durationInSeconds": 5.0,
       "camera": {
         "zoomFrom": 1.06,
-        "zoomTo": 1.26,
-        "panXFrom": 85,
-        "panXTo": -70,
+        "zoomTo": 1.25,
+        "panXFrom": 75,
+        "panXTo": -65,
         "panYFrom": 10,
         "panYTo": 55
       }
     },
     {
-      "id": "scene-15-reckless-spending",
+      "id": "scene-15-rumors-and-sightings",
       "sceneType": "reckless_spending",
-      "chapter": "EL ERROR",
-      "text": "gastaban sin medida en fiestas y apuestas, dibujando un blanco gigante sobre sus propias espaldas,",
-      "badge": "GASTOS DELATORES",
+      "chapter": "LOS RUMORES",
+      "text": "durante años circularon cartas y relatos sobre posibles vidas lejos de la prisión,",
+      "badge": "CARTAS Y RELATOS",
       "badgeColor": "red",
       "highlightColor": "yellow",
       "cameraMood": "tension",
@@ -568,34 +568,34 @@
           "event": "cut_whoosh"
         },
         {
-          "file": "cash.mp3",
-          "offsetSec": 0.5,
-          "volume": 0.22,
-          "event": "spend_spray"
+          "file": "paper.mp3",
+          "offsetSec": 0.6,
+          "volume": 0.2,
+          "event": "letter_flip"
         },
         {
           "file": "glass.mp3",
           "offsetSec": 2.5,
-          "volume": 0.18,
-          "event": "champagne_clink"
+          "volume": 0.16,
+          "event": "rumor_chime"
         }
       ],
-      "durationInSeconds": 5.8,
+      "durationInSeconds": 4.8,
       "camera": {
         "zoomFrom": 1.02,
-        "zoomTo": 1.3,
+        "zoomTo": 1.28,
         "panXFrom": -20,
         "panXTo": 0,
         "panYFrom": 10,
-        "panYTo": 90
+        "panYTo": 85
       }
     },
     {
-      "id": "scene-16-fbi-surveillance",
+      "id": "scene-16-cold-waters",
       "sceneType": "fbi_surveillance",
-      "chapter": "LA CAZA",
-      "text": "mientras celebraban, los agentes seguían cada billete y cada nombre desde las sombras,",
-      "badge": "FBI · VIGILANCIA",
+      "chapter": "LA DUDA",
+      "text": "otros sostuvieron que las corrientes heladas nunca perdonaron el cruce nocturno,",
+      "badge": "HIPÓTESIS OFICIAL",
       "badgeColor": "blue",
       "highlightColor": "blue",
       "cameraMood": "noir",
@@ -604,22 +604,22 @@
           "file": "riser.mp3",
           "offsetSec": 0.15,
           "volume": 0.18,
-          "event": "radar_riser"
+          "event": "doubt_riser"
         },
         {
           "file": "pop.mp3",
-          "offsetSec": 1.9,
-          "volume": 0.16,
-          "event": "target_lock"
+          "offsetSec": 1.8,
+          "volume": 0.15,
+          "event": "theory_pin"
         },
         {
           "file": "tick.mp3",
-          "offsetSec": 3.4,
+          "offsetSec": 3.2,
           "volume": 0.16,
-          "event": "camera_shutter"
+          "event": "tide_tick"
         }
       ],
-      "durationInSeconds": 5.2,
+      "durationInSeconds": 4.8,
       "camera": {
         "zoomFrom": 1.24,
         "zoomTo": 1.08,
@@ -630,11 +630,11 @@
       }
     },
     {
-      "id": "scene-17-domino-fall",
+      "id": "scene-17-no-bodies-found",
       "sceneType": "domino_fall",
-      "chapter": "LA CAÍDA",
-      "text": "el miedo rompió el pacto, la sospecha dividió a la banda y todos comenzaron a caer,",
-      "badge": "EFECTO DOMINÓ",
+      "chapter": "SIN CERTEZA",
+      "text": "ningún cuerpo fue recuperado y la isla nunca volvió a ver un escape igual,",
+      "badge": "NINGÚN CUERPO",
       "badgeColor": "red",
       "highlightColor": "red",
       "cameraMood": "impact",
@@ -647,39 +647,39 @@
         },
         {
           "file": "impact.mp3",
-          "offsetSec": 0.8,
+          "offsetSec": 0.9,
           "volume": 0.2,
-          "event": "domino_1"
+          "event": "fact_1"
         },
         {
           "file": "impact.mp3",
-          "offsetSec": 1.65,
-          "volume": 0.22,
-          "event": "domino_2"
+          "offsetSec": 2.0,
+          "volume": 0.2,
+          "event": "fact_2"
         },
         {
           "file": "glass.mp3",
-          "offsetSec": 2.8,
-          "volume": 0.2,
-          "event": "trust_shatter"
+          "offsetSec": 3.0,
+          "volume": 0.18,
+          "event": "echo_fade"
         }
       ],
-      "durationInSeconds": 5.4,
+      "durationInSeconds": 4.8,
       "camera": {
         "zoomFrom": 1.08,
         "zoomTo": 1.26,
-        "panXFrom": 90,
-        "panXTo": -80,
+        "panXFrom": 85,
+        "panXTo": -75,
         "panYFrom": 0,
         "panYTo": 45
       }
     },
     {
-      "id": "scene-18-golden-handcuffs",
+      "id": "scene-18-prison-closed",
       "sceneType": "golden_handcuffs",
-      "chapter": "LA CONDENA",
-      "text": "el botín que prometía libertad terminó convirtiéndose en su propia condena,",
-      "badge": "PROPIA CONDENA",
+      "chapter": "EL LEGADO",
+      "text": "poco después la prisión cerró sus puertas y el misterio quedó grabado en su historia,",
+      "badge": "CIERRE DE LA ROCA",
       "badgeColor": "red",
       "highlightColor": "yellow",
       "cameraMood": "noir",
@@ -692,33 +692,33 @@
         },
         {
           "file": "lock.mp3",
-          "offsetSec": 1.6,
-          "volume": 0.26,
-          "event": "handcuff_snap"
+          "offsetSec": 1.5,
+          "volume": 0.25,
+          "event": "gate_lock"
         },
         {
           "file": "siren.mp3",
-          "offsetSec": 2.8,
+          "offsetSec": 2.7,
           "volume": 0.16,
-          "event": "distant_siren"
+          "event": "final_siren"
         }
       ],
       "durationInSeconds": 4.8,
       "camera": {
         "zoomFrom": 1.02,
-        "zoomTo": 1.32,
+        "zoomTo": 1.3,
         "panXFrom": 0,
         "panXTo": 0,
         "panYFrom": 20,
-        "panYTo": 100
+        "panYTo": 95
       }
     },
     {
-      "id": "scene-19-vanished-cash",
+      "id": "scene-19-vanished-into-fog",
       "sceneType": "vanished_cash",
       "chapter": "EL MISTERIO",
-      "text": "al final, de esos seis millones de dólares apenas quedó rastro,",
-      "badge": "SIN RASTRO",
+      "text": "entre la niebla y el agua oscura, su destino sigue sin resolverse del todo,",
+      "badge": "DESTINO ABIERTO",
       "badgeColor": "emerald",
       "highlightColor": "emerald",
       "cameraMood": "noir",
@@ -727,22 +727,22 @@
           "file": "riser.mp3",
           "offsetSec": 0.2,
           "volume": 0.18,
-          "event": "loop_setup_riser"
+          "event": "fog_riser"
         },
         {
           "file": "whoosh.mp3",
-          "offsetSec": 2.1,
+          "offsetSec": 2.0,
           "volume": 0.2,
-          "event": "cash_vanish"
+          "event": "fog_drift"
         }
       ],
       "durationInSeconds": 4.4,
       "camera": {
-        "zoomFrom": 1.26,
+        "zoomFrom": 1.24,
         "zoomTo": 1.04,
         "panXFrom": 0,
         "panXTo": 0,
-        "panYFrom": 50,
+        "panYFrom": 45,
         "panYTo": -15
       }
     },
@@ -750,44 +750,44 @@
       "id": "scene-20-loop-bridge",
       "sceneType": "loop_bridge",
       "chapter": "BUCLE",
-      "text": "y todo volvió a empezar por una llamada a las tres en punto, cuando a las cuatro de la mañana seis millones de dólares en efectivo ya no estaban en el aeropuerto",
-      "badge": "03:00 → 04:00 AM",
+      "text": "todo comenzó aquella madrugada de junio cuando un guardia alumbró la celda y vio las camas vacías,",
+      "badge": "BUCLE · ALCATRAZ",
       "badgeColor": "yellow",
       "highlightColor": "yellow",
       "cameraMood": "loop",
       "sfx": [
         {
           "file": "phone_ring.mp3",
-          "offsetSec": 1.6,
-          "volume": 0.22,
-          "event": "loop_phone_ring"
+          "offsetSec": 1.4,
+          "volume": 0.2,
+          "event": "loop_cue"
         },
         {
           "file": "tick.mp3",
-          "offsetSec": 4.2,
+          "offsetSec": 3.5,
           "volume": 0.18,
           "event": "loop_tick_1"
         },
         {
           "file": "tick.mp3",
-          "offsetSec": 5.2,
+          "offsetSec": 4.4,
           "volume": 0.18,
           "event": "loop_tick_2"
         },
         {
           "file": "success.mp3",
-          "offsetSec": 6.4,
+          "offsetSec": 5.3,
           "volume": 0.18,
-          "event": "loop_resolve"
+          "event": "loop_end"
         }
       ],
-      "durationInSeconds": 8.2,
+      "durationInSeconds": 6.6,
       "camera": {
-        "zoomFrom": 1.26,
+        "zoomFrom": 1.24,
         "zoomTo": 1.0,
-        "panXFrom": 40,
+        "panXFrom": 35,
         "panXTo": 0,
-        "panYFrom": 50,
+        "panYFrom": 45,
         "panYTo": -10
       }
     }
