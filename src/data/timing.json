@@ -1,0 +1,1149 @@
+{
+  "title": "La niña que cayó 3.000 metros desde un avión",
+  "subtitle": "El milagro real de Juliane Koepcke (1971)",
+  "voice": "es-MX-JorgeNeural",
+  "rate": "+8%",
+  "audioFile": "audio/narration.mp3",
+  "hasAudio": false,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "audioDurationSec": 51.2,
+  "totalDurationSec": 51.9,
+  "durationInFrames": 1557,
+  "wordBoundaryCount": 0,
+  "scenes": [
+    {
+      "id": "scene-01-hook-fall",
+      "sceneType": "storm_fall",
+      "text": "En plena tormenta, esta adolescente cayó tres mil metros sin paracaídas.",
+      "badge": "3.000 m DE CAÍDA",
+      "badgeColor": "yellow",
+      "highlightColor": "yellow",
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.12,
+        "panXFrom": 0,
+        "panXTo": -18,
+        "panYFrom": -12,
+        "panYTo": 20
+      },
+      "startSec": 0.0,
+      "endSec": 3.8,
+      "durationSec": 3.8
+    },
+    {
+      "id": "scene-02-lightning-strike",
+      "sceneType": "plane_lightning",
+      "text": "Un rayo partió su avión sobre la selva peruana en 1971.",
+      "badge": "24 DIC 1971",
+      "badgeColor": "red",
+      "highlightColor": "blue",
+      "camera": {
+        "zoomFrom": 1.04,
+        "zoomTo": 1.14,
+        "panXFrom": 22,
+        "panXTo": -20,
+        "panYFrom": 8,
+        "panYTo": -10
+      },
+      "startSec": 3.8,
+      "endSec": 7.5,
+      "durationSec": 3.7
+    },
+    {
+      "id": "scene-03-spinning-seat",
+      "sceneType": "spinning_cabin",
+      "text": "Atada a su asiento, giró entre nubes eléctricas y restos ardiendo.",
+      "badge": "VUELO 508",
+      "badgeColor": "yellow",
+      "highlightColor": "yellow",
+      "camera": {
+        "zoomFrom": 1.1,
+        "zoomTo": 1.0,
+        "panXFrom": -16,
+        "panXTo": 16,
+        "panYFrom": 18,
+        "panYTo": -14
+      },
+      "startSec": 7.5,
+      "endSec": 11.3,
+      "durationSec": 3.8
+    },
+    {
+      "id": "scene-04-freefall-canopy",
+      "sceneType": "abyss_descent",
+      "text": "En segundos, el vacío la tragó hacia un abismo verde interminable.",
+      "badge": "AMAZONAS · PERÚ",
+      "badgeColor": "emerald",
+      "highlightColor": "blue",
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.16,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": -28,
+        "panYTo": 24
+      },
+      "startSec": 11.3,
+      "endSec": 15.1,
+      "durationSec": 3.8
+    },
+    {
+      "id": "scene-05-treetop-cushion",
+      "sceneType": "treetop_impact",
+      "text": "Las copas gigantes de los árboles frenaron su brutal caída.",
+      "badge": "IMPACTO AMORTIGUADO",
+      "badgeColor": "emerald",
+      "highlightColor": "yellow",
+      "camera": {
+        "zoomFrom": 1.08,
+        "zoomTo": 1.0,
+        "panXFrom": 14,
+        "panXTo": -14,
+        "panYFrom": -18,
+        "panYTo": 16
+      },
+      "startSec": 15.1,
+      "endSec": 18.7,
+      "durationSec": 3.6
+    },
+    {
+      "id": "scene-06-wake-up-mud",
+      "sceneType": "jungle_wakeup",
+      "text": "Despertó sola en el barro, con la clavícula rota y sin lentes.",
+      "badge": "25 DIC 1971",
+      "badgeColor": "blue",
+      "highlightColor": "yellow",
+      "camera": {
+        "zoomFrom": 1.02,
+        "zoomTo": 1.12,
+        "panXFrom": -20,
+        "panXTo": 14,
+        "panYFrom": 10,
+        "panYTo": -14
+      },
+      "startSec": 18.7,
+      "endSec": 22.6,
+      "durationSec": 3.9
+    },
+    {
+      "id": "scene-07-one-sandal",
+      "sceneType": "one_sandal",
+      "text": "Tenía diecisiete años, una sola sandalia y ningún mapa.",
+      "badge": "17 AÑOS",
+      "badgeColor": "yellow",
+      "highlightColor": "blue",
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.1,
+        "panXFrom": 18,
+        "panXTo": -10,
+        "panYFrom": -8,
+        "panYTo": 12
+      },
+      "startSec": 22.6,
+      "endSec": 26.0,
+      "durationSec": 3.4
+    },
+    {
+      "id": "scene-08-father-rule",
+      "sceneType": "father_flashback",
+      "text": "Entonces recordó la regla de su padre biólogo.",
+      "badge": "REGLA DE ORO",
+      "badgeColor": "blue",
+      "highlightColor": "yellow",
+      "camera": {
+        "zoomFrom": 1.08,
+        "zoomTo": 1.0,
+        "panXFrom": -15,
+        "panXTo": 15,
+        "panYFrom": 0,
+        "panYTo": -10
+      },
+      "startSec": 26.0,
+      "endSec": 29.1,
+      "durationSec": 3.1
+    },
+    {
+      "id": "scene-09-follow-stream",
+      "sceneType": "stream_walk",
+      "text": "Si te pierdes en la selva, sigue el agua corriente abajo.",
+      "badge": "RUMBO AL RÍO",
+      "badgeColor": "blue",
+      "highlightColor": "blue",
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.11,
+        "panXFrom": -24,
+        "panXTo": 24,
+        "panYFrom": 6,
+        "panYTo": -8
+      },
+      "startSec": 29.1,
+      "endSec": 32.7,
+      "durationSec": 3.6
+    },
+    {
+      "id": "scene-10-river-danger",
+      "sceneType": "caiman_river",
+      "text": "Caminó entre serpientes y ríos llenos de caimanes sin rendirse.",
+      "badge": "PELIGRO CONSTANTE",
+      "badgeColor": "red",
+      "highlightColor": "yellow",
+      "camera": {
+        "zoomFrom": 1.02,
+        "zoomTo": 1.13,
+        "panXFrom": 22,
+        "panXTo": -20,
+        "panYFrom": -10,
+        "panYTo": 10
+      },
+      "startSec": 32.7,
+      "endSec": 36.4,
+      "durationSec": 3.7
+    },
+    {
+      "id": "scene-11-night-rain",
+      "sceneType": "night_storm_jungle",
+      "text": "Soportó tormentas nocturnas, insectos y fiebre durante días eternos.",
+      "badge": "NOCHES DE SELVA",
+      "badgeColor": "blue",
+      "highlightColor": "blue",
+      "camera": {
+        "zoomFrom": 1.1,
+        "zoomTo": 1.02,
+        "panXFrom": -18,
+        "panXTo": 16,
+        "panYFrom": -14,
+        "panYTo": 10
+      },
+      "startSec": 36.4,
+      "endSec": 40.1,
+      "durationSec": 3.7
+    },
+    {
+      "id": "scene-12-boat-hut",
+      "sceneType": "canoe_hut",
+      "text": "Al décimo día halló una canoa junto a una choza.",
+      "badge": "DÍA 10",
+      "badgeColor": "yellow",
+      "highlightColor": "yellow",
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.12,
+        "panXFrom": -20,
+        "panXTo": 14,
+        "panYFrom": 10,
+        "panYTo": -12
+      },
+      "startSec": 40.1,
+      "endSec": 43.5,
+      "durationSec": 3.4
+    },
+    {
+      "id": "scene-13-rescue",
+      "sceneType": "fishermen_rescue",
+      "text": "Al amanecer siguiente, unos pescadores locales la encontraron con vida.",
+      "badge": "DÍA 11 · RESCATE",
+      "badgeColor": "emerald",
+      "highlightColor": "blue",
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 1.0,
+        "panXFrom": 18,
+        "panXTo": -14,
+        "panYFrom": -6,
+        "panYTo": 6
+      },
+      "startSec": 43.5,
+      "endSec": 47.2,
+      "durationSec": 3.7
+    },
+    {
+      "id": "scene-14-survivor-finale",
+      "sceneType": "finale_survivor",
+      "text": "De noventa y dos pasajeros, Juliane Koepcke fue la única sobreviviente.",
+      "badge": "1 / 92 SOBREVIVIÓ",
+      "badgeColor": "yellow",
+      "highlightColor": "yellow",
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.1,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 16,
+        "panYTo": -16
+      },
+      "startSec": 47.2,
+      "endSec": 51.9,
+      "durationSec": 4.7
+    }
+  ],
+  "words": [
+    {
+      "word": "En",
+      "startSec": 0.0,
+      "endSec": 0.1227,
+      "sceneId": "scene-01-hook-fall"
+    },
+    {
+      "word": "plena",
+      "startSec": 0.1227,
+      "endSec": 0.4293,
+      "sceneId": "scene-01-hook-fall"
+    },
+    {
+      "word": "tormenta,",
+      "startSec": 0.4293,
+      "endSec": 0.92,
+      "sceneId": "scene-01-hook-fall"
+    },
+    {
+      "word": "esta",
+      "startSec": 0.92,
+      "endSec": 1.1653,
+      "sceneId": "scene-01-hook-fall"
+    },
+    {
+      "word": "adolescente",
+      "startSec": 1.1653,
+      "endSec": 1.84,
+      "sceneId": "scene-01-hook-fall"
+    },
+    {
+      "word": "cayó",
+      "startSec": 1.84,
+      "endSec": 2.0853,
+      "sceneId": "scene-01-hook-fall"
+    },
+    {
+      "word": "tres",
+      "startSec": 2.0853,
+      "endSec": 2.3307,
+      "sceneId": "scene-01-hook-fall"
+    },
+    {
+      "word": "mil",
+      "startSec": 2.3307,
+      "endSec": 2.5147,
+      "sceneId": "scene-01-hook-fall"
+    },
+    {
+      "word": "metros",
+      "startSec": 2.5147,
+      "endSec": 2.8827,
+      "sceneId": "scene-01-hook-fall"
+    },
+    {
+      "word": "sin",
+      "startSec": 2.8827,
+      "endSec": 3.0667,
+      "sceneId": "scene-01-hook-fall"
+    },
+    {
+      "word": "paracaídas.",
+      "startSec": 3.0667,
+      "endSec": 3.68,
+      "sceneId": "scene-01-hook-fall"
+    },
+    {
+      "word": "Un",
+      "startSec": 3.8,
+      "endSec": 3.9627,
+      "sceneId": "scene-02-lightning-strike"
+    },
+    {
+      "word": "rayo",
+      "startSec": 3.9627,
+      "endSec": 4.2882,
+      "sceneId": "scene-02-lightning-strike"
+    },
+    {
+      "word": "partió",
+      "startSec": 4.2882,
+      "endSec": 4.7764,
+      "sceneId": "scene-02-lightning-strike"
+    },
+    {
+      "word": "su",
+      "startSec": 4.7764,
+      "endSec": 4.9391,
+      "sceneId": "scene-02-lightning-strike"
+    },
+    {
+      "word": "avión",
+      "startSec": 4.9391,
+      "endSec": 5.3459,
+      "sceneId": "scene-02-lightning-strike"
+    },
+    {
+      "word": "sobre",
+      "startSec": 5.3459,
+      "endSec": 5.7527,
+      "sceneId": "scene-02-lightning-strike"
+    },
+    {
+      "word": "la",
+      "startSec": 5.7527,
+      "endSec": 5.9155,
+      "sceneId": "scene-02-lightning-strike"
+    },
+    {
+      "word": "selva",
+      "startSec": 5.9155,
+      "endSec": 6.3223,
+      "sceneId": "scene-02-lightning-strike"
+    },
+    {
+      "word": "peruana",
+      "startSec": 6.3223,
+      "endSec": 6.8918,
+      "sceneId": "scene-02-lightning-strike"
+    },
+    {
+      "word": "en",
+      "startSec": 6.8918,
+      "endSec": 7.0545,
+      "sceneId": "scene-02-lightning-strike"
+    },
+    {
+      "word": "1971.",
+      "startSec": 7.0545,
+      "endSec": 7.38,
+      "sceneId": "scene-02-lightning-strike"
+    },
+    {
+      "word": "Atada",
+      "startSec": 7.5,
+      "endSec": 7.8286,
+      "sceneId": "scene-03-spinning-seat"
+    },
+    {
+      "word": "a",
+      "startSec": 7.8286,
+      "endSec": 7.96,
+      "sceneId": "scene-03-spinning-seat"
+    },
+    {
+      "word": "su",
+      "startSec": 7.96,
+      "endSec": 8.0914,
+      "sceneId": "scene-03-spinning-seat"
+    },
+    {
+      "word": "asiento,",
+      "startSec": 8.0914,
+      "endSec": 8.5514,
+      "sceneId": "scene-03-spinning-seat"
+    },
+    {
+      "word": "giró",
+      "startSec": 8.5514,
+      "endSec": 8.8143,
+      "sceneId": "scene-03-spinning-seat"
+    },
+    {
+      "word": "entre",
+      "startSec": 8.8143,
+      "endSec": 9.1429,
+      "sceneId": "scene-03-spinning-seat"
+    },
+    {
+      "word": "nubes",
+      "startSec": 9.1429,
+      "endSec": 9.4714,
+      "sceneId": "scene-03-spinning-seat"
+    },
+    {
+      "word": "eléctricas",
+      "startSec": 9.4714,
+      "endSec": 10.1286,
+      "sceneId": "scene-03-spinning-seat"
+    },
+    {
+      "word": "y",
+      "startSec": 10.1286,
+      "endSec": 10.26,
+      "sceneId": "scene-03-spinning-seat"
+    },
+    {
+      "word": "restos",
+      "startSec": 10.26,
+      "endSec": 10.6543,
+      "sceneId": "scene-03-spinning-seat"
+    },
+    {
+      "word": "ardiendo.",
+      "startSec": 10.6543,
+      "endSec": 11.18,
+      "sceneId": "scene-03-spinning-seat"
+    },
+    {
+      "word": "En",
+      "startSec": 11.3,
+      "endSec": 11.4363,
+      "sceneId": "scene-04-freefall-canopy"
+    },
+    {
+      "word": "segundos,",
+      "startSec": 11.4363,
+      "endSec": 11.9815,
+      "sceneId": "scene-04-freefall-canopy"
+    },
+    {
+      "word": "el",
+      "startSec": 11.9815,
+      "endSec": 12.1178,
+      "sceneId": "scene-04-freefall-canopy"
+    },
+    {
+      "word": "vacío",
+      "startSec": 12.1178,
+      "endSec": 12.4585,
+      "sceneId": "scene-04-freefall-canopy"
+    },
+    {
+      "word": "la",
+      "startSec": 12.4585,
+      "endSec": 12.5948,
+      "sceneId": "scene-04-freefall-canopy"
+    },
+    {
+      "word": "tragó",
+      "startSec": 12.5948,
+      "endSec": 12.9356,
+      "sceneId": "scene-04-freefall-canopy"
+    },
+    {
+      "word": "hacia",
+      "startSec": 12.9356,
+      "endSec": 13.2763,
+      "sceneId": "scene-04-freefall-canopy"
+    },
+    {
+      "word": "un",
+      "startSec": 13.2763,
+      "endSec": 13.4126,
+      "sceneId": "scene-04-freefall-canopy"
+    },
+    {
+      "word": "abismo",
+      "startSec": 13.4126,
+      "endSec": 13.8215,
+      "sceneId": "scene-04-freefall-canopy"
+    },
+    {
+      "word": "verde",
+      "startSec": 13.8215,
+      "endSec": 14.1622,
+      "sceneId": "scene-04-freefall-canopy"
+    },
+    {
+      "word": "interminable.",
+      "startSec": 14.1622,
+      "endSec": 14.98,
+      "sceneId": "scene-04-freefall-canopy"
+    },
+    {
+      "word": "Las",
+      "startSec": 15.1,
+      "endSec": 15.3131,
+      "sceneId": "scene-05-treetop-cushion"
+    },
+    {
+      "word": "copas",
+      "startSec": 15.3131,
+      "endSec": 15.6682,
+      "sceneId": "scene-05-treetop-cushion"
+    },
+    {
+      "word": "gigantes",
+      "startSec": 15.6682,
+      "endSec": 16.2363,
+      "sceneId": "scene-05-treetop-cushion"
+    },
+    {
+      "word": "de",
+      "startSec": 16.2363,
+      "endSec": 16.3784,
+      "sceneId": "scene-05-treetop-cushion"
+    },
+    {
+      "word": "los",
+      "startSec": 16.3784,
+      "endSec": 16.5914,
+      "sceneId": "scene-05-treetop-cushion"
+    },
+    {
+      "word": "árboles",
+      "startSec": 16.5914,
+      "endSec": 17.0886,
+      "sceneId": "scene-05-treetop-cushion"
+    },
+    {
+      "word": "frenaron",
+      "startSec": 17.0886,
+      "endSec": 17.6567,
+      "sceneId": "scene-05-treetop-cushion"
+    },
+    {
+      "word": "su",
+      "startSec": 17.6567,
+      "endSec": 17.7988,
+      "sceneId": "scene-05-treetop-cushion"
+    },
+    {
+      "word": "brutal",
+      "startSec": 17.7988,
+      "endSec": 18.2249,
+      "sceneId": "scene-05-treetop-cushion"
+    },
+    {
+      "word": "caída.",
+      "startSec": 18.2249,
+      "endSec": 18.58,
+      "sceneId": "scene-05-treetop-cushion"
+    },
+    {
+      "word": "Despertó",
+      "startSec": 18.7,
+      "endSec": 19.3048,
+      "sceneId": "scene-06-wake-up-mud"
+    },
+    {
+      "word": "sola",
+      "startSec": 19.3048,
+      "endSec": 19.6072,
+      "sceneId": "scene-06-wake-up-mud"
+    },
+    {
+      "word": "en",
+      "startSec": 19.6072,
+      "endSec": 19.7584,
+      "sceneId": "scene-06-wake-up-mud"
+    },
+    {
+      "word": "el",
+      "startSec": 19.7584,
+      "endSec": 19.9096,
+      "sceneId": "scene-06-wake-up-mud"
+    },
+    {
+      "word": "barro,",
+      "startSec": 19.9096,
+      "endSec": 20.2876,
+      "sceneId": "scene-06-wake-up-mud"
+    },
+    {
+      "word": "con",
+      "startSec": 20.2876,
+      "endSec": 20.5144,
+      "sceneId": "scene-06-wake-up-mud"
+    },
+    {
+      "word": "la",
+      "startSec": 20.5144,
+      "endSec": 20.6656,
+      "sceneId": "scene-06-wake-up-mud"
+    },
+    {
+      "word": "clavícula",
+      "startSec": 20.6656,
+      "endSec": 21.346,
+      "sceneId": "scene-06-wake-up-mud"
+    },
+    {
+      "word": "rota",
+      "startSec": 21.346,
+      "endSec": 21.6484,
+      "sceneId": "scene-06-wake-up-mud"
+    },
+    {
+      "word": "y",
+      "startSec": 21.6484,
+      "endSec": 21.7996,
+      "sceneId": "scene-06-wake-up-mud"
+    },
+    {
+      "word": "sin",
+      "startSec": 21.7996,
+      "endSec": 22.0264,
+      "sceneId": "scene-06-wake-up-mud"
+    },
+    {
+      "word": "lentes.",
+      "startSec": 22.0264,
+      "endSec": 22.48,
+      "sceneId": "scene-06-wake-up-mud"
+    },
+    {
+      "word": "Tenía",
+      "startSec": 22.6,
+      "endSec": 22.9565,
+      "sceneId": "scene-07-one-sandal"
+    },
+    {
+      "word": "diecisiete",
+      "startSec": 22.9565,
+      "endSec": 23.6696,
+      "sceneId": "scene-07-one-sandal"
+    },
+    {
+      "word": "años,",
+      "startSec": 23.6696,
+      "endSec": 23.9548,
+      "sceneId": "scene-07-one-sandal"
+    },
+    {
+      "word": "una",
+      "startSec": 23.9548,
+      "endSec": 24.1687,
+      "sceneId": "scene-07-one-sandal"
+    },
+    {
+      "word": "sola",
+      "startSec": 24.1687,
+      "endSec": 24.4539,
+      "sceneId": "scene-07-one-sandal"
+    },
+    {
+      "word": "sandalia",
+      "startSec": 24.4539,
+      "endSec": 25.0243,
+      "sceneId": "scene-07-one-sandal"
+    },
+    {
+      "word": "y",
+      "startSec": 25.0243,
+      "endSec": 25.167,
+      "sceneId": "scene-07-one-sandal"
+    },
+    {
+      "word": "ningún",
+      "startSec": 25.167,
+      "endSec": 25.5948,
+      "sceneId": "scene-07-one-sandal"
+    },
+    {
+      "word": "mapa.",
+      "startSec": 25.5948,
+      "endSec": 25.88,
+      "sceneId": "scene-07-one-sandal"
+    },
+    {
+      "word": "Entonces",
+      "startSec": 26.0,
+      "endSec": 26.6274,
+      "sceneId": "scene-08-father-rule"
+    },
+    {
+      "word": "recordó",
+      "startSec": 26.6274,
+      "endSec": 27.1763,
+      "sceneId": "scene-08-father-rule"
+    },
+    {
+      "word": "la",
+      "startSec": 27.1763,
+      "endSec": 27.3332,
+      "sceneId": "scene-08-father-rule"
+    },
+    {
+      "word": "regla",
+      "startSec": 27.3332,
+      "endSec": 27.7253,
+      "sceneId": "scene-08-father-rule"
+    },
+    {
+      "word": "de",
+      "startSec": 27.7253,
+      "endSec": 27.8821,
+      "sceneId": "scene-08-father-rule"
+    },
+    {
+      "word": "su",
+      "startSec": 27.8821,
+      "endSec": 28.0389,
+      "sceneId": "scene-08-father-rule"
+    },
+    {
+      "word": "padre",
+      "startSec": 28.0389,
+      "endSec": 28.4311,
+      "sceneId": "scene-08-father-rule"
+    },
+    {
+      "word": "biólogo.",
+      "startSec": 28.4311,
+      "endSec": 28.98,
+      "sceneId": "scene-08-father-rule"
+    },
+    {
+      "word": "Si",
+      "startSec": 29.1,
+      "endSec": 29.2547,
+      "sceneId": "scene-09-follow-stream"
+    },
+    {
+      "word": "te",
+      "startSec": 29.2547,
+      "endSec": 29.4093,
+      "sceneId": "scene-09-follow-stream"
+    },
+    {
+      "word": "pierdes",
+      "startSec": 29.4093,
+      "endSec": 29.9507,
+      "sceneId": "scene-09-follow-stream"
+    },
+    {
+      "word": "en",
+      "startSec": 29.9507,
+      "endSec": 30.1053,
+      "sceneId": "scene-09-follow-stream"
+    },
+    {
+      "word": "la",
+      "startSec": 30.1053,
+      "endSec": 30.26,
+      "sceneId": "scene-09-follow-stream"
+    },
+    {
+      "word": "selva,",
+      "startSec": 30.26,
+      "endSec": 30.6467,
+      "sceneId": "scene-09-follow-stream"
+    },
+    {
+      "word": "sigue",
+      "startSec": 30.6467,
+      "endSec": 31.0333,
+      "sceneId": "scene-09-follow-stream"
+    },
+    {
+      "word": "el",
+      "startSec": 31.0333,
+      "endSec": 31.188,
+      "sceneId": "scene-09-follow-stream"
+    },
+    {
+      "word": "agua",
+      "startSec": 31.188,
+      "endSec": 31.4973,
+      "sceneId": "scene-09-follow-stream"
+    },
+    {
+      "word": "corriente",
+      "startSec": 31.4973,
+      "endSec": 32.1933,
+      "sceneId": "scene-09-follow-stream"
+    },
+    {
+      "word": "abajo.",
+      "startSec": 32.1933,
+      "endSec": 32.58,
+      "sceneId": "scene-09-follow-stream"
+    },
+    {
+      "word": "Caminó",
+      "startSec": 32.7,
+      "endSec": 33.0978,
+      "sceneId": "scene-10-river-danger"
+    },
+    {
+      "word": "entre",
+      "startSec": 33.0978,
+      "endSec": 33.4293,
+      "sceneId": "scene-10-river-danger"
+    },
+    {
+      "word": "serpientes",
+      "startSec": 33.4293,
+      "endSec": 34.0922,
+      "sceneId": "scene-10-river-danger"
+    },
+    {
+      "word": "y",
+      "startSec": 34.0922,
+      "endSec": 34.2248,
+      "sceneId": "scene-10-river-danger"
+    },
+    {
+      "word": "ríos",
+      "startSec": 34.2248,
+      "endSec": 34.49,
+      "sceneId": "scene-10-river-danger"
+    },
+    {
+      "word": "llenos",
+      "startSec": 34.49,
+      "endSec": 34.8878,
+      "sceneId": "scene-10-river-danger"
+    },
+    {
+      "word": "de",
+      "startSec": 34.8878,
+      "endSec": 35.0204,
+      "sceneId": "scene-10-river-danger"
+    },
+    {
+      "word": "caimanes",
+      "startSec": 35.0204,
+      "endSec": 35.5507,
+      "sceneId": "scene-10-river-danger"
+    },
+    {
+      "word": "sin",
+      "startSec": 35.5507,
+      "endSec": 35.7496,
+      "sceneId": "scene-10-river-danger"
+    },
+    {
+      "word": "rendirse.",
+      "startSec": 35.7496,
+      "endSec": 36.28,
+      "sceneId": "scene-10-river-danger"
+    },
+    {
+      "word": "Soportó",
+      "startSec": 36.4,
+      "endSec": 36.8247,
+      "sceneId": "scene-11-night-rain"
+    },
+    {
+      "word": "tormentas",
+      "startSec": 36.8247,
+      "endSec": 37.3708,
+      "sceneId": "scene-11-night-rain"
+    },
+    {
+      "word": "nocturnas,",
+      "startSec": 37.3708,
+      "endSec": 37.9169,
+      "sceneId": "scene-11-night-rain"
+    },
+    {
+      "word": "insectos",
+      "startSec": 37.9169,
+      "endSec": 38.4024,
+      "sceneId": "scene-11-night-rain"
+    },
+    {
+      "word": "y",
+      "startSec": 38.4024,
+      "endSec": 38.5237,
+      "sceneId": "scene-11-night-rain"
+    },
+    {
+      "word": "fiebre",
+      "startSec": 38.5237,
+      "endSec": 38.8878,
+      "sceneId": "scene-11-night-rain"
+    },
+    {
+      "word": "durante",
+      "startSec": 38.8878,
+      "endSec": 39.3125,
+      "sceneId": "scene-11-night-rain"
+    },
+    {
+      "word": "días",
+      "startSec": 39.3125,
+      "endSec": 39.5553,
+      "sceneId": "scene-11-night-rain"
+    },
+    {
+      "word": "eternos.",
+      "startSec": 39.5553,
+      "endSec": 39.98,
+      "sceneId": "scene-11-night-rain"
+    },
+    {
+      "word": "Al",
+      "startSec": 40.1,
+      "endSec": 40.2682,
+      "sceneId": "scene-12-boat-hut"
+    },
+    {
+      "word": "décimo",
+      "startSec": 40.2682,
+      "endSec": 40.7728,
+      "sceneId": "scene-12-boat-hut"
+    },
+    {
+      "word": "día",
+      "startSec": 40.7728,
+      "endSec": 41.0251,
+      "sceneId": "scene-12-boat-hut"
+    },
+    {
+      "word": "halló",
+      "startSec": 41.0251,
+      "endSec": 41.4456,
+      "sceneId": "scene-12-boat-hut"
+    },
+    {
+      "word": "una",
+      "startSec": 41.4456,
+      "endSec": 41.6979,
+      "sceneId": "scene-12-boat-hut"
+    },
+    {
+      "word": "canoa",
+      "startSec": 41.6979,
+      "endSec": 42.1185,
+      "sceneId": "scene-12-boat-hut"
+    },
+    {
+      "word": "junto",
+      "startSec": 42.1185,
+      "endSec": 42.539,
+      "sceneId": "scene-12-boat-hut"
+    },
+    {
+      "word": "a",
+      "startSec": 42.539,
+      "endSec": 42.7072,
+      "sceneId": "scene-12-boat-hut"
+    },
+    {
+      "word": "una",
+      "startSec": 42.7072,
+      "endSec": 42.9595,
+      "sceneId": "scene-12-boat-hut"
+    },
+    {
+      "word": "choza.",
+      "startSec": 42.9595,
+      "endSec": 43.38,
+      "sceneId": "scene-12-boat-hut"
+    },
+    {
+      "word": "Al",
+      "startSec": 43.5,
+      "endSec": 43.6193,
+      "sceneId": "scene-13-rescue"
+    },
+    {
+      "word": "amanecer",
+      "startSec": 43.6193,
+      "endSec": 44.0967,
+      "sceneId": "scene-13-rescue"
+    },
+    {
+      "word": "siguiente,",
+      "startSec": 44.0967,
+      "endSec": 44.6337,
+      "sceneId": "scene-13-rescue"
+    },
+    {
+      "word": "unos",
+      "startSec": 44.6337,
+      "endSec": 44.8723,
+      "sceneId": "scene-13-rescue"
+    },
+    {
+      "word": "pescadores",
+      "startSec": 44.8723,
+      "endSec": 45.469,
+      "sceneId": "scene-13-rescue"
+    },
+    {
+      "word": "locales",
+      "startSec": 45.469,
+      "endSec": 45.8867,
+      "sceneId": "scene-13-rescue"
+    },
+    {
+      "word": "la",
+      "startSec": 45.8867,
+      "endSec": 46.006,
+      "sceneId": "scene-13-rescue"
+    },
+    {
+      "word": "encontraron",
+      "startSec": 46.006,
+      "endSec": 46.6623,
+      "sceneId": "scene-13-rescue"
+    },
+    {
+      "word": "con",
+      "startSec": 46.6623,
+      "endSec": 46.8413,
+      "sceneId": "scene-13-rescue"
+    },
+    {
+      "word": "vida.",
+      "startSec": 46.8413,
+      "endSec": 47.08,
+      "sceneId": "scene-13-rescue"
+    },
+    {
+      "word": "De",
+      "startSec": 47.2,
+      "endSec": 47.3293,
+      "sceneId": "scene-14-survivor-finale"
+    },
+    {
+      "word": "noventa",
+      "startSec": 47.3293,
+      "endSec": 47.782,
+      "sceneId": "scene-14-survivor-finale"
+    },
+    {
+      "word": "y",
+      "startSec": 47.782,
+      "endSec": 47.9113,
+      "sceneId": "scene-14-survivor-finale"
+    },
+    {
+      "word": "dos",
+      "startSec": 47.9113,
+      "endSec": 48.1053,
+      "sceneId": "scene-14-survivor-finale"
+    },
+    {
+      "word": "pasajeros,",
+      "startSec": 48.1053,
+      "endSec": 48.6873,
+      "sceneId": "scene-14-survivor-finale"
+    },
+    {
+      "word": "Juliane",
+      "startSec": 48.6873,
+      "endSec": 49.14,
+      "sceneId": "scene-14-survivor-finale"
+    },
+    {
+      "word": "Koepcke",
+      "startSec": 49.14,
+      "endSec": 49.5927,
+      "sceneId": "scene-14-survivor-finale"
+    },
+    {
+      "word": "fue",
+      "startSec": 49.5927,
+      "endSec": 49.7867,
+      "sceneId": "scene-14-survivor-finale"
+    },
+    {
+      "word": "la",
+      "startSec": 49.7867,
+      "endSec": 49.916,
+      "sceneId": "scene-14-survivor-finale"
+    },
+    {
+      "word": "única",
+      "startSec": 49.916,
+      "endSec": 50.2393,
+      "sceneId": "scene-14-survivor-finale"
+    },
+    {
+      "word": "sobreviviente.",
+      "startSec": 50.2393,
+      "endSec": 51.08,
+      "sceneId": "scene-14-survivor-finale"
+    }
+  ]
+}

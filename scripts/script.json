@@ -1,0 +1,252 @@
+{
+  "title": "La niña que cayó 3.000 metros desde un avión",
+  "subtitle": "El milagro real de Juliane Koepcke (1971)",
+  "voice": "es-MX-JorgeNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "leadInSeconds": 0.15,
+  "tailOutSeconds": 0.7,
+  "scenes": [
+    {
+      "id": "scene-01-hook-fall",
+      "sceneType": "storm_fall",
+      "text": "En plena tormenta, esta adolescente cayó tres mil metros sin paracaídas.",
+      "badge": "3.000 m DE CAÍDA",
+      "badgeColor": "yellow",
+      "highlightColor": "yellow",
+      "durationInSeconds": 3.8,
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.12,
+        "panXFrom": 0,
+        "panXTo": -18,
+        "panYFrom": -12,
+        "panYTo": 20
+      }
+    },
+    {
+      "id": "scene-02-lightning-strike",
+      "sceneType": "plane_lightning",
+      "text": "Un rayo partió su avión sobre la selva peruana en 1971.",
+      "badge": "24 DIC 1971",
+      "badgeColor": "red",
+      "highlightColor": "blue",
+      "durationInSeconds": 3.7,
+      "camera": {
+        "zoomFrom": 1.04,
+        "zoomTo": 1.14,
+        "panXFrom": 22,
+        "panXTo": -20,
+        "panYFrom": 8,
+        "panYTo": -10
+      }
+    },
+    {
+      "id": "scene-03-spinning-seat",
+      "sceneType": "spinning_cabin",
+      "text": "Atada a su asiento, giró entre nubes eléctricas y restos ardiendo.",
+      "badge": "VUELO 508",
+      "badgeColor": "yellow",
+      "highlightColor": "yellow",
+      "durationInSeconds": 3.8,
+      "camera": {
+        "zoomFrom": 1.1,
+        "zoomTo": 1.0,
+        "panXFrom": -16,
+        "panXTo": 16,
+        "panYFrom": 18,
+        "panYTo": -14
+      }
+    },
+    {
+      "id": "scene-04-freefall-canopy",
+      "sceneType": "abyss_descent",
+      "text": "En segundos, el vacío la tragó hacia un abismo verde interminable.",
+      "badge": "AMAZONAS · PERÚ",
+      "badgeColor": "emerald",
+      "highlightColor": "blue",
+      "durationInSeconds": 3.8,
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.16,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": -28,
+        "panYTo": 24
+      }
+    },
+    {
+      "id": "scene-05-treetop-cushion",
+      "sceneType": "treetop_impact",
+      "text": "Las copas gigantes de los árboles frenaron su brutal caída.",
+      "badge": "IMPACTO AMORTIGUADO",
+      "badgeColor": "emerald",
+      "highlightColor": "yellow",
+      "durationInSeconds": 3.6,
+      "camera": {
+        "zoomFrom": 1.08,
+        "zoomTo": 1.0,
+        "panXFrom": 14,
+        "panXTo": -14,
+        "panYFrom": -18,
+        "panYTo": 16
+      }
+    },
+    {
+      "id": "scene-06-wake-up-mud",
+      "sceneType": "jungle_wakeup",
+      "text": "Despertó sola en el barro, con la clavícula rota y sin lentes.",
+      "badge": "25 DIC 1971",
+      "badgeColor": "blue",
+      "highlightColor": "yellow",
+      "durationInSeconds": 3.9,
+      "camera": {
+        "zoomFrom": 1.02,
+        "zoomTo": 1.12,
+        "panXFrom": -20,
+        "panXTo": 14,
+        "panYFrom": 10,
+        "panYTo": -14
+      }
+    },
+    {
+      "id": "scene-07-one-sandal",
+      "sceneType": "one_sandal",
+      "text": "Tenía diecisiete años, una sola sandalia y ningún mapa.",
+      "badge": "17 AÑOS",
+      "badgeColor": "yellow",
+      "highlightColor": "blue",
+      "durationInSeconds": 3.4,
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.1,
+        "panXFrom": 18,
+        "panXTo": -10,
+        "panYFrom": -8,
+        "panYTo": 12
+      }
+    },
+    {
+      "id": "scene-08-father-rule",
+      "sceneType": "father_flashback",
+      "text": "Entonces recordó la regla de su padre biólogo.",
+      "badge": "REGLA DE ORO",
+      "badgeColor": "blue",
+      "highlightColor": "yellow",
+      "durationInSeconds": 3.1,
+      "camera": {
+        "zoomFrom": 1.08,
+        "zoomTo": 1.0,
+        "panXFrom": -15,
+        "panXTo": 15,
+        "panYFrom": 0,
+        "panYTo": -10
+      }
+    },
+    {
+      "id": "scene-09-follow-stream",
+      "sceneType": "stream_walk",
+      "text": "Si te pierdes en la selva, sigue el agua corriente abajo.",
+      "badge": "RUMBO AL RÍO",
+      "badgeColor": "blue",
+      "highlightColor": "blue",
+      "durationInSeconds": 3.6,
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.11,
+        "panXFrom": -24,
+        "panXTo": 24,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "id": "scene-10-river-danger",
+      "sceneType": "caiman_river",
+      "text": "Caminó entre serpientes y ríos llenos de caimanes sin rendirse.",
+      "badge": "PELIGRO CONSTANTE",
+      "badgeColor": "red",
+      "highlightColor": "yellow",
+      "durationInSeconds": 3.7,
+      "camera": {
+        "zoomFrom": 1.02,
+        "zoomTo": 1.13,
+        "panXFrom": 22,
+        "panXTo": -20,
+        "panYFrom": -10,
+        "panYTo": 10
+      }
+    },
+    {
+      "id": "scene-11-night-rain",
+      "sceneType": "night_storm_jungle",
+      "text": "Soportó tormentas nocturnas, insectos y fiebre durante días eternos.",
+      "badge": "NOCHES DE SELVA",
+      "badgeColor": "blue",
+      "highlightColor": "blue",
+      "durationInSeconds": 3.7,
+      "camera": {
+        "zoomFrom": 1.1,
+        "zoomTo": 1.02,
+        "panXFrom": -18,
+        "panXTo": 16,
+        "panYFrom": -14,
+        "panYTo": 10
+      }
+    },
+    {
+      "id": "scene-12-boat-hut",
+      "sceneType": "canoe_hut",
+      "text": "Al décimo día halló una canoa junto a una choza.",
+      "badge": "DÍA 10",
+      "badgeColor": "yellow",
+      "highlightColor": "yellow",
+      "durationInSeconds": 3.4,
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.12,
+        "panXFrom": -20,
+        "panXTo": 14,
+        "panYFrom": 10,
+        "panYTo": -12
+      }
+    },
+    {
+      "id": "scene-13-rescue",
+      "sceneType": "fishermen_rescue",
+      "text": "Al amanecer siguiente, unos pescadores locales la encontraron con vida.",
+      "badge": "DÍA 11 · RESCATE",
+      "badgeColor": "emerald",
+      "highlightColor": "blue",
+      "durationInSeconds": 3.7,
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 1.0,
+        "panXFrom": 18,
+        "panXTo": -14,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "id": "scene-14-survivor-finale",
+      "sceneType": "finale_survivor",
+      "text": "De noventa y dos pasajeros, Juliane Koepcke fue la única sobreviviente.",
+      "badge": "1 / 92 SOBREVIVIÓ",
+      "badgeColor": "yellow",
+      "highlightColor": "yellow",
+      "durationInSeconds": 4.0,
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.1,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 16,
+        "panYTo": -16
+      }
+    }
+  ]
+}

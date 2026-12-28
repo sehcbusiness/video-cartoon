@@ -1,0 +1,122 @@
+name: Render Cartoon Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: 'Voz de Edge TTS (opcional, por defecto usa scripts/script.json)'
+        required: false
+        type: string
+        default: ''
+      rate:
+        description: 'Velocidad de voz Edge TTS (ej. +8%, opcional)'
+        required: false
+        type: string
+        default: ''
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/**'
+      - 'src/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'remotion.config.ts'
+      - 'requirements.txt'
+      - '.github/workflows/render.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python dependencies (Edge TTS)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install system libraries for headless Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            libnss3 \
+            libatk1.0-0 \
+            libatk-bridge2.0-0 \
+            libcups2 \
+            libdrm2 \
+            libxkbcommon0 \
+            libxcomposite1 \
+            libxdamage1 \
+            libxfixes3 \
+            libxrandr2 \
+            libgbm1 \
+            libasound2t64 || sudo apt-get install -y --no-install-recommends libasound2
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Generate Spanish voiceover MP3 and word timings
+        env:
+          INPUT_VOICE: ${{ inputs.voice }}
+          INPUT_RATE: ${{ inputs.rate }}
+        run: |
+          ARGS=(
+            --script scripts/script.json
+            --audio-out public/audio/narration.mp3
+            --timing-out src/data/timing.json
+          )
+          if [ -n "$INPUT_VOICE" ]; then
+            ARGS+=(--voice "$INPUT_VOICE")
+          fi
+          if [ -n "$INPUT_RATE" ]; then
+            ARGS+=(--rate "$INPUT_RATE")
+          fi
+          python scripts/generate_audio.py "${ARGS[@]}"
+
+      - name: TypeScript check
+        run: npm run typecheck
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Render vertical video (1080x1920 @ 30fps)
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts CartoonStory out/video.mp4 \
+            --codec=h264 \
+            --crf=20 \
+            --pixel-format=yuv420p \
+            --concurrency=2 \
+            --gl=swangle
+          ls -lh out/video.mp4
+
+      - name: Upload rendered video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cartoon-video-mp4
+          path: |
+            out/video.mp4
+            public/audio/narration.mp3
+            src/data/timing.json
+          retention-days: 14
+          if-no-files-found: error

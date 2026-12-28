@@ -1,0 +1,28 @@
+{
+  "name": "video-cartoon-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vertical 2D cartoon SVG storytelling videos in Spanish with Remotion and Edge TTS",
+  "scripts": {
+    "start": "remotion studio",
+    "studio": "remotion studio",
+    "build": "remotion render src/index.ts CartoonStory out/video.mp4",
+    "render": "remotion render src/index.ts CartoonStory out/video.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
+    "audio": "python3 scripts/generate_audio.py",
+    "timing:estimate": "python3 scripts/generate_audio.py --estimate-only",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "typescript": "^5.7.3"
+  }
+}
