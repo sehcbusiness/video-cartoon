@@ -236,3 +236,142 @@ export const RiverRipples: React.FC<{
     })}
   </g>
 );
+
+export type ParticleVariant = 'rain_mist' | 'sparks' | 'leaves' | 'light_motes' | 'spray' | 'fireflies';
+
+export const AmbientParticles: React.FC<{
+  variant: ParticleVariant;
+  frame: number;
+  count?: number;
+  color?: string;
+  secondaryColor?: string;
+  opacity?: number;
+}> = ({variant, frame, count = 16, color, secondaryColor, opacity = 0.85}) => {
+  if (variant === 'sparks') {
+    const main = color ?? '#FFE066';
+    const alt = secondaryColor ?? '#FF7B29';
+    return (
+      <g opacity={opacity}>
+        {Array.from({length: count}).map((_, idx) => {
+          const seedX = (idx * 197 + 113) % 1080;
+          const speed = 11 + (idx % 4) * 5;
+          const y = 1780 - ((frame * speed + idx * 173) % 1750);
+          const x = seedX + Math.sin(frame * 0.22 + idx * 1.7) * 34;
+          const len = 14 + (idx % 3) * 10;
+          const angle = Math.sin(frame * 0.15 + idx) * 24 - 16;
+          return (
+            <line
+              key={idx}
+              x1={x}
+              y1={y}
+              x2={x + Math.sin((angle * Math.PI) / 180) * len}
+              y2={y - Math.cos((angle * Math.PI) / 180) * len}
+              stroke={idx % 3 === 0 ? alt : main}
+              strokeWidth={idx % 2 === 0 ? 5 : 3.5}
+              strokeLinecap="round"
+            />
+          );
+        })}
+      </g>
+    );
+  }
+
+  if (variant === 'leaves') {
+    const main = color ?? '#52B788';
+    const alt = secondaryColor ?? '#95D5B2';
+    return (
+      <g opacity={opacity}>
+        {Array.from({length: count}).map((_, idx) => {
+          const baseX = (idx * 157 + 60) % 1080;
+          const y = ((frame * (5 + (idx % 3) * 2.2) + idx * 191) % 2080) - 80;
+          const x = baseX + Math.sin(frame * 0.08 + idx * 1.3) * 48;
+          const rot = frame * (3.5 + (idx % 4) * 1.5) + idx * 42;
+          const sc = 0.65 + (idx % 3) * 0.28;
+          return (
+            <g key={idx} transform={`translate(${x}, ${y}) rotate(${rot}) scale(${sc})`}>
+              <path
+                d="M -18 0 Q 0 -14 20 0 Q 0 14 -18 0 Z"
+                fill={idx % 2 === 0 ? main : alt}
+                stroke={OUTLINE}
+                strokeWidth={2.8}
+                strokeLinejoin="round"
+              />
+            </g>
+          );
+        })}
+      </g>
+    );
+  }
+
+  if (variant === 'spray' || variant === 'rain_mist') {
+    const main = color ?? '#DFF6FF';
+    return (
+      <g opacity={opacity}>
+        {Array.from({length: count}).map((_, idx) => {
+          const x = (idx * 139 + 41) % 1120 - 20;
+          const isMist = variant === 'rain_mist';
+          const y = isMist
+            ? ((frame * (18 + (idx % 4) * 6) + idx * 167) % 2060) - 70
+            : 1320 + ((idx * 89) % 520) - ((frame * (6 + (idx % 3) * 3) + idx * 47) % 260);
+          const r = isMist ? 4 + (idx % 3) * 2 : 5 + (idx % 4) * 2.5;
+          const driftX = x + Math.sin(frame * 0.12 + idx) * (isMist ? 10 : 18);
+          return (
+            <circle
+              key={idx}
+              cx={driftX}
+              cy={y}
+              r={r}
+              fill={main}
+              opacity={0.35 + (idx % 4) * 0.12}
+            />
+          );
+        })}
+      </g>
+    );
+  }
+
+  if (variant === 'fireflies') {
+    const main = color ?? '#FFE66D';
+    return (
+      <g opacity={opacity}>
+        {Array.from({length: count}).map((_, idx) => {
+          const fx = 90 + ((idx * 131 + 27) % 900) + Math.sin(frame * 0.09 + idx * 1.4) * 34;
+          const fy = 680 + ((idx * 157 + 53) % 1020) + Math.cos(frame * 0.07 + idx * 1.1) * 26;
+          const pulse = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(frame * 0.24 + idx * 1.9));
+          return (
+            <g key={idx} opacity={pulse}>
+              <circle cx={fx} cy={fy} r={16 + (idx % 2) * 5} fill={main} opacity={0.32} />
+              <circle cx={fx} cy={fy} r={5} fill="#FFFBE0" />
+            </g>
+          );
+        })}
+      </g>
+    );
+  }
+
+  // Default: light_motes
+  const moteColor = color ?? '#FFF7C2';
+  return (
+    <g opacity={opacity}>
+      {Array.from({length: count}).map((_, idx) => {
+        const baseX = (idx * 149 + 71) % 1080;
+        const speed = 1.8 + (idx % 4) * 0.9;
+        const y = 1880 - ((frame * speed + idx * 163) % 1840);
+        const x = baseX + Math.sin(frame * 0.06 + idx * 1.8) * 28;
+        const r = 4 + (idx % 4) * 2.5;
+        const twinkle = 0.28 + 0.45 * (0.5 + 0.5 * Math.sin(frame * 0.16 + idx));
+        return (
+          <circle
+            key={idx}
+            cx={x}
+            cy={y}
+            r={r}
+            fill={moteColor}
+            opacity={twinkle}
+          />
+        );
+      })}
+    </g>
+  );
+};
+

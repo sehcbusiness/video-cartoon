@@ -198,6 +198,8 @@ def build_aligned_words(
                 "badge": scene.get("badge", ""),
                 "badgeColor": scene.get("badgeColor", "yellow"),
                 "highlightColor": scene.get("highlightColor", "yellow"),
+                "cameraMood": scene.get("cameraMood"),
+                "sfx": scene.get("sfx", []),
                 "camera": scene.get(
                     "camera",
                     {
@@ -235,6 +237,49 @@ def build_aligned_words(
             )
 
     return scene_timings, aligned_words
+
+
+def resolve_optional_audio(
+    script_data: dict[str, Any],
+    scene_timings: list[dict[str, Any]],
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Check public/music and public/sfx so Remotion never fails on missing optional audio."""
+    public_dir = ROOT / "public"
+    bgm_cfg = script_data.get("backgroundMusic") or {}
+    bgm_src = str(bgm_cfg.get("src", "music/bg.mp3")).lstrip("/")
+    bgm_volume = float(bgm_cfg.get("volume", 0.12))
+    bgm_loop = bool(bgm_cfg.get("loop", True))
+    bgm_enabled = (public_dir / bgm_src).is_file()
+
+    background_music = {
+        "src": bgm_src,
+        "enabled": bgm_enabled,
+        "volume": round(max(0.0, min(0.5, bgm_volume)), 4),
+        "loop": bgm_loop,
+    }
+
+    resolved_sfx: list[dict[str, Any]] = []
+    for scene in scene_timings:
+        cues = scene.get("sfx") or []
+        for cue in cues:
+            raw_file = str(cue.get("file", "")).lstrip("/")
+            if not raw_file:
+                continue
+            rel_src = raw_file if raw_file.startswith("sfx/") else f"sfx/{raw_file}"
+            if not (public_dir / rel_src).is_file():
+                continue
+            offset_sec = float(cue.get("offsetSec", 0.0))
+            volume = float(cue.get("volume", 0.45))
+            resolved_sfx.append(
+                {
+                    "src": rel_src,
+                    "startSec": round(max(0.0, float(scene["startSec"]) + offset_sec), 4),
+                    "volume": round(max(0.0, min(1.0, volume)), 4),
+                    "sceneId": scene["id"],
+                }
+            )
+
+    return background_music, resolved_sfx
 
 
 async def synthesize(
@@ -323,6 +368,7 @@ async def synthesize(
         )
 
     duration_in_frames = int(math.ceil(total_duration_sec * fps))
+    background_music, resolved_sfx = resolve_optional_audio(script_data, scene_timings)
 
     payload = {
         "title": script_data.get("title", ""),
@@ -331,6 +377,8 @@ async def synthesize(
         "rate": rate,
         "audioFile": "audio/narration.mp3",
         "hasAudio": True,
+        "backgroundMusic": background_music,
+        "sfx": resolved_sfx,
         "fps": fps,
         "width": width,
         "height": height,
@@ -379,6 +427,8 @@ def build_estimated_timing(
                 "badge": scene.get("badge", ""),
                 "badgeColor": scene.get("badgeColor", "yellow"),
                 "highlightColor": scene.get("highlightColor", "yellow"),
+                "cameraMood": scene.get("cameraMood"),
+                "sfx": scene.get("sfx", []),
                 "camera": scene.get(
                     "camera",
                     {
@@ -409,6 +459,7 @@ def build_estimated_timing(
         total_duration_sec - scene_timings[-1]["startSec"], 4
     )
     duration_in_frames = int(math.ceil(total_duration_sec * fps))
+    background_music, resolved_sfx = resolve_optional_audio(script_data, scene_timings)
 
     payload = {
         "title": script_data.get("title", ""),
@@ -417,6 +468,8 @@ def build_estimated_timing(
         "rate": rate,
         "audioFile": "audio/narration.mp3",
         "hasAudio": False,
+        "backgroundMusic": background_music,
+        "sfx": resolved_sfx,
         "fps": fps,
         "width": width,
         "height": height,
@@ -461,16 +514,18 @@ def main() -> int:
 
     if args.estimate_only:
         payload = build_estimated_timing(script_data, voice, rate, args.timing_out)
+        bgm_state = "on" if payload["backgroundMusic"]["enabled"] else "off"
         print(f"Estimated timing saved to: {args.timing_out}")
         print(
             f"Duration (est): {payload['audioDurationSec']:.2f}s narration / {payload['totalDurationSec']:.2f}s video "
             f"({payload['durationInFrames']} frames @ {payload['fps']} fps)"
         )
-        print(f"Scenes: {len(payload['scenes'])} | Words: {len(payload['words'])}")
+        print(f"Scenes: {len(payload['scenes'])} | Words: {len(payload['words'])} | bg music: {bgm_state} | sfx: {len(payload['sfx'])}")
         return 0
 
     print(f"Generating narration with voice={voice}, rate={rate}, pitch={pitch}...")
     payload = asyncio.run(synthesize(script_data, voice, rate, pitch, args.audio_out, args.timing_out))
+    bgm_state = "on" if payload["backgroundMusic"]["enabled"] else "off"
 
     print(f"Audio saved to:  {args.audio_out} ({args.audio_out.stat().st_size:,} bytes)")
     print(f"Timing saved to: {args.timing_out}")
@@ -478,7 +533,10 @@ def main() -> int:
         f"Duration: {payload['audioDurationSec']:.2f}s audio / {payload['totalDurationSec']:.2f}s video "
         f"({payload['durationInFrames']} frames @ {payload['fps']} fps)"
     )
-    print(f"Scenes: {len(payload['scenes'])} | Words: {len(payload['words'])} | Raw boundaries: {payload['wordBoundaryCount']}")
+    print(
+        f"Scenes: {len(payload['scenes'])} | Words: {len(payload['words'])} | "
+        f"Raw boundaries: {payload['wordBoundaryCount']} | bg music: {bgm_state} | sfx: {len(payload['sfx'])}"
+    )
     return 0
 
 

@@ -9,6 +9,11 @@
   "height": 1920,
   "leadInSeconds": 0.15,
   "tailOutSeconds": 0.7,
+  "backgroundMusic": {
+    "src": "music/bg.mp3",
+    "volume": 0.12,
+    "loop": true
+  },
   "scenes": [
     {
       "id": "scene-01-hook-fall",
@@ -17,14 +22,22 @@
       "badge": "3.000 m DE CAÍDA",
       "badgeColor": "yellow",
       "highlightColor": "yellow",
+      "cameraMood": "tension",
+      "sfx": [
+        {
+          "file": "wind_storm.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.35
+        }
+      ],
       "durationInSeconds": 3.8,
       "camera": {
         "zoomFrom": 1.0,
-        "zoomTo": 1.12,
+        "zoomTo": 1.13,
         "panXFrom": 0,
-        "panXTo": -18,
+        "panXTo": -20,
         "panYFrom": -12,
-        "panYTo": 20
+        "panYTo": 22
       }
     },
     {
@@ -34,14 +47,22 @@
       "badge": "24 DIC 1971",
       "badgeColor": "red",
       "highlightColor": "blue",
+      "cameraMood": "impact",
+      "sfx": [
+        {
+          "file": "thunder.mp3",
+          "offsetSec": 0.2,
+          "volume": 0.55
+        }
+      ],
       "durationInSeconds": 3.7,
       "camera": {
         "zoomFrom": 1.04,
-        "zoomTo": 1.14,
-        "panXFrom": 22,
-        "panXTo": -20,
-        "panYFrom": 8,
-        "panYTo": -10
+        "zoomTo": 1.15,
+        "panXFrom": 24,
+        "panXTo": -22,
+        "panYFrom": 10,
+        "panYTo": -12
       }
     },
     {
@@ -51,12 +72,20 @@
       "badge": "VUELO 508",
       "badgeColor": "yellow",
       "highlightColor": "yellow",
+      "cameraMood": "tension",
+      "sfx": [
+        {
+          "file": "alarm.mp3",
+          "offsetSec": 0.1,
+          "volume": 0.32
+        }
+      ],
       "durationInSeconds": 3.8,
       "camera": {
-        "zoomFrom": 1.1,
-        "zoomTo": 1.0,
-        "panXFrom": -16,
-        "panXTo": 16,
+        "zoomFrom": 1.12,
+        "zoomTo": 1.02,
+        "panXFrom": -18,
+        "panXTo": 18,
         "panYFrom": 18,
         "panYTo": -14
       }
@@ -68,12 +97,20 @@
       "badge": "AMAZONAS · PERÚ",
       "badgeColor": "emerald",
       "highlightColor": "blue",
+      "cameraMood": "tension",
+      "sfx": [
+        {
+          "file": "whoosh.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.4
+        }
+      ],
       "durationInSeconds": 3.8,
       "camera": {
         "zoomFrom": 1.0,
-        "zoomTo": 1.16,
-        "panXFrom": 0,
-        "panXTo": 0,
+        "zoomTo": 1.17,
+        "panXFrom": -10,
+        "panXTo": 12,
         "panYFrom": -28,
         "panYTo": 24
       }
@@ -85,13 +122,21 @@
       "badge": "IMPACTO AMORTIGUADO",
       "badgeColor": "emerald",
       "highlightColor": "yellow",
+      "cameraMood": "impact",
+      "sfx": [
+        {
+          "file": "impact_leaves.mp3",
+          "offsetSec": 0.15,
+          "volume": 0.5
+        }
+      ],
       "durationInSeconds": 3.6,
       "camera": {
-        "zoomFrom": 1.08,
+        "zoomFrom": 1.1,
         "zoomTo": 1.0,
-        "panXFrom": 14,
-        "panXTo": -14,
-        "panYFrom": -18,
+        "panXFrom": 16,
+        "panXTo": -16,
+        "panYFrom": -20,
         "panYTo": 16
       }
     },
@@ -102,13 +147,14 @@
       "badge": "25 DIC 1971",
       "badgeColor": "blue",
       "highlightColor": "yellow",
+      "cameraMood": "calm",
       "durationInSeconds": 3.9,
       "camera": {
         "zoomFrom": 1.02,
         "zoomTo": 1.12,
         "panXFrom": -20,
-        "panXTo": 14,
-        "panYFrom": 10,
+        "panXTo": 16,
+        "panYFrom": 12,
         "panYTo": -14
       }
     },
@@ -119,12 +165,13 @@
       "badge": "17 AÑOS",
       "badgeColor": "yellow",
       "highlightColor": "blue",
+      "cameraMood": "calm",
       "durationInSeconds": 3.4,
       "camera": {
         "zoomFrom": 1.0,
-        "zoomTo": 1.1,
+        "zoomTo": 1.11,
         "panXFrom": 18,
-        "panXTo": -10,
+        "panXTo": -14,
         "panYFrom": -8,
         "panYTo": 12
       }
@@ -136,12 +183,20 @@
       "badge": "REGLA DE ORO",
       "badgeColor": "blue",
       "highlightColor": "yellow",
+      "cameraMood": "calm",
+      "sfx": [
+        {
+          "file": "chime.mp3",
+          "offsetSec": 0.1,
+          "volume": 0.35
+        }
+      ],
       "durationInSeconds": 3.1,
       "camera": {
-        "zoomFrom": 1.08,
+        "zoomFrom": 1.09,
         "zoomTo": 1.0,
-        "panXFrom": -15,
-        "panXTo": 15,
+        "panXFrom": -16,
+        "panXTo": 16,
         "panYFrom": 0,
         "panYTo": -10
       }
@@ -153,10 +208,18 @@
       "badge": "RUMBO AL RÍO",
       "badgeColor": "blue",
       "highlightColor": "blue",
+      "cameraMood": "calm",
+      "sfx": [
+        {
+          "file": "river.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.25
+        }
+      ],
       "durationInSeconds": 3.6,
       "camera": {
         "zoomFrom": 1.0,
-        "zoomTo": 1.11,
+        "zoomTo": 1.12,
         "panXFrom": -24,
         "panXTo": 24,
         "panYFrom": 6,
@@ -170,12 +233,13 @@
       "badge": "PELIGRO CONSTANTE",
       "badgeColor": "red",
       "highlightColor": "yellow",
+      "cameraMood": "tension",
       "durationInSeconds": 3.7,
       "camera": {
         "zoomFrom": 1.02,
-        "zoomTo": 1.13,
-        "panXFrom": 22,
-        "panXTo": -20,
+        "zoomTo": 1.14,
+        "panXFrom": 24,
+        "panXTo": -22,
         "panYFrom": -10,
         "panYTo": 10
       }
@@ -187,12 +251,20 @@
       "badge": "NOCHES DE SELVA",
       "badgeColor": "blue",
       "highlightColor": "blue",
+      "cameraMood": "tension",
+      "sfx": [
+        {
+          "file": "rain.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.28
+        }
+      ],
       "durationInSeconds": 3.7,
       "camera": {
-        "zoomFrom": 1.1,
+        "zoomFrom": 1.11,
         "zoomTo": 1.02,
         "panXFrom": -18,
-        "panXTo": 16,
+        "panXTo": 18,
         "panYFrom": -14,
         "panYTo": 10
       }
@@ -204,12 +276,13 @@
       "badge": "DÍA 10",
       "badgeColor": "yellow",
       "highlightColor": "yellow",
+      "cameraMood": "triumph",
       "durationInSeconds": 3.4,
       "camera": {
         "zoomFrom": 1.0,
         "zoomTo": 1.12,
         "panXFrom": -20,
-        "panXTo": 14,
+        "panXTo": 16,
         "panYFrom": 10,
         "panYTo": -12
       }
@@ -221,13 +294,21 @@
       "badge": "DÍA 11 · RESCATE",
       "badgeColor": "emerald",
       "highlightColor": "blue",
+      "cameraMood": "triumph",
+      "sfx": [
+        {
+          "file": "relief.mp3",
+          "offsetSec": 0.1,
+          "volume": 0.38
+        }
+      ],
       "durationInSeconds": 3.7,
       "camera": {
-        "zoomFrom": 1.06,
+        "zoomFrom": 1.08,
         "zoomTo": 1.0,
         "panXFrom": 18,
-        "panXTo": -14,
-        "panYFrom": -6,
+        "panXTo": -16,
+        "panYFrom": -8,
         "panYTo": 6
       }
     },
@@ -238,12 +319,20 @@
       "badge": "1 / 92 SOBREVIVIÓ",
       "badgeColor": "yellow",
       "highlightColor": "yellow",
+      "cameraMood": "triumph",
+      "sfx": [
+        {
+          "file": "success.mp3",
+          "offsetSec": 0.1,
+          "volume": 0.42
+        }
+      ],
       "durationInSeconds": 4.0,
       "camera": {
         "zoomFrom": 1.0,
-        "zoomTo": 1.1,
-        "panXFrom": 0,
-        "panXTo": 0,
+        "zoomTo": 1.11,
+        "panXFrom": -8,
+        "panXTo": 8,
         "panYFrom": 16,
         "panYTo": -16
       }

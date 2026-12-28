@@ -2,6 +2,8 @@ export type BadgeColor = 'yellow' | 'blue' | 'red' | 'emerald';
 
 export type HighlightColor = 'yellow' | 'blue';
 
+export type CameraMood = 'calm' | 'tension' | 'impact' | 'triumph';
+
 export interface CameraPreset {
   zoomFrom: number;
   zoomTo: number;
@@ -27,6 +29,26 @@ export type SceneType =
   | 'fishermen_rescue'
   | 'finale_survivor';
 
+export interface SfxCue {
+  file: string;
+  offsetSec?: number;
+  volume?: number;
+}
+
+export interface ResolvedSfxCue {
+  src: string;
+  startSec: number;
+  volume: number;
+  sceneId: string;
+}
+
+export interface BackgroundMusicConfig {
+  src: string;
+  enabled: boolean;
+  volume: number;
+  loop?: boolean;
+}
+
 export interface SceneTiming {
   id: string;
   sceneType: SceneType;
@@ -35,6 +57,8 @@ export interface SceneTiming {
   badgeColor: BadgeColor;
   highlightColor: HighlightColor;
   camera: CameraPreset;
+  cameraMood?: CameraMood;
+  sfx?: SfxCue[];
   startSec: number;
   endSec: number;
   durationSec: number;
@@ -54,6 +78,8 @@ export interface TimingData {
   rate: string;
   audioFile: string;
   hasAudio: boolean;
+  backgroundMusic?: BackgroundMusicConfig;
+  sfx?: ResolvedSfxCue[];
   fps: number;
   width: number;
   height: number;

@@ -1,7 +1,8 @@
 import React from 'react';
 import {interpolate, spring} from 'remotion';
-import type {SceneType} from '../types';
+import type {CameraMood, SceneType} from '../types';
 import {
+  AmbientParticles,
   AnimatedRain,
   CartoonCloud,
   JungleLayer,
@@ -88,6 +89,8 @@ const StormFallScene: React.FC<SceneProps> = ({frame, fps, durationInFrames}) =>
       </g>
 
       <AnimatedRain frame={frame} count={32} opacity={0.4} />
+      <AmbientParticles variant="rain_mist" frame={frame} count={14} opacity={0.5} />
+      <AmbientParticles variant="sparks" frame={frame} count={8} color="#FFF05A" secondaryColor="#8BE9FD" opacity={flash > 0 ? 0.95 : 0.45} />
     </svg>
   );
 };
@@ -98,16 +101,17 @@ const PlaneLightningScene: React.FC<SceneProps> = ({frame, durationInFrames}) =>
   const planeY = interpolate(frame, [0, durationInFrames], [1050, 1010]) + Math.sin(frame * 0.45) * 14;
   const hitPulse = 1 + Math.sin(frame * 0.7) * 0.14;
   const strikeVisible = frame > 6;
+  const cloudShift = interpolate(frame, [0, durationInFrames], [0, -68]);
 
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <SkyBackdrop id="sky-s2" topColor="#2B1C4F" midColor="#6F2F6E" bottomColor="#F28552" />
       <SunRays cx={540} cy={1450} frame={frame} color="#FFC26B" opacity={0.22} />
 
-      <CartoonCloud x={180} y={1360} scale={1.9} fill="#5C3B6E" shadow="#3E234D" />
-      <CartoonCloud x={880} y={1320} scale={1.75} fill="#6E447D" shadow="#432750" />
-      <CartoonCloud x={540} y={1560} scale={2.4} fill="#8C5387" shadow="#592F59" />
-      <JungleLayer yBase={1580} color="#174D3A" highlightColor="#2D8B62" height={420} trees={8} />
+      <CartoonCloud x={180 + cloudShift * 0.6} y={1360} scale={1.9} fill="#5C3B6E" shadow="#3E234D" />
+      <CartoonCloud x={880 + cloudShift * 0.9} y={1320} scale={1.75} fill="#6E447D" shadow="#432750" />
+      <CartoonCloud x={540 + cloudShift * 0.45} y={1560} scale={2.4} fill="#8C5387" shadow="#592F59" />
+      <JungleLayer yBase={1580} color="#174D3A" highlightColor="#2D8B62" offsetX={cloudShift * 0.35} height={420} trees={8} />
 
       {/* Dramatic Cartoon Airplane */}
       <g transform={`translate(${planeX}, ${planeY}) rotate(-11) scale(1.25)`}>
@@ -164,6 +168,7 @@ const PlaneLightningScene: React.FC<SceneProps> = ({frame, durationInFrames}) =>
           <polygon points="700,450 595,695 660,695 495,1085 635,775 585,775 740,450" fill="#FFFFFF" />
         </g>
       )}
+      <AmbientParticles variant="sparks" frame={frame} count={18} opacity={strikeVisible ? 0.9 : 0.3} />
     </svg>
   );
 };
@@ -232,6 +237,7 @@ const SpinningCabinScene: React.FC<SceneProps> = ({frame, fps, durationInFrames}
         />
         <rect x={-96} y={288} width={192} height={34} rx={8} fill="#FFD60A" stroke={OUTLINE} strokeWidth={5} />
       </g>
+      <AmbientParticles variant="sparks" frame={frame} count={14} color="#FFD60A" secondaryColor="#FF4D6D" opacity={0.78} />
     </svg>
   );
 };
@@ -241,6 +247,7 @@ const AbyssDescentScene: React.FC<SceneProps> = ({frame, fps, durationInFrames})
   const canopyScale = interpolate(frame, [0, durationInFrames], [0.95, 1.38]);
   const girlScale = interpolate(frame, [0, durationInFrames], [1.75, 1.2]);
   const girlY = interpolate(frame, [0, durationInFrames], [890, 1180]);
+  const cloudDrift = interpolate(frame, [0, durationInFrames], [0, -75]);
 
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
@@ -248,8 +255,8 @@ const AbyssDescentScene: React.FC<SceneProps> = ({frame, fps, durationInFrames})
       <SunRays cx={540} cy={380} frame={frame} color="#FFFFFF" opacity={0.2} />
 
       {/* Huge fluffy horizon clouds */}
-      <CartoonCloud x={140} y={760} scale={1.55} />
-      <CartoonCloud x={960} y={840} scale={1.7} />
+      <CartoonCloud x={140 + cloudDrift * 0.7} y={760 + cloudDrift * 0.35} scale={1.55} />
+      <CartoonCloud x={960 - cloudDrift * 0.6} y={840 + cloudDrift * 0.25} scale={1.7} />
 
       {/* Vast Amazon Carpet growing below */}
       <g transform={`translate(540, 1520) scale(${canopyScale}) translate(-540, -1520)`}>
@@ -274,18 +281,24 @@ const AbyssDescentScene: React.FC<SceneProps> = ({frame, fps, durationInFrames})
       </g>
 
       <SpeedLines frame={frame} count={16} vertical color="rgba(255,255,255,0.55)" />
+      <AmbientParticles variant="rain_mist" frame={frame} count={14} color="#FFFFFF" opacity={0.42} />
 
       {/* Tiny distant birds for altitude scale */}
-      {[0, 1, 2].map((b) => (
-        <path
-          key={b}
-          d={`M ${240 + b * 240} ${1020 + b * 90} Q ${265 + b * 240} ${996 + b * 90} ${288 + b * 240} ${1020 + b * 90} Q ${312 + b * 240} ${996 + b * 90} ${336 + b * 240} ${1020 + b * 90}`}
-          fill="none"
-          stroke={OUTLINE}
-          strokeWidth={5}
-          strokeLinecap="round"
-        />
-      ))}
+      {[0, 1, 2].map((b) => {
+        const bx = 240 + b * 240 + Math.sin(frame * 0.08 + b) * 18;
+        const wing = Math.sin(frame * 0.35 + b * 1.3) * 10;
+        const by = 1020 + b * 90 + Math.cos(frame * 0.1 + b) * 12;
+        return (
+          <path
+            key={b}
+            d={`M ${bx} ${by} Q ${bx + 25} ${by - 24 + wing} ${bx + 48} ${by} Q ${bx + 72} ${by - 24 + wing} ${bx + 96} ${by}`}
+            fill="none"
+            stroke={OUTLINE}
+            strokeWidth={5}
+            strokeLinecap="round"
+          />
+        );
+      })}
 
       {/* Falling tiny silhouette character */}
       <CartoonCharacter
@@ -359,6 +372,7 @@ const TreetopImpactScene: React.FC<SceneProps> = ({frame, fps, durationInFrames}
           />
         );
       })}
+      <AmbientParticles variant="leaves" frame={frame} count={14} opacity={0.9} />
     </svg>
   );
 };
@@ -366,14 +380,15 @@ const TreetopImpactScene: React.FC<SceneProps> = ({frame, fps, durationInFrames}
 /** Scene 6: Waking up dizzy on muddy jungle floor next morning */
 const JungleWakeupScene: React.FC<SceneProps> = ({frame, fps}) => {
   const starAngle = frame * 0.14;
+  const leafSway = Math.sin(frame * 0.09) * 5;
 
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <SkyBackdrop id="sky-s6" topColor="#3D9970" midColor="#76C893" bottomColor="#D9ED92" />
 
       {/* Diagonal golden morning sunbeams through trees */}
-      <polygon points="100,0 380,0 820,1920 420,1920" fill="#FFF3B0" opacity={0.22} />
-      <polygon points="580,0 780,0 1080,1520 820,1520" fill="#FFF3B0" opacity={0.18} />
+      <polygon points="100,0 380,0 820,1920 420,1920" fill="#FFF3B0" opacity={0.2 + Math.sin(frame * 0.08) * 0.04} />
+      <polygon points="580,0 780,0 1080,1520 820,1520" fill="#FFF3B0" opacity={0.16 + Math.cos(frame * 0.07) * 0.04} />
 
       {/* Tall background trunks */}
       {[110, 340, 740, 960].map((tx, idx) => (
@@ -435,21 +450,23 @@ const JungleWakeupScene: React.FC<SceneProps> = ({frame, fps}) => {
       })}
 
       {/* Framing tropical leaves */}
-      <TropicalLeaf x={40} y={1820} scale={1.1} rotation={24} />
-      <TropicalLeaf x={1040} y={1830} scale={1.1} rotation={-28} fill="#25995C" />
+      <TropicalLeaf x={40} y={1820} scale={1.1} rotation={24 + leafSway} />
+      <TropicalLeaf x={1040} y={1830} scale={1.1} rotation={-28 - leafSway} fill="#25995C" />
+      <AmbientParticles variant="light_motes" frame={frame} count={16} color="#FFF7B2" opacity={0.75} />
     </svg>
   );
 };
 
 /** Scene 7: Realizing she has only one sandal and a broken collarbone */
-const OneSandalScene: React.FC<SceneProps> = ({frame, fps}) => {
+const OneSandalScene: React.FC<SceneProps> = ({frame, fps, durationInFrames}) => {
   const qBounce = Math.sin(frame * 0.22) * 12;
+  const layerShift = interpolate(frame, [0, durationInFrames], [0, -45]);
 
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <SkyBackdrop id="sky-s7" topColor="#4EA8DE" midColor="#80ED99" bottomColor="#38A3A5" />
-      <JungleLayer yBase={1020} color="#22577A" highlightColor="#57CC99" height={600} trees={6} />
-      <JungleLayer yBase={1220} color="#2D6A4F" highlightColor="#52B788" height={500} trees={8} />
+      <JungleLayer yBase={1020} color="#22577A" highlightColor="#57CC99" offsetX={layerShift * 0.4} height={600} trees={6} />
+      <JungleLayer yBase={1220} color="#2D6A4F" highlightColor="#52B788" offsetX={layerShift * 0.8} height={500} trees={8} />
 
       {/* Ground path */}
       <rect x={-40} y={1460} width={1160} height={520} fill="#B08968" stroke={OUTLINE} strokeWidth={7} />
@@ -471,7 +488,7 @@ const OneSandalScene: React.FC<SceneProps> = ({frame, fps}) => {
       />
 
       {/* Callout circle highlighting her bare foot / missing sandal */}
-      <g transform="translate(800, 1460)">
+      <g transform={`translate(800, 1460) scale(${1 + Math.sin(frame * 0.16) * 0.04})`}>
         <circle r={92} fill="#FFF3B0" stroke={OUTLINE} strokeWidth={6} />
         <path
           d="M -42 18 L 28 18 Q 48 18 44 38 L -46 38 Z"
@@ -508,6 +525,7 @@ const OneSandalScene: React.FC<SceneProps> = ({frame, fps}) => {
       >
         ?
       </text>
+      <AmbientParticles variant="leaves" frame={frame} count={10} opacity={0.75} />
     </svg>
   );
 };
@@ -566,6 +584,7 @@ const FatherFlashbackScene: React.FC<SceneProps> = ({frame, fps}) => {
         <line x1={52} y1={-46} x2={72} y2={-62} stroke="#FFD60A" strokeWidth={9} strokeLinecap="round" />
         <line x1={-52} y1={-46} x2={-72} y2={-62} stroke="#FFD60A" strokeWidth={9} strokeLinecap="round" />
       </g>
+      <AmbientParticles variant="light_motes" frame={frame} count={14} color="#FFF4B8" opacity={0.7} />
     </svg>
   );
 };
@@ -574,6 +593,7 @@ const FatherFlashbackScene: React.FC<SceneProps> = ({frame, fps}) => {
 const StreamWalkScene: React.FC<SceneProps> = ({frame, fps, durationInFrames}) => {
   const walkX = interpolate(frame, [0, durationInFrames], [360, 720]);
   const parallax = interpolate(frame, [0, durationInFrames], [0, -90]);
+  const fernSway = Math.sin(frame * 0.11) * 5;
 
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
@@ -586,6 +606,7 @@ const StreamWalkScene: React.FC<SceneProps> = ({frame, fps, durationInFrames}) =
       {/* Winding turquoise stream */}
       <rect x={-40} y={1450} width={1160} height={540} fill="#1E96C8" stroke={OUTLINE} strokeWidth={7} />
       <RiverRipples yStart={1480} height={420} frame={frame} />
+      <AmbientParticles variant="spray" frame={frame} count={12} color="#E0FBFF" opacity={0.65} />
 
       {/* Stepping stones */}
       <ellipse cx={260} cy={1560} rx={78} ry={28} fill="#8D99AE" stroke={OUTLINE} strokeWidth={5} />
@@ -608,8 +629,9 @@ const StreamWalkScene: React.FC<SceneProps> = ({frame, fps, durationInFrames}) =
       />
 
       {/* Foreground lush ferns */}
-      <TropicalLeaf x={40} y={1890} scale={1.15} rotation={18} />
-      <TropicalLeaf x={1020} y={1910} scale={1.2} rotation={-22} fill="#1E8750" />
+      <TropicalLeaf x={40} y={1890} scale={1.15} rotation={18 + fernSway} />
+      <TropicalLeaf x={1020} y={1910} scale={1.2} rotation={-22 - fernSway} fill="#1E8750" />
+      <AmbientParticles variant="leaves" frame={frame} count={8} opacity={0.7} />
     </svg>
   );
 };
@@ -617,12 +639,14 @@ const StreamWalkScene: React.FC<SceneProps> = ({frame, fps, durationInFrames}) =
 /** Scene 10: Dangerous river with lurking caiman and branch snake */
 const CaimanRiverScene: React.FC<SceneProps> = ({frame, fps, durationInFrames}) => {
   const caimanX = interpolate(frame, [0, durationInFrames], [940, 660]);
+  const caimanBob = Math.sin(frame * 0.18) * 5;
   const snakeSway = Math.sin(frame * 0.25) * 14;
+  const layerDrift = interpolate(frame, [0, durationInFrames], [0, -35]);
 
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <SkyBackdrop id="sky-s10" topColor="#2A6F97" midColor="#40916C" bottomColor="#1B4332" />
-      <JungleLayer yBase={1020} color="#1B4332" highlightColor="#40916C" height={500} trees={7} />
+      <JungleLayer yBase={1020} color="#1B4332" highlightColor="#40916C" offsetX={layerDrift} height={500} trees={7} />
 
       {/* Overhanging tree branch + coiled green snake */}
       <path d="M -20 790 Q 320 740 520 845" fill="none" stroke="#5C4033" strokeWidth={52} strokeLinecap="round" />
@@ -651,9 +675,10 @@ const CaimanRiverScene: React.FC<SceneProps> = ({frame, fps, durationInFrames}) 
       {/* Deep teal river */}
       <rect x={-40} y={1390} width={1160} height={600} fill="#146C78" stroke={OUTLINE} strokeWidth={7} />
       <RiverRipples yStart={1430} height={470} frame={frame} color="rgba(180,250,255,0.4)" />
+      <AmbientParticles variant="spray" frame={frame} count={12} color="#B8F2FF" opacity={0.55} />
 
       {/* Caiman gliding in river */}
-      <g transform={`translate(${caimanX}, 1570)`}>
+      <g transform={`translate(${caimanX}, ${1570 + caimanBob})`}>
         {/* Back ridges */}
         <path d="M -110 20 L -85 -14 L -60 12 L -30 -16 L -5 12 L 25 -18 L 55 12" fill="#2D6A4F" stroke={OUTLINE} strokeWidth={5} strokeLinejoin="round" />
         {/* Head/snout above water */}
@@ -689,19 +714,21 @@ const CaimanRiverScene: React.FC<SceneProps> = ({frame, fps, durationInFrames}) 
 
 /** Scene 11: Dark indigo night storm, fireflies, insects & shivering */
 const NightStormJungleScene: React.FC<SceneProps> = ({frame, fps}) => {
+  const leafShake = Math.sin(frame * 0.32) * 2.5;
+
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <SkyBackdrop id="sky-s11" topColor="#0B132B" midColor="#1C2541" bottomColor="#3A506B" />
 
       {/* Glowing moon peek */}
-      <circle cx={820} cy={680} r={88} fill="#FEF9C3" opacity={0.2} />
+      <circle cx={820} cy={680} r={88 + Math.sin(frame * 0.08) * 6} fill="#FEF9C3" opacity={0.2} />
       <circle cx={820} cy={680} r={54} fill="#FEF08A" stroke={OUTLINE} strokeWidth={5} />
 
       <JungleLayer yBase={1080} color="#0F2C2E" highlightColor="#1C5D5E" height={600} trees={7} />
       <rect x={-40} y={1540} width={1160} height={440} fill="#16292B" stroke={OUTLINE} strokeWidth={7} />
 
       {/* Giant elephant-ear shelter leaf */}
-      <g transform="translate(520, 1180) rotate(-18)">
+      <g transform={`translate(520, ${1180 + leafShake}) rotate(${-18 + leafShake * 0.35})`}>
         <path
           d="M -290 60 Q -220 -170 40 -140 Q 250 -100 320 120 Q 100 50 -290 60 Z"
           fill="#227A4D"
@@ -728,19 +755,8 @@ const NightStormJungleScene: React.FC<SceneProps> = ({frame, fps}) => {
       />
 
       <AnimatedRain frame={frame} count={48} opacity={0.6} />
-
-      {/* Warm fireflies floating around */}
-      {Array.from({length: 10}).map((_, idx) => {
-        const fx = 140 + ((idx * 103) % 820) + Math.sin(frame * 0.1 + idx) * 28;
-        const fy = 860 + ((idx * 137) % 680) + Math.cos(frame * 0.08 + idx) * 22;
-        const glow = 0.45 + Math.sin(frame * 0.3 + idx * 1.4) * 0.4;
-        return (
-          <g key={idx}>
-            <circle cx={fx} cy={fy} r={18} fill="#FFE047" opacity={glow * 0.45} />
-            <circle cx={fx} cy={fy} r={6} fill="#FFF7A6" opacity={glow} />
-          </g>
-        );
-      })}
+      <AmbientParticles variant="rain_mist" frame={frame} count={14} color="#C7E8FF" opacity={0.42} />
+      <AmbientParticles variant="fireflies" frame={frame} count={12} opacity={0.95} />
     </svg>
   );
 };
@@ -748,12 +764,13 @@ const NightStormJungleScene: React.FC<SceneProps> = ({frame, fps}) => {
 /** Scene 12: Day 10 — discovering wooden canoe and palm-roofed hut */
 const CanoeHutScene: React.FC<SceneProps> = ({frame, fps, durationInFrames}) => {
   const approachX = interpolate(frame, [0, durationInFrames], [190, 340]);
+  const sunLift = interpolate(frame, [0, durationInFrames], [1005, 965]);
 
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <SkyBackdrop id="sky-s12" topColor="#457B9D" midColor="#F4A261" bottomColor="#FFE5A3" />
-      <SunRays cx={760} cy={980} frame={frame} color="#FFF3B0" opacity={0.32} />
-      <circle cx={760} cy={980} r={120} fill="#FFE066" stroke={OUTLINE} strokeWidth={6} />
+      <SunRays cx={760} cy={sunLift} frame={frame} color="#FFF3B0" opacity={0.32} />
+      <circle cx={760} cy={sunLift} r={120} fill="#FFE066" stroke={OUTLINE} strokeWidth={6} />
 
       <JungleLayer yBase={1110} color="#2B9348" highlightColor="#80B918" height={420} trees={8} />
 
@@ -803,17 +820,20 @@ const CanoeHutScene: React.FC<SceneProps> = ({frame, fps, durationInFrames}) => 
         frame={frame}
         fps={fps}
       />
+      <AmbientParticles variant="light_motes" frame={frame} count={14} color="#FFF1B0" opacity={0.8} />
     </svg>
   );
 };
 
 /** Scene 13: Rescued by friendly stunned local fishermen */
-const FishermenRescueScene: React.FC<SceneProps> = ({frame, fps}) => {
+const FishermenRescueScene: React.FC<SceneProps> = ({frame, fps, durationInFrames}) => {
+  const cloudDrift = interpolate(frame, [0, durationInFrames], [0, 52]);
+
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <SkyBackdrop id="sky-s13" topColor="#2EC4B6" midColor="#8BE0F0" bottomColor="#FFF3B0" />
-      <CartoonCloud x={210} y={620} scale={1.15} />
-      <CartoonCloud x={860} y={560} scale={1.3} />
+      <CartoonCloud x={210 + cloudDrift * 0.7} y={620} scale={1.15} />
+      <CartoonCloud x={860 - cloudDrift * 0.6} y={560} scale={1.3} />
 
       <JungleLayer yBase={1050} color="#2B9348" highlightColor="#74C69D" height={450} trees={8} />
 
@@ -874,6 +894,7 @@ const FishermenRescueScene: React.FC<SceneProps> = ({frame, fps}) => {
           strokeWidth={4}
         />
       ))}
+      <AmbientParticles variant="light_motes" frame={frame} count={16} color="#FFF9C4" opacity={0.85} />
     </svg>
   );
 };
@@ -881,6 +902,7 @@ const FishermenRescueScene: React.FC<SceneProps> = ({frame, fps}) => {
 /** Scene 14: Heroic finale — sole survivor 1 / 92 */
 const FinaleSurvivorScene: React.FC<SceneProps> = ({frame, fps}) => {
   const medalPop = spring({frame, fps, config: {damping: 10, stiffness: 120}});
+  const medalFloat = Math.sin(frame * 0.1) * 7;
 
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
@@ -909,7 +931,7 @@ const FinaleSurvivorScene: React.FC<SceneProps> = ({frame, fps}) => {
       />
 
       {/* Big cartoon stat card: 1 / 92 */}
-      <g transform={`translate(540, 860) scale(${medalPop})`}>
+      <g transform={`translate(540, ${860 + medalFloat}) scale(${medalPop})`}>
         <rect x={-230} y={-95} width={460} height={190} rx={36} fill="#141414" transform="translate(10, 10)" />
         <rect x={-230} y={-95} width={460} height={190} rx={36} fill="#FFD60A" stroke={OUTLINE} strokeWidth={8} />
         <text
@@ -936,9 +958,30 @@ const FinaleSurvivorScene: React.FC<SceneProps> = ({frame, fps}) => {
           ÚNICA SOBREVIVIENTE
         </text>
       </g>
+      <AmbientParticles variant="light_motes" frame={frame} count={20} color="#FFE66D" opacity={0.9} />
     </svg>
   );
 };
+
+export function getSceneCameraMood(sceneType: SceneType): CameraMood {
+  switch (sceneType) {
+    case 'plane_lightning':
+    case 'treetop_impact':
+      return 'impact';
+    case 'storm_fall':
+    case 'spinning_cabin':
+    case 'abyss_descent':
+    case 'caiman_river':
+    case 'night_storm_jungle':
+      return 'tension';
+    case 'canoe_hut':
+    case 'fishermen_rescue':
+    case 'finale_survivor':
+      return 'triumph';
+    default:
+      return 'calm';
+  }
+}
 
 export const SceneRenderer: React.FC<{
   sceneType: SceneType;
