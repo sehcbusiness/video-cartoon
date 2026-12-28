@@ -473,11 +473,11 @@
       ],
       "camera": {
         "zoomFrom": 1.0,
-        "zoomTo": 1.14,
+        "zoomTo": 1.32,
         "panXFrom": 0,
-        "panXTo": -18,
-        "panYFrom": -12,
-        "panYTo": 16
+        "panXTo": 0,
+        "panYFrom": -10,
+        "panYTo": 115
       },
       "startSec": 0.0,
       "endSec": 5.5,
@@ -507,12 +507,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.06,
-        "zoomTo": 1.16,
-        "panXFrom": 20,
-        "panXTo": -16,
-        "panYFrom": 10,
-        "panYTo": -10
+        "zoomFrom": 1.04,
+        "zoomTo": 1.3,
+        "panXFrom": -30,
+        "panXTo": 0,
+        "panYFrom": -35,
+        "panYTo": 75
       },
       "startSec": 5.5,
       "endSec": 9.3,
@@ -548,12 +548,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.0,
-        "zoomTo": 1.12,
-        "panXFrom": -20,
-        "panXTo": 18,
-        "panYFrom": 8,
-        "panYTo": -12
+        "zoomFrom": 1.04,
+        "zoomTo": 1.32,
+        "panXFrom": 75,
+        "panXTo": -105,
+        "panYFrom": 80,
+        "panYTo": 50
       },
       "startSec": 9.3,
       "endSec": 16.7,
@@ -589,12 +589,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.08,
-        "zoomTo": 1.01,
-        "panXFrom": 18,
-        "panXTo": -18,
-        "panYFrom": -8,
-        "panYTo": 10
+        "zoomFrom": 1.06,
+        "zoomTo": 1.24,
+        "panXFrom": 65,
+        "panXTo": -45,
+        "panYFrom": 15,
+        "panYTo": 55
       },
       "startSec": 16.7,
       "endSec": 22.5,
@@ -630,12 +630,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.0,
-        "zoomTo": 1.13,
-        "panXFrom": -14,
-        "panXTo": 16,
-        "panYFrom": 12,
-        "panYTo": -10
+        "zoomFrom": 1.02,
+        "zoomTo": 1.28,
+        "panXFrom": 70,
+        "panXTo": -85,
+        "panYFrom": 10,
+        "panYTo": 65
       },
       "startSec": 22.5,
       "endSec": 27.9,
@@ -671,12 +671,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.02,
-        "zoomTo": 1.12,
-        "panXFrom": -28,
-        "panXTo": 24,
-        "panYFrom": 0,
-        "panYTo": -8
+        "zoomFrom": 1.08,
+        "zoomTo": 1.24,
+        "panXFrom": 90,
+        "panXTo": -75,
+        "panYFrom": 10,
+        "panYTo": 45
       },
       "startSec": 27.9,
       "endSec": 33.3,
@@ -712,12 +712,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.1,
-        "zoomTo": 1.02,
-        "panXFrom": 16,
-        "panXTo": -16,
-        "panYFrom": -12,
-        "panYTo": 12
+        "zoomFrom": 1.02,
+        "zoomTo": 1.26,
+        "panXFrom": -20,
+        "panXTo": 15,
+        "panYFrom": -10,
+        "panYTo": 65
       },
       "startSec": 33.3,
       "endSec": 38.5,
@@ -753,12 +753,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.0,
-        "zoomTo": 1.16,
-        "panXFrom": 0,
-        "panXTo": 12,
-        "panYFrom": 14,
-        "panYTo": -14
+        "zoomFrom": 1.02,
+        "zoomTo": 1.36,
+        "panXFrom": 10,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": 105
       },
       "startSec": 38.5,
       "endSec": 44.3,
@@ -794,12 +794,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.08,
-        "zoomTo": 1.01,
-        "panXFrom": -18,
-        "panXTo": 16,
-        "panYFrom": 10,
-        "panYTo": -6
+        "zoomFrom": 1.18,
+        "zoomTo": 1.04,
+        "panXFrom": -55,
+        "panXTo": 45,
+        "panYFrom": 45,
+        "panYTo": -10
       },
       "startSec": 44.3,
       "endSec": 49.7,
@@ -835,12 +835,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.0,
-        "zoomTo": 1.15,
-        "panXFrom": 14,
-        "panXTo": -14,
-        "panYFrom": 16,
-        "panYTo": -18
+        "zoomFrom": 1.04,
+        "zoomTo": 1.28,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 35,
+        "panYTo": 85
       },
       "startSec": 49.7,
       "endSec": 55.1,
@@ -876,12 +876,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.04,
-        "zoomTo": 1.13,
-        "panXFrom": 24,
-        "panXTo": -26,
-        "panYFrom": -6,
-        "panYTo": 8
+        "zoomFrom": 1.28,
+        "zoomTo": 1.04,
+        "panXFrom": 75,
+        "panXTo": -50,
+        "panYFrom": 30,
+        "panYTo": -10
       },
       "startSec": 55.1,
       "endSec": 60.5,
@@ -911,12 +911,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.12,
-        "zoomTo": 1.0,
-        "panXFrom": -12,
-        "panXTo": 12,
-        "panYFrom": -12,
-        "panYTo": 10
+        "zoomFrom": 1.06,
+        "zoomTo": 1.24,
+        "panXFrom": -45,
+        "panXTo": 45,
+        "panYFrom": -15,
+        "panYTo": 55
       },
       "startSec": 60.5,
       "endSec": 65.9,
@@ -952,12 +952,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.0,
-        "zoomTo": 1.12,
-        "panXFrom": -18,
-        "panXTo": 18,
-        "panYFrom": 6,
-        "panYTo": -10
+        "zoomFrom": 1.06,
+        "zoomTo": 1.26,
+        "panXFrom": 60,
+        "panXTo": -45,
+        "panYFrom": 25,
+        "panYTo": 80
       },
       "startSec": 65.9,
       "endSec": 71.7,
@@ -993,12 +993,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.05,
-        "zoomTo": 1.15,
-        "panXFrom": 22,
-        "panXTo": -20,
-        "panYFrom": 8,
-        "panYTo": -8
+        "zoomFrom": 1.06,
+        "zoomTo": 1.26,
+        "panXFrom": 85,
+        "panXTo": -70,
+        "panYFrom": 10,
+        "panYTo": 55
       },
       "startSec": 71.7,
       "endSec": 77.5,
@@ -1034,12 +1034,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.0,
-        "zoomTo": 1.14,
-        "panXFrom": -16,
-        "panXTo": 16,
-        "panYFrom": -10,
-        "panYTo": 14
+        "zoomFrom": 1.02,
+        "zoomTo": 1.3,
+        "panXFrom": -20,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": 90
       },
       "startSec": 77.5,
       "endSec": 83.3,
@@ -1075,12 +1075,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.1,
-        "zoomTo": 1.0,
-        "panXFrom": 16,
-        "panXTo": -16,
-        "panYFrom": -6,
-        "panYTo": 10
+        "zoomFrom": 1.24,
+        "zoomTo": 1.08,
+        "panXFrom": 35,
+        "panXTo": -20,
+        "panYFrom": 65,
+        "panYTo": -15
       },
       "startSec": 83.3,
       "endSec": 88.5,
@@ -1122,12 +1122,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.02,
-        "zoomTo": 1.15,
-        "panXFrom": -24,
-        "panXTo": 22,
-        "panYFrom": -8,
-        "panYTo": 12
+        "zoomFrom": 1.08,
+        "zoomTo": 1.26,
+        "panXFrom": 90,
+        "panXTo": -80,
+        "panYFrom": 0,
+        "panYTo": 45
       },
       "startSec": 88.5,
       "endSec": 93.9,
@@ -1163,12 +1163,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.0,
-        "zoomTo": 1.14,
+        "zoomFrom": 1.02,
+        "zoomTo": 1.32,
         "panXFrom": 0,
         "panXTo": 0,
-        "panYFrom": 14,
-        "panYTo": -14
+        "panYFrom": 20,
+        "panYTo": 100
       },
       "startSec": 93.9,
       "endSec": 98.7,
@@ -1198,12 +1198,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.08,
-        "zoomTo": 1.0,
-        "panXFrom": -12,
-        "panXTo": 12,
-        "panYFrom": 6,
-        "panYTo": -8
+        "zoomFrom": 1.26,
+        "zoomTo": 1.04,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 50,
+        "panYTo": -15
       },
       "startSec": 98.7,
       "endSec": 103.1,
@@ -1245,12 +1245,12 @@
         }
       ],
       "camera": {
-        "zoomFrom": 1.12,
+        "zoomFrom": 1.26,
         "zoomTo": 1.0,
-        "panXFrom": 14,
+        "panXFrom": 40,
         "panXTo": 0,
-        "panYFrom": 12,
-        "panYTo": -12
+        "panYFrom": 50,
+        "panYTo": -10
       },
       "startSec": 103.1,
       "endSec": 111.55,

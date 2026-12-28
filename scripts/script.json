@@ -21,13 +21,40 @@
       "highlightColor": "yellow",
       "cameraMood": "impact",
       "sfx": [
-        { "file": "impact.mp3", "offsetSec": 0.0, "volume": 0.28, "event": "hook_hit" },
-        { "file": "tick.mp3", "offsetSec": 0.55, "volume": 0.18, "event": "clock_tick_1" },
-        { "file": "tick.mp3", "offsetSec": 1.35, "volume": 0.18, "event": "clock_tick_2" },
-        { "file": "clock_chime.mp3", "offsetSec": 2.4, "volume": 0.20, "event": "four_am_chime" }
+        {
+          "file": "impact.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.28,
+          "event": "hook_hit"
+        },
+        {
+          "file": "tick.mp3",
+          "offsetSec": 0.55,
+          "volume": 0.18,
+          "event": "clock_tick_1"
+        },
+        {
+          "file": "tick.mp3",
+          "offsetSec": 1.35,
+          "volume": 0.18,
+          "event": "clock_tick_2"
+        },
+        {
+          "file": "clock_chime.mp3",
+          "offsetSec": 2.4,
+          "volume": 0.2,
+          "event": "four_am_chime"
+        }
       ],
       "durationInSeconds": 5.5,
-      "camera": { "zoomFrom": 1.0, "zoomTo": 1.14, "panXFrom": 0, "panXTo": -18, "panYFrom": -12, "panYTo": 16 }
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.32,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": -10,
+        "panYTo": 115
+      }
     },
     {
       "id": "scene-02-hook-phone-call",
@@ -39,11 +66,28 @@
       "highlightColor": "red",
       "cameraMood": "tension",
       "sfx": [
-        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.20, "event": "cut_whoosh" },
-        { "file": "phone_ring.mp3", "offsetSec": 0.25, "volume": 0.26, "event": "rotary_ring" }
+        {
+          "file": "whoosh.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.2,
+          "event": "cut_whoosh"
+        },
+        {
+          "file": "phone_ring.mp3",
+          "offsetSec": 0.25,
+          "volume": 0.26,
+          "event": "rotary_ring"
+        }
       ],
       "durationInSeconds": 3.8,
-      "camera": { "zoomFrom": 1.06, "zoomTo": 1.16, "panXFrom": 20, "panXTo": -16, "panYFrom": 10, "panYTo": -10 }
+      "camera": {
+        "zoomFrom": 1.04,
+        "zoomTo": 1.3,
+        "panXFrom": -30,
+        "panXTo": 0,
+        "panYFrom": -35,
+        "panYTo": 75
+      }
     },
     {
       "id": "scene-03-vault-blueprint",
@@ -55,12 +99,34 @@
       "highlightColor": "yellow",
       "cameraMood": "noir",
       "sfx": [
-        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "blueprint_in" },
-        { "file": "paper.mp3", "offsetSec": 0.45, "volume": 0.22, "event": "blueprint_unfold" },
-        { "file": "pop.mp3", "offsetSec": 2.2, "volume": 0.16, "event": "target_pin" }
+        {
+          "file": "whoosh.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.18,
+          "event": "blueprint_in"
+        },
+        {
+          "file": "paper.mp3",
+          "offsetSec": 0.45,
+          "volume": 0.22,
+          "event": "blueprint_unfold"
+        },
+        {
+          "file": "pop.mp3",
+          "offsetSec": 2.2,
+          "volume": 0.16,
+          "event": "target_pin"
+        }
       ],
       "durationInSeconds": 7.4,
-      "camera": { "zoomFrom": 1.0, "zoomTo": 1.12, "panXFrom": -20, "panXTo": 18, "panYFrom": 8, "panYTo": -12 }
+      "camera": {
+        "zoomFrom": 1.04,
+        "zoomTo": 1.32,
+        "panXFrom": 75,
+        "panXTo": -105,
+        "panYFrom": 80,
+        "panYTo": 50
+      }
     },
     {
       "id": "scene-04-crew-planning",
@@ -72,12 +138,34 @@
       "highlightColor": "yellow",
       "cameraMood": "noir",
       "sfx": [
-        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
-        { "file": "impact.mp3", "offsetSec": 1.5, "volume": 0.19, "event": "table_slam" },
-        { "file": "pop.mp3", "offsetSec": 3.2, "volume": 0.14, "event": "name_tag" }
+        {
+          "file": "whoosh.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.18,
+          "event": "cut_whoosh"
+        },
+        {
+          "file": "impact.mp3",
+          "offsetSec": 1.5,
+          "volume": 0.19,
+          "event": "table_slam"
+        },
+        {
+          "file": "pop.mp3",
+          "offsetSec": 3.2,
+          "volume": 0.14,
+          "event": "name_tag"
+        }
       ],
       "durationInSeconds": 5.8,
-      "camera": { "zoomFrom": 1.08, "zoomTo": 1.01, "panXFrom": 18, "panXTo": -18, "panYFrom": -8, "panYTo": 10 }
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 1.24,
+        "panXFrom": 65,
+        "panXTo": -45,
+        "panYFrom": 15,
+        "panYTo": 55
+      }
     },
     {
       "id": "scene-05-inside-man",
@@ -89,12 +177,34 @@
       "highlightColor": "emerald",
       "cameraMood": "tension",
       "sfx": [
-        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
-        { "file": "lock.mp3", "offsetSec": 1.6, "volume": 0.22, "event": "keycard_click" },
-        { "file": "tick.mp3", "offsetSec": 3.4, "volume": 0.15, "event": "shift_tick" }
+        {
+          "file": "whoosh.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.18,
+          "event": "cut_whoosh"
+        },
+        {
+          "file": "lock.mp3",
+          "offsetSec": 1.6,
+          "volume": 0.22,
+          "event": "keycard_click"
+        },
+        {
+          "file": "tick.mp3",
+          "offsetSec": 3.4,
+          "volume": 0.15,
+          "event": "shift_tick"
+        }
       ],
       "durationInSeconds": 5.4,
-      "camera": { "zoomFrom": 1.0, "zoomTo": 1.13, "panXFrom": -14, "panXTo": 16, "panYFrom": 12, "panYTo": -10 }
+      "camera": {
+        "zoomFrom": 1.02,
+        "zoomTo": 1.28,
+        "panXFrom": 70,
+        "panXTo": -85,
+        "panYFrom": 10,
+        "panYTo": 65
+      }
     },
     {
       "id": "scene-06-cargo-truck",
@@ -106,12 +216,34 @@
       "highlightColor": "yellow",
       "cameraMood": "tension",
       "sfx": [
-        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
-        { "file": "car.mp3", "offsetSec": 0.35, "volume": 0.22, "event": "van_approach" },
-        { "file": "door.mp3", "offsetSec": 3.8, "volume": 0.20, "event": "van_door" }
+        {
+          "file": "whoosh.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.18,
+          "event": "cut_whoosh"
+        },
+        {
+          "file": "car.mp3",
+          "offsetSec": 0.35,
+          "volume": 0.22,
+          "event": "van_approach"
+        },
+        {
+          "file": "door.mp3",
+          "offsetSec": 3.8,
+          "volume": 0.2,
+          "event": "van_door"
+        }
       ],
       "durationInSeconds": 5.4,
-      "camera": { "zoomFrom": 1.02, "zoomTo": 1.12, "panXFrom": -28, "panXTo": 24, "panYFrom": 0, "panYTo": -8 }
+      "camera": {
+        "zoomFrom": 1.08,
+        "zoomTo": 1.24,
+        "panXFrom": 90,
+        "panXTo": -75,
+        "panYFrom": 10,
+        "panYTo": 45
+      }
     },
     {
       "id": "scene-07-masked-breach",
@@ -123,12 +255,34 @@
       "highlightColor": "red",
       "cameraMood": "tension",
       "sfx": [
-        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
-        { "file": "footsteps.mp3", "offsetSec": 0.4, "volume": 0.22, "event": "sneak_steps" },
-        { "file": "door.mp3", "offsetSec": 2.9, "volume": 0.22, "event": "bay_door_open" }
+        {
+          "file": "whoosh.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.18,
+          "event": "cut_whoosh"
+        },
+        {
+          "file": "footsteps.mp3",
+          "offsetSec": 0.4,
+          "volume": 0.22,
+          "event": "sneak_steps"
+        },
+        {
+          "file": "door.mp3",
+          "offsetSec": 2.9,
+          "volume": 0.22,
+          "event": "bay_door_open"
+        }
       ],
       "durationInSeconds": 5.2,
-      "camera": { "zoomFrom": 1.1, "zoomTo": 1.02, "panXFrom": 16, "panXTo": -16, "panYFrom": -12, "panYTo": 12 }
+      "camera": {
+        "zoomFrom": 1.02,
+        "zoomTo": 1.26,
+        "panXFrom": -20,
+        "panXTo": 15,
+        "panYFrom": -10,
+        "panYTo": 65
+      }
     },
     {
       "id": "scene-08-vault-doors",
@@ -140,12 +294,34 @@
       "highlightColor": "emerald",
       "cameraMood": "impact",
       "sfx": [
-        { "file": "riser.mp3", "offsetSec": 0.2, "volume": 0.18, "event": "vault_tension" },
-        { "file": "lock.mp3", "offsetSec": 2.5, "volume": 0.26, "event": "vault_unlock" },
-        { "file": "impact.mp3", "offsetSec": 3.4, "volume": 0.22, "event": "vault_swing" }
+        {
+          "file": "riser.mp3",
+          "offsetSec": 0.2,
+          "volume": 0.18,
+          "event": "vault_tension"
+        },
+        {
+          "file": "lock.mp3",
+          "offsetSec": 2.5,
+          "volume": 0.26,
+          "event": "vault_unlock"
+        },
+        {
+          "file": "impact.mp3",
+          "offsetSec": 3.4,
+          "volume": 0.22,
+          "event": "vault_swing"
+        }
       ],
       "durationInSeconds": 5.8,
-      "camera": { "zoomFrom": 1.0, "zoomTo": 1.16, "panXFrom": 0, "panXTo": 12, "panYFrom": 14, "panYTo": -14 }
+      "camera": {
+        "zoomFrom": 1.02,
+        "zoomTo": 1.36,
+        "panXFrom": 10,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": 105
+      }
     },
     {
       "id": "scene-09-guards-tied",
@@ -157,12 +333,34 @@
       "highlightColor": "yellow",
       "cameraMood": "tension",
       "sfx": [
-        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
-        { "file": "heartbeat.mp3", "offsetSec": 0.6, "volume": 0.24, "event": "tension_pulse_1" },
-        { "file": "heartbeat.mp3", "offsetSec": 2.4, "volume": 0.24, "event": "tension_pulse_2" }
+        {
+          "file": "whoosh.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.18,
+          "event": "cut_whoosh"
+        },
+        {
+          "file": "heartbeat.mp3",
+          "offsetSec": 0.6,
+          "volume": 0.24,
+          "event": "tension_pulse_1"
+        },
+        {
+          "file": "heartbeat.mp3",
+          "offsetSec": 2.4,
+          "volume": 0.24,
+          "event": "tension_pulse_2"
+        }
       ],
       "durationInSeconds": 5.4,
-      "camera": { "zoomFrom": 1.08, "zoomTo": 1.01, "panXFrom": -18, "panXTo": 16, "panYFrom": 10, "panYTo": -6 }
+      "camera": {
+        "zoomFrom": 1.18,
+        "zoomTo": 1.04,
+        "panXFrom": -55,
+        "panXTo": 45,
+        "panYFrom": 45,
+        "panYTo": -10
+      }
     },
     {
       "id": "scene-10-cash-stacks",
@@ -174,12 +372,34 @@
       "highlightColor": "emerald",
       "cameraMood": "impact",
       "sfx": [
-        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
-        { "file": "cash.mp3", "offsetSec": 0.45, "volume": 0.24, "event": "bills_count" },
-        { "file": "impact.mp3", "offsetSec": 2.8, "volume": 0.20, "event": "crate_drop" }
+        {
+          "file": "whoosh.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.18,
+          "event": "cut_whoosh"
+        },
+        {
+          "file": "cash.mp3",
+          "offsetSec": 0.45,
+          "volume": 0.24,
+          "event": "bills_count"
+        },
+        {
+          "file": "impact.mp3",
+          "offsetSec": 2.8,
+          "volume": 0.2,
+          "event": "crate_drop"
+        }
       ],
       "durationInSeconds": 5.4,
-      "camera": { "zoomFrom": 1.0, "zoomTo": 1.15, "panXFrom": 14, "panXTo": -14, "panYFrom": 16, "panYTo": -18 }
+      "camera": {
+        "zoomFrom": 1.04,
+        "zoomTo": 1.28,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 35,
+        "panYTo": 85
+      }
     },
     {
       "id": "scene-11-silent-escape",
@@ -191,12 +411,34 @@
       "highlightColor": "yellow",
       "cameraMood": "tension",
       "sfx": [
-        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.20, "event": "escape_whoosh" },
-        { "file": "car.mp3", "offsetSec": 0.8, "volume": 0.22, "event": "getaway_drive" },
-        { "file": "tick.mp3", "offsetSec": 3.1, "volume": 0.16, "event": "clock_clear" }
+        {
+          "file": "whoosh.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.2,
+          "event": "escape_whoosh"
+        },
+        {
+          "file": "car.mp3",
+          "offsetSec": 0.8,
+          "volume": 0.22,
+          "event": "getaway_drive"
+        },
+        {
+          "file": "tick.mp3",
+          "offsetSec": 3.1,
+          "volume": 0.16,
+          "event": "clock_clear"
+        }
       ],
       "durationInSeconds": 5.4,
-      "camera": { "zoomFrom": 1.04, "zoomTo": 1.13, "panXFrom": 24, "panXTo": -26, "panYFrom": -6, "panYTo": 8 }
+      "camera": {
+        "zoomFrom": 1.28,
+        "zoomTo": 1.04,
+        "panXFrom": 75,
+        "panXTo": -50,
+        "panYFrom": 30,
+        "panYTo": -10
+      }
     },
     {
       "id": "scene-12-morning-alarm",
@@ -208,11 +450,28 @@
       "highlightColor": "red",
       "cameraMood": "impact",
       "sfx": [
-        { "file": "alarm.mp3", "offsetSec": 0.1, "volume": 0.22, "event": "vault_alarm" },
-        { "file": "siren.mp3", "offsetSec": 1.8, "volume": 0.20, "event": "police_siren" }
+        {
+          "file": "alarm.mp3",
+          "offsetSec": 0.1,
+          "volume": 0.22,
+          "event": "vault_alarm"
+        },
+        {
+          "file": "siren.mp3",
+          "offsetSec": 1.8,
+          "volume": 0.2,
+          "event": "police_siren"
+        }
       ],
       "durationInSeconds": 5.4,
-      "camera": { "zoomFrom": 1.12, "zoomTo": 1.0, "panXFrom": -12, "panXTo": 12, "panYFrom": -12, "panYTo": 10 }
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 1.24,
+        "panXFrom": -45,
+        "panXTo": 45,
+        "panYFrom": -15,
+        "panYTo": 55
+      }
     },
     {
       "id": "scene-13-evidence-board",
@@ -224,12 +483,34 @@
       "highlightColor": "yellow",
       "cameraMood": "noir",
       "sfx": [
-        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
-        { "file": "paper.mp3", "offsetSec": 0.8, "volume": 0.20, "event": "pin_photo" },
-        { "file": "pop.mp3", "offsetSec": 2.9, "volume": 0.15, "event": "string_connect" }
+        {
+          "file": "whoosh.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.18,
+          "event": "cut_whoosh"
+        },
+        {
+          "file": "paper.mp3",
+          "offsetSec": 0.8,
+          "volume": 0.2,
+          "event": "pin_photo"
+        },
+        {
+          "file": "pop.mp3",
+          "offsetSec": 2.9,
+          "volume": 0.15,
+          "event": "string_connect"
+        }
       ],
       "durationInSeconds": 5.8,
-      "camera": { "zoomFrom": 1.0, "zoomTo": 1.12, "panXFrom": -18, "panXTo": 18, "panYFrom": 6, "panYTo": -10 }
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 1.26,
+        "panXFrom": 60,
+        "panXTo": -45,
+        "panYFrom": 25,
+        "panYTo": 80
+      }
     },
     {
       "id": "scene-14-luxury-cars",
@@ -241,12 +522,34 @@
       "highlightColor": "red",
       "cameraMood": "tension",
       "sfx": [
-        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
-        { "file": "car.mp3", "offsetSec": 0.65, "volume": 0.23, "event": "luxury_rev" },
-        { "file": "glass.mp3", "offsetSec": 2.7, "volume": 0.18, "event": "glint_flash" }
+        {
+          "file": "whoosh.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.18,
+          "event": "cut_whoosh"
+        },
+        {
+          "file": "car.mp3",
+          "offsetSec": 0.65,
+          "volume": 0.23,
+          "event": "luxury_rev"
+        },
+        {
+          "file": "glass.mp3",
+          "offsetSec": 2.7,
+          "volume": 0.18,
+          "event": "glint_flash"
+        }
       ],
       "durationInSeconds": 5.8,
-      "camera": { "zoomFrom": 1.05, "zoomTo": 1.15, "panXFrom": 22, "panXTo": -20, "panYFrom": 8, "panYTo": -8 }
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 1.26,
+        "panXFrom": 85,
+        "panXTo": -70,
+        "panYFrom": 10,
+        "panYTo": 55
+      }
     },
     {
       "id": "scene-15-reckless-spending",
@@ -258,12 +561,34 @@
       "highlightColor": "yellow",
       "cameraMood": "tension",
       "sfx": [
-        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
-        { "file": "cash.mp3", "offsetSec": 0.5, "volume": 0.22, "event": "spend_spray" },
-        { "file": "glass.mp3", "offsetSec": 2.5, "volume": 0.18, "event": "champagne_clink" }
+        {
+          "file": "whoosh.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.18,
+          "event": "cut_whoosh"
+        },
+        {
+          "file": "cash.mp3",
+          "offsetSec": 0.5,
+          "volume": 0.22,
+          "event": "spend_spray"
+        },
+        {
+          "file": "glass.mp3",
+          "offsetSec": 2.5,
+          "volume": 0.18,
+          "event": "champagne_clink"
+        }
       ],
       "durationInSeconds": 5.8,
-      "camera": { "zoomFrom": 1.0, "zoomTo": 1.14, "panXFrom": -16, "panXTo": 16, "panYFrom": -10, "panYTo": 14 }
+      "camera": {
+        "zoomFrom": 1.02,
+        "zoomTo": 1.3,
+        "panXFrom": -20,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": 90
+      }
     },
     {
       "id": "scene-16-fbi-surveillance",
@@ -275,12 +600,34 @@
       "highlightColor": "blue",
       "cameraMood": "noir",
       "sfx": [
-        { "file": "riser.mp3", "offsetSec": 0.15, "volume": 0.18, "event": "radar_riser" },
-        { "file": "pop.mp3", "offsetSec": 1.9, "volume": 0.16, "event": "target_lock" },
-        { "file": "tick.mp3", "offsetSec": 3.4, "volume": 0.16, "event": "camera_shutter" }
+        {
+          "file": "riser.mp3",
+          "offsetSec": 0.15,
+          "volume": 0.18,
+          "event": "radar_riser"
+        },
+        {
+          "file": "pop.mp3",
+          "offsetSec": 1.9,
+          "volume": 0.16,
+          "event": "target_lock"
+        },
+        {
+          "file": "tick.mp3",
+          "offsetSec": 3.4,
+          "volume": 0.16,
+          "event": "camera_shutter"
+        }
       ],
       "durationInSeconds": 5.2,
-      "camera": { "zoomFrom": 1.1, "zoomTo": 1.0, "panXFrom": 16, "panXTo": -16, "panYFrom": -6, "panYTo": 10 }
+      "camera": {
+        "zoomFrom": 1.24,
+        "zoomTo": 1.08,
+        "panXFrom": 35,
+        "panXTo": -20,
+        "panYFrom": 65,
+        "panYTo": -15
+      }
     },
     {
       "id": "scene-17-domino-fall",
@@ -292,13 +639,40 @@
       "highlightColor": "red",
       "cameraMood": "impact",
       "sfx": [
-        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
-        { "file": "impact.mp3", "offsetSec": 0.8, "volume": 0.20, "event": "domino_1" },
-        { "file": "impact.mp3", "offsetSec": 1.65, "volume": 0.22, "event": "domino_2" },
-        { "file": "glass.mp3", "offsetSec": 2.8, "volume": 0.20, "event": "trust_shatter" }
+        {
+          "file": "whoosh.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.18,
+          "event": "cut_whoosh"
+        },
+        {
+          "file": "impact.mp3",
+          "offsetSec": 0.8,
+          "volume": 0.2,
+          "event": "domino_1"
+        },
+        {
+          "file": "impact.mp3",
+          "offsetSec": 1.65,
+          "volume": 0.22,
+          "event": "domino_2"
+        },
+        {
+          "file": "glass.mp3",
+          "offsetSec": 2.8,
+          "volume": 0.2,
+          "event": "trust_shatter"
+        }
       ],
       "durationInSeconds": 5.4,
-      "camera": { "zoomFrom": 1.02, "zoomTo": 1.15, "panXFrom": -24, "panXTo": 22, "panYFrom": -8, "panYTo": 12 }
+      "camera": {
+        "zoomFrom": 1.08,
+        "zoomTo": 1.26,
+        "panXFrom": 90,
+        "panXTo": -80,
+        "panYFrom": 0,
+        "panYTo": 45
+      }
     },
     {
       "id": "scene-18-golden-handcuffs",
@@ -310,12 +684,34 @@
       "highlightColor": "yellow",
       "cameraMood": "noir",
       "sfx": [
-        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
-        { "file": "lock.mp3", "offsetSec": 1.6, "volume": 0.26, "event": "handcuff_snap" },
-        { "file": "siren.mp3", "offsetSec": 2.8, "volume": 0.16, "event": "distant_siren" }
+        {
+          "file": "whoosh.mp3",
+          "offsetSec": 0.0,
+          "volume": 0.18,
+          "event": "cut_whoosh"
+        },
+        {
+          "file": "lock.mp3",
+          "offsetSec": 1.6,
+          "volume": 0.26,
+          "event": "handcuff_snap"
+        },
+        {
+          "file": "siren.mp3",
+          "offsetSec": 2.8,
+          "volume": 0.16,
+          "event": "distant_siren"
+        }
       ],
       "durationInSeconds": 4.8,
-      "camera": { "zoomFrom": 1.0, "zoomTo": 1.14, "panXFrom": 0, "panXTo": 0, "panYFrom": 14, "panYTo": -14 }
+      "camera": {
+        "zoomFrom": 1.02,
+        "zoomTo": 1.32,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 20,
+        "panYTo": 100
+      }
     },
     {
       "id": "scene-19-vanished-cash",
@@ -327,11 +723,28 @@
       "highlightColor": "emerald",
       "cameraMood": "noir",
       "sfx": [
-        { "file": "riser.mp3", "offsetSec": 0.2, "volume": 0.18, "event": "loop_setup_riser" },
-        { "file": "whoosh.mp3", "offsetSec": 2.1, "volume": 0.20, "event": "cash_vanish" }
+        {
+          "file": "riser.mp3",
+          "offsetSec": 0.2,
+          "volume": 0.18,
+          "event": "loop_setup_riser"
+        },
+        {
+          "file": "whoosh.mp3",
+          "offsetSec": 2.1,
+          "volume": 0.2,
+          "event": "cash_vanish"
+        }
       ],
       "durationInSeconds": 4.4,
-      "camera": { "zoomFrom": 1.08, "zoomTo": 1.0, "panXFrom": -12, "panXTo": 12, "panYFrom": 6, "panYTo": -8 }
+      "camera": {
+        "zoomFrom": 1.26,
+        "zoomTo": 1.04,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 50,
+        "panYTo": -15
+      }
     },
     {
       "id": "scene-20-loop-bridge",
@@ -343,13 +756,40 @@
       "highlightColor": "yellow",
       "cameraMood": "loop",
       "sfx": [
-        { "file": "phone_ring.mp3", "offsetSec": 1.6, "volume": 0.22, "event": "loop_phone_ring" },
-        { "file": "tick.mp3", "offsetSec": 4.2, "volume": 0.18, "event": "loop_tick_1" },
-        { "file": "tick.mp3", "offsetSec": 5.2, "volume": 0.18, "event": "loop_tick_2" },
-        { "file": "success.mp3", "offsetSec": 6.4, "volume": 0.18, "event": "loop_resolve" }
+        {
+          "file": "phone_ring.mp3",
+          "offsetSec": 1.6,
+          "volume": 0.22,
+          "event": "loop_phone_ring"
+        },
+        {
+          "file": "tick.mp3",
+          "offsetSec": 4.2,
+          "volume": 0.18,
+          "event": "loop_tick_1"
+        },
+        {
+          "file": "tick.mp3",
+          "offsetSec": 5.2,
+          "volume": 0.18,
+          "event": "loop_tick_2"
+        },
+        {
+          "file": "success.mp3",
+          "offsetSec": 6.4,
+          "volume": 0.18,
+          "event": "loop_resolve"
+        }
       ],
       "durationInSeconds": 8.2,
-      "camera": { "zoomFrom": 1.12, "zoomTo": 1.0, "panXFrom": 14, "panXTo": 0, "panYFrom": 12, "panYTo": -12 }
+      "camera": {
+        "zoomFrom": 1.26,
+        "zoomTo": 1.0,
+        "panXFrom": 40,
+        "panXTo": 0,
+        "panYFrom": 50,
+        "panYTo": -10
+      }
     }
   ]
 }
