@@ -12,6 +12,13 @@ export interface KaraokeCaptionsProps {
 
 const MAX_WORDS_PER_GROUP = 4;
 
+const HIGHLIGHT_PALETTES: Record<HighlightColor, {bg: string; fg: string}> = {
+  yellow: {bg: '#FFD60A', fg: '#0F1117'},
+  blue: {bg: '#1D6BFF', fg: '#FFFFFF'},
+  red: {bg: '#E63946', fg: '#FFFFFF'},
+  emerald: {bg: '#10B981', fg: '#071410'},
+};
+
 interface WordGroup {
   sceneId: string;
   words: WordTiming[];
@@ -62,7 +69,6 @@ export const KaraokeCaptions: React.FC<KaraokeCaptionsProps> = ({
     return null;
   }
 
-  // Pick active group (or hold briefly on the most recent group during tiny pauses)
   let activeGroup = groups[0];
   for (let i = 0; i < groups.length; i++) {
     const g = groups[i];
@@ -76,47 +82,45 @@ export const KaraokeCaptions: React.FC<KaraokeCaptionsProps> = ({
     }
   }
 
-  // Find the active word inside the group
   let activeWordIdx = 0;
   for (let i = 0; i < activeGroup.words.length; i++) {
-    if (currentTimeSec >= activeGroup.words[i].startSec) {
+    if (currentTimeSec >= activeGroup.words[i].startSec - 0.025) {
       activeWordIdx = i;
     }
   }
 
-  const isYellow = highlightColor === 'yellow';
-  const boxBg = isYellow ? '#FFD60A' : '#1D6BFF';
-  const boxText = isYellow ? '#141414' : '#FFFFFF';
+  const palette = HIGHLIGHT_PALETTES[highlightColor] ?? HIGHLIGHT_PALETTES.yellow;
 
   return (
     <div
       style={{
         position: 'absolute',
-        top: 235,
-        left: 72,
-        right: 72,
-        minHeight: 220,
+        top: 1175,
+        left: 64,
+        right: 64,
+        minHeight: 230,
         display: 'flex',
         flexWrap: 'wrap',
         justifyContent: 'center',
         alignItems: 'center',
         alignContent: 'center',
-        columnGap: 18,
+        columnGap: 16,
         rowGap: 14,
         pointerEvents: 'none',
       }}
     >
       {activeGroup.words.map((item, idx) => {
         const isActive = idx === activeWordIdx && currentTimeSec >= item.startSec - 0.04;
+        const isPast = idx < activeWordIdx;
         const wordElapsedFrames = Math.max(0, (currentTimeSec - item.startSec) * fps);
         const wordPop = isActive
           ? spring({
               frame: wordElapsedFrames,
               fps,
-              config: {damping: 12, stiffness: 260},
+              config: {damping: 12, stiffness: 280},
             })
           : 0;
-        const scale = isActive ? 1 + 0.09 * Math.min(1, wordPop) : 1;
+        const scale = isActive ? 1 + 0.1 * Math.min(1, wordPop) : 1;
 
         return (
           <span
@@ -125,19 +129,21 @@ export const KaraokeCaptions: React.FC<KaraokeCaptionsProps> = ({
               display: 'inline-block',
               fontFamily,
               fontWeight: 900,
-              fontSize: 64,
+              fontSize: 62,
               lineHeight: 1.12,
               textTransform: 'uppercase',
-              letterSpacing: -0.5,
-              padding: isActive ? '6px 20px 8px 20px' : '6px 6px 8px 6px',
+              letterSpacing: -0.6,
+              textAlign: 'center',
+              padding: isActive ? '6px 22px 8px 22px' : '6px 6px 8px 6px',
               borderRadius: isActive ? 20 : 0,
-              backgroundColor: isActive ? boxBg : 'transparent',
-              color: isActive ? boxText : '#FFFFFF',
-              border: isActive ? '5px solid #141414' : '5px solid transparent',
-              boxShadow: isActive ? '0px 7px 0px #141414' : 'none',
-              WebkitTextStroke: isActive ? '0px transparent' : '11px #141414',
+              backgroundColor: isActive ? palette.bg : 'transparent',
+              color: isActive ? palette.fg : isPast ? '#E2E8F0' : '#FFFFFF',
+              border: isActive ? '5px solid #0F1117' : '5px solid transparent',
+              boxShadow: isActive ? '0px 8px 0px #0F1117' : 'none',
+              WebkitTextStroke: isActive ? '0px transparent' : '11px #0F1117',
               paintOrder: 'stroke fill',
-              textShadow: isActive ? 'none' : '0px 6px 0px rgba(20, 20, 20, 0.9)',
+              textShadow: isActive ? 'none' : '0px 6px 0px rgba(15, 17, 23, 0.92)',
+              opacity: isActive ? 1 : isPast ? 0.95 : 0.92,
               transform: `scale(${scale})`,
               transformOrigin: 'center center',
             }}

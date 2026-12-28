@@ -1,27 +1,33 @@
 import React from 'react';
 import {interpolate, spring} from 'remotion';
+import {OUTLINE} from './CartoonBackgrounds';
 
 export type CharacterPose =
-  | 'falling'
   | 'standing'
   | 'walking'
-  | 'sitting'
   | 'pointing'
-  | 'waving'
-  | 'injured'
+  | 'sneaking'
+  | 'tied'
   | 'celebrating'
-  | 'huddled';
+  | 'phone'
+  | 'driving';
 
 export type CharacterExpression =
-  | 'panicked'
+  | 'smirk'
   | 'shocked'
-  | 'determined'
-  | 'dizzy'
-  | 'relieved'
-  | 'smiling'
+  | 'nervous'
+  | 'focused'
+  | 'angry'
+  | 'deadpan'
   | 'speaking';
 
-export type CharacterVariant = 'juliane' | 'father' | 'fishermanA' | 'fishermanB';
+export type CharacterVariant =
+  | 'burke'
+  | 'desimone'
+  | 'insider'
+  | 'guard'
+  | 'masked'
+  | 'agent';
 
 export interface CartoonCharacterProps {
   x?: number;
@@ -34,76 +40,97 @@ export interface CartoonCharacterProps {
   variant?: CharacterVariant;
   frame: number;
   fps: number;
-  hasGlasses?: boolean;
-  hasBandage?: boolean;
-  hasSling?: boolean;
-  missingOneShoe?: boolean;
   blinkOffset?: number;
 }
 
-const OUTLINE = '#141414';
 const STROKE = 5;
 
 const VARIANT_STYLES: Record<
   CharacterVariant,
   {
     skin: string;
-    skinShadow: string;
     hair: string;
+    coat: string;
+    coatShadow: string;
     shirt: string;
-    shirtShadow: string;
     pants: string;
     shoe: string;
-    isLongHair: boolean;
-    hasHat?: boolean;
-    hatColor?: string;
-    hasBeard?: boolean;
+    hasMask?: boolean;
+    hasCap?: boolean;
+    capColor?: string;
+    hasFedora?: boolean;
+    hasGlasses?: boolean;
+    hasBadge?: boolean;
+    hasTie?: boolean;
+    tieColor?: string;
   }
 > = {
-  juliane: {
-    skin: '#F6C6A0',
-    skinShadow: '#E3A479',
-    hair: '#E7B44A',
-    shirt: '#4FA8FF',
-    shirtShadow: '#2E7FD6',
-    pants: '#2B3E5E',
-    shoe: '#F2647D',
-    isLongHair: true,
+  burke: {
+    skin: '#F1C29B',
+    hair: '#2B211B',
+    coat: '#1E293B',
+    coatShadow: '#0F172A',
+    shirt: '#F8FAFC',
+    pants: '#111827',
+    shoe: '#0A0C10',
+    hasTie: true,
+    tieColor: '#E63946',
   },
-  father: {
-    skin: '#F1BE98',
-    skinShadow: '#DCA074',
-    hair: '#6B5544',
-    shirt: '#F3EFE4',
-    shirtShadow: '#D7D1C0',
-    pants: '#586A50',
-    shoe: '#4A3628',
-    isLongHair: false,
-    hasBeard: true,
+  desimone: {
+    skin: '#ECC09B',
+    hair: '#1A1614',
+    coat: '#7F1D1D',
+    coatShadow: '#450A0A',
+    shirt: '#111827',
+    pants: '#1F2937',
+    shoe: '#0F1117',
   },
-  fishermanA: {
-    skin: '#C88D63',
-    skinShadow: '#AD7249',
+  insider: {
+    skin: '#F2C7A5',
+    hair: '#5A4634',
+    coat: '#1D4ED8',
+    coatShadow: '#1E3A8A',
+    shirt: '#E2E8F0',
+    pants: '#1E293B',
+    shoe: '#111827',
+    hasBadge: true,
+    hasTie: true,
+    tieColor: '#FFD60A',
+  },
+  guard: {
+    skin: '#D69E76',
     hair: '#1E1B18',
-    shirt: '#FF8A3D',
-    shirtShadow: '#D9641D',
-    pants: '#36587A',
-    shoe: '#5B3A29',
-    isLongHair: false,
-    hasHat: true,
-    hatColor: '#F2D06B',
+    coat: '#334155',
+    coatShadow: '#1E293B',
+    shirt: '#94A3B8',
+    pants: '#0F172A',
+    shoe: '#111827',
+    hasCap: true,
+    capColor: '#1E3A8A',
+    hasBadge: true,
   },
-  fishermanB: {
-    skin: '#B97E54',
-    skinShadow: '#9B623C',
-    hair: '#1C1917',
-    shirt: '#2FB980',
-    shirtShadow: '#1D8B5D',
-    pants: '#3A4A60',
-    shoe: '#4C3325',
-    isLongHair: false,
-    hasHat: true,
-    hatColor: '#D9E8F5',
+  masked: {
+    skin: '#F1C29B',
+    hair: '#0F1117',
+    coat: '#18181B',
+    coatShadow: '#09090B',
+    shirt: '#27272A',
+    pants: '#18181B',
+    shoe: '#09090B',
+    hasMask: true,
+  },
+  agent: {
+    skin: '#E6B48F',
+    hair: '#27201B',
+    coat: '#785A3D',
+    coatShadow: '#57402A',
+    shirt: '#F8FAFC',
+    pants: '#1E293B',
+    shoe: '#0F1117',
+    hasFedora: true,
+    hasGlasses: true,
+    hasTie: true,
+    tieColor: '#0F172A',
   },
 };
 
@@ -114,429 +141,255 @@ export const CartoonCharacter: React.FC<CartoonCharacterProps> = ({
   flipX = false,
   rotation = 0,
   pose = 'standing',
-  expression = 'determined',
-  variant = 'juliane',
+  expression = 'focused',
+  variant = 'burke',
   frame,
   fps,
-  hasGlasses = false,
-  hasBandage = false,
-  hasSling = false,
-  missingOneShoe = false,
   blinkOffset = 0,
 }) => {
-  const style = VARIANT_STYLES[variant];
+  const s = VARIANT_STYLES[variant];
+  const entry = spring({frame, fps, config: {damping: 13, stiffness: 150}});
+  const blinkCycle = (frame + blinkOffset) % 92;
+  const isBlinking = expression !== 'shocked' && blinkCycle >= 84 && blinkCycle <= 89;
 
-  const entrySpring = spring({
-    frame,
-    fps,
-    config: {damping: 12, stiffness: 120},
-  });
+  const breath = Math.sin(frame * 0.13) * 3;
+  let leftArm = 16;
+  let rightArm = -16;
+  let leftLeg = 4;
+  let rightLeg = -4;
+  let bob = breath;
+  let lean = 0;
+  let headTilt = Math.sin(frame * 0.08) * 2.5;
 
-  // Periodic natural blink
-  const blinkCycle = (frame + blinkOffset) % 95;
-  const isBlinking =
-    expression !== 'panicked' &&
-    expression !== 'shocked' &&
-    blinkCycle >= 86 &&
-    blinkCycle <= 91;
-
-  // Breathing & idle bounce
-  const breath = Math.sin(frame * 0.14) * 3;
-  const fastShake = Math.sin(frame * 0.9) * 3.5;
-
-  // Articulation angles (degrees) driven by pose and frame
-  let leftUpperArm = 18;
-  let leftLowerArm = 12;
-  let rightUpperArm = -18;
-  let rightLowerArm = -12;
-  let leftUpperLeg = 6;
-  let leftLowerLeg = 0;
-  let rightUpperLeg = -6;
-  let rightLowerLeg = 0;
-  let headTilt = Math.sin(frame * 0.08) * 3;
-  let bodyBob = breath;
-  let bodyLean = 0;
-
-  if (pose === 'falling') {
-    leftUpperArm = -135 + Math.sin(frame * 0.55) * 18;
-    leftLowerArm = -22 + Math.cos(frame * 0.7) * 14;
-    rightUpperArm = 135 + Math.cos(frame * 0.52) * 18;
-    rightLowerArm = 22 + Math.sin(frame * 0.65) * 14;
-    leftUpperLeg = 28 + Math.sin(frame * 0.6) * 16;
-    leftLowerLeg = -35;
-    rightUpperLeg = -24 + Math.cos(frame * 0.62) * 16;
-    rightLowerLeg = 32;
-    headTilt = fastShake * 1.4;
-    bodyBob = Math.sin(frame * 0.5) * 8;
-  } else if (pose === 'walking') {
+  if (pose === 'walking') {
     const stride = Math.sin(frame * 0.24);
-    leftUpperLeg = stride * 28;
-    leftLowerLeg = Math.max(0, -stride * 22);
-    rightUpperLeg = -stride * 28;
-    rightLowerLeg = Math.max(0, stride * 22);
-    leftUpperArm = -stride * 30;
-    leftLowerArm = -16;
-    rightUpperArm = stride * 30;
-    rightLowerArm = -16;
-    bodyBob = Math.abs(Math.cos(frame * 0.24)) * -10;
-    bodyLean = 5;
-    headTilt = Math.sin(frame * 0.24) * 3;
-  } else if (pose === 'sitting') {
-    leftUpperLeg = -75;
-    leftLowerLeg = 72;
-    rightUpperLeg = -62;
-    rightLowerLeg = 58;
-    leftUpperArm = 28;
-    leftLowerArm = -34;
-    rightUpperArm = -18;
-    rightLowerArm = 22;
-    bodyBob = breath * 0.6;
-    headTilt = expression === 'dizzy' ? Math.sin(frame * 0.18) * 10 : -4;
+    leftLeg = stride * 26;
+    rightLeg = -stride * 26;
+    leftArm = -stride * 28;
+    rightArm = stride * 28;
+    bob = Math.abs(Math.cos(frame * 0.24)) * -8;
+    lean = 4;
+  } else if (pose === 'sneaking') {
+    const stride = Math.sin(frame * 0.22);
+    leftLeg = stride * 20;
+    rightLeg = -stride * 20;
+    leftArm = -38 + stride * 12;
+    rightArm = 38 - stride * 12;
+    bob = 14 + Math.abs(stride) * -6;
+    lean = 14;
+    headTilt = 6;
   } else if (pose === 'pointing') {
-    rightUpperArm = -102 + Math.sin(frame * 0.16) * 5;
-    rightLowerArm = -10;
-    leftUpperArm = 20;
-    leftLowerArm = 25;
-    headTilt = interpolate(entrySpring, [0, 1], [-8, 3]);
-  } else if (pose === 'waving') {
-    const wave = Math.sin(frame * 0.42) * 18;
-    rightUpperArm = -132 + wave * 0.6;
-    rightLowerArm = -28 + wave;
-    leftUpperArm = 24;
-    leftLowerArm = 10;
-    bodyBob = Math.sin(frame * 0.21) * 5;
-  } else if (pose === 'injured') {
-    leftUpperArm = 22;
-    leftLowerArm = -55;
-    rightUpperArm = -12;
-    rightLowerArm = 14;
-    leftUpperLeg = -8;
-    rightUpperLeg = 14;
-    bodyLean = -4;
-    headTilt = -6 + Math.sin(frame * 0.08) * 2;
+    rightArm = -98 + Math.sin(frame * 0.16) * 5;
+    leftArm = 18;
+    headTilt = interpolate(entry, [0, 1], [-6, 2]);
   } else if (pose === 'celebrating') {
-    const bounce = Math.abs(Math.sin(frame * 0.28)) * -16;
-    leftUpperArm = -142 + Math.sin(frame * 0.35) * 10;
-    leftLowerArm = -12;
-    rightUpperArm = 142 - Math.sin(frame * 0.35) * 10;
-    rightLowerArm = 12;
-    leftUpperLeg = 12;
-    rightUpperLeg = -12;
-    bodyBob = bounce;
+    leftArm = -132 + Math.sin(frame * 0.25) * 10;
+    rightArm = 132 - Math.sin(frame * 0.25) * 10;
+    bob = Math.abs(Math.sin(frame * 0.22)) * -14;
+  } else if (pose === 'phone') {
+    rightArm = -112;
+    leftArm = 24;
+    headTilt = -9 + Math.sin(frame * 0.15) * 3;
+  } else if (pose === 'tied') {
+    leftArm = 10;
+    rightArm = -10;
+    bob = Math.sin(frame * 0.32) * 2.2;
+    lean = 22;
     headTilt = Math.sin(frame * 0.28) * 5;
-  } else if (pose === 'huddled') {
-    leftUpperArm = 36;
-    leftLowerArm = -78;
-    rightUpperArm = -36;
-    rightLowerArm = 78;
-    leftUpperLeg = -46;
-    leftLowerLeg = 84;
-    rightUpperLeg = -38;
-    rightLowerLeg = 78;
-    bodyBob = Math.sin(frame * 0.85) * 2.5;
-    headTilt = 8 + Math.sin(frame * 0.7) * 1.5;
+  } else if (pose === 'driving') {
+    leftArm = -62;
+    rightArm = -56;
+    lean = 6;
   }
 
-  // Override arm pose if wearing a sling
-  if (hasSling) {
-    leftUpperArm = 26;
-    leftLowerArm = -78;
-  }
-
-  const speakingMouth = 6 + Math.abs(Math.sin(frame * 0.55)) * 10;
-  const hairWave = Math.sin(frame * (pose === 'falling' ? 0.65 : 0.14)) * (pose === 'falling' ? 14 : 5);
-
-  const renderEyes = () => {
-    if (isBlinking) {
-      return (
-        <g>
-          <path d="M -24 -8 Q -15 -2 -6 -8" fill="none" stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />
-          <path d="M 6 -8 Q 15 -2 24 -8" fill="none" stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />
-        </g>
-      );
-    }
-
-    if (expression === 'dizzy') {
-      const spin = (frame * 14) % 360;
-      return (
-        <g>
-          <g transform={`translate(-15 -8) rotate(${spin})`}>
-            <circle r={10} fill="#FFFFFF" stroke={OUTLINE} strokeWidth={4} />
-            <path d="M -5 0 A 5 5 0 1 1 5 0 A 2.5 2.5 0 1 1 0 0" fill="none" stroke={OUTLINE} strokeWidth={3} strokeLinecap="round" />
-          </g>
-          <g transform={`translate(15 -8) rotate(${-spin})`}>
-            <circle r={10} fill="#FFFFFF" stroke={OUTLINE} strokeWidth={4} />
-            <path d="M -5 0 A 5 5 0 1 1 5 0 A 2.5 2.5 0 1 1 0 0" fill="none" stroke={OUTLINE} strokeWidth={3} strokeLinecap="round" />
-          </g>
-        </g>
-      );
-    }
-
-    if (expression === 'relieved' || expression === 'smiling') {
-      const wide = expression === 'relieved';
-      return (
-        <g>
-          {wide ? (
-            <>
-              <path d="M -24 -6 Q -15 -18 -6 -6" fill="none" stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />
-              <path d="M 6 -6 Q 15 -18 24 -6" fill="none" stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />
-            </>
-          ) : (
-            <>
-              <ellipse cx={-15} cy={-8} rx={9} ry={10} fill="#FFFFFF" stroke={OUTLINE} strokeWidth={4} />
-              <circle cx={-14} cy={-7} r={4.5} fill={OUTLINE} />
-              <circle cx={-16} cy={-10} r={2} fill="#FFFFFF" />
-              <ellipse cx={15} cy={-8} rx={9} ry={10} fill="#FFFFFF" stroke={OUTLINE} strokeWidth={4} />
-              <circle cx={14} cy={-7} r={4.5} fill={OUTLINE} />
-              <circle cx={12} cy={-10} r={2} fill="#FFFFFF" />
-            </>
-          )}
-        </g>
-      );
-    }
-
-    const eyeRadiusY = expression === 'panicked' || expression === 'shocked' ? 12.5 : 10.5;
-    const pupilR = expression === 'panicked' ? 3.4 : expression === 'shocked' ? 4 : 5;
-    const pupilShakeX = expression === 'panicked' ? Math.sin(frame * 1.1) * 1.6 : 0;
-    const pupilShakeY = expression === 'panicked' ? Math.cos(frame * 0.9) * 1.2 : 0;
-
-    return (
-      <g>
-        <ellipse cx={-15} cy={-8} rx={9.5} ry={eyeRadiusY} fill="#FFFFFF" stroke={OUTLINE} strokeWidth={4} />
-        <circle cx={-15 + pupilShakeX} cy={-7 + pupilShakeY} r={pupilR} fill={OUTLINE} />
-        <circle cx={-17.5 + pupilShakeX} cy={-10 + pupilShakeY} r={2} fill="#FFFFFF" />
-
-        <ellipse cx={15} cy={-8} rx={9.5} ry={eyeRadiusY} fill="#FFFFFF" stroke={OUTLINE} strokeWidth={4} />
-        <circle cx={15 + pupilShakeX} cy={-7 + pupilShakeY} r={pupilR} fill={OUTLINE} />
-        <circle cx={12.5 + pupilShakeX} cy={-10 + pupilShakeY} r={2} fill="#FFFFFF" />
-      </g>
-    );
-  };
-
-  const renderBrows = () => {
-    if (expression === 'panicked' || expression === 'shocked') {
-      return (
-        <g stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round">
-          <line x1={-25} y1={-24} x2={-7} y2={-30} />
-          <line x1={25} y1={-24} x2={7} y2={-30} />
-        </g>
-      );
-    }
-    if (expression === 'determined') {
-      return (
-        <g stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round">
-          <line x1={-25} y1={-26} x2={-7} y2={-21} />
-          <line x1={25} y1={-26} x2={7} y2={-21} />
-        </g>
-      );
-    }
-    if (expression === 'dizzy') {
-      return (
-        <g stroke={OUTLINE} strokeWidth={4} strokeLinecap="round">
-          <path d="M -25 -22 Q -16 -27 -7 -21" fill="none" />
-          <path d="M 7 -21 Q 16 -27 25 -22" fill="none" />
-        </g>
-      );
-    }
-    return (
-      <g stroke={OUTLINE} strokeWidth={4} strokeLinecap="round">
-        <path d="M -24 -24 Q -15 -30 -7 -25" fill="none" />
-        <path d="M 7 -25 Q 15 -30 24 -24" fill="none" />
-      </g>
-    );
-  };
-
-  const renderMouth = () => {
-    switch (expression) {
-      case 'panicked':
-        return (
-          <g>
-            <ellipse cx={0} cy={17} rx={13} ry={14 + Math.sin(frame * 0.6) * 2} fill="#7A1D24" stroke={OUTLINE} strokeWidth={4} />
-            <rect x={-9} y={5} width={18} height={6} rx={2} fill="#FFFFFF" stroke={OUTLINE} strokeWidth={2.5} />
-            <ellipse cx={0} cy={25} rx={7} ry={4} fill="#F26B7A" />
-          </g>
-        );
-      case 'shocked':
-        return <ellipse cx={0} cy={16} rx={8.5} ry={11} fill="#7A1D24" stroke={OUTLINE} strokeWidth={4} />;
-      case 'dizzy':
-        return <path d="M -13 18 Q -6 12 0 18 Q 6 24 13 18" fill="none" stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />;
-      case 'determined':
-        return <path d="M -11 18 Q 0 14 11 17" fill="none" stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />;
-      case 'relieved':
-        return (
-          <g>
-            <path d="M -14 13 Q 0 28 14 13 Z" fill="#FFFFFF" stroke={OUTLINE} strokeWidth={4} strokeLinejoin="round" />
-            <path d="M -9 18 Q 0 22 9 18" fill="none" stroke={OUTLINE} strokeWidth={2} />
-          </g>
-        );
-      case 'smiling':
-        return <path d="M -14 14 Q 0 29 14 14" fill="none" stroke={OUTLINE} strokeWidth={4.8} strokeLinecap="round" />;
-      case 'speaking':
-        return (
-          <g>
-            <ellipse cx={0} cy={17} rx={10} ry={speakingMouth * 0.72} fill="#7A1D24" stroke={OUTLINE} strokeWidth={4} />
-          </g>
-        );
-      default:
-        return <path d="M -10 17 L 10 17" stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />;
-    }
-  };
+  const eyeY = -124;
+  const mouthTalk = Math.abs(Math.sin(frame * 0.42)) * 8;
 
   return (
-    <g
-      transform={`translate(${x}, ${y + bodyBob}) rotate(${rotation + bodyLean}) scale(${flipX ? -scale : scale}, ${scale})`}
-    >
-      {/* Back Hair (for long hair characters) */}
-      {style.isLongHair && (
+    <g transform={`translate(${x}, ${y}) rotate(${rotation}) scale(${flipX ? -scale : scale}, ${scale})`}>
+      <g transform={`translate(0, ${bob}) rotate(${lean})`}>
+        {/* Back leg */}
+        <g transform={`translate(16, 48) rotate(${rightLeg})`}>
+          <rect x={-15} y={0} width={30} height={82} rx={12} fill={s.pants} stroke={OUTLINE} strokeWidth={STROKE} />
+          <ellipse cx={6} cy={84} rx={22} ry={11} fill={s.shoe} stroke={OUTLINE} strokeWidth={STROKE} />
+        </g>
+        {/* Front leg */}
+        <g transform={`translate(-16, 48) rotate(${leftLeg})`}>
+          <rect x={-15} y={0} width={30} height={82} rx={12} fill={s.pants} stroke={OUTLINE} strokeWidth={STROKE} />
+          <ellipse cx={6} cy={84} rx={22} ry={11} fill={s.shoe} stroke={OUTLINE} strokeWidth={STROKE} />
+        </g>
+
+        {/* Back arm */}
+        <g transform={`translate(42, -56) rotate(${rightArm})`}>
+          <rect x={-13} y={0} width={26} height={74} rx={12} fill={s.coatShadow} stroke={OUTLINE} strokeWidth={STROKE} />
+          <circle cx={0} cy={78} r={13} fill={s.hasMask ? '#18181B' : s.skin} stroke={OUTLINE} strokeWidth={STROKE} />
+        </g>
+
+        {/* Torso / Coat */}
         <path
-          d={`M -44 -90 Q ${-58 - hairWave} -30 ${-50 - hairWave} 22 Q -25 32 0 26 Q 25 32 ${50 - hairWave * 0.7} 22 Q ${58 - hairWave * 0.7} -30 44 -90 Z`}
-          fill={style.hair}
+          d="M -46 -64 Q -46 -78 0 -78 Q 46 -78 46 -64 L 52 54 Q 52 62 40 62 L -40 62 Q -52 62 -52 54 Z"
+          fill={s.coat}
           stroke={OUTLINE}
           strokeWidth={STROKE}
           strokeLinejoin="round"
         />
-      )}
-
-      {/* Left Leg */}
-      <g transform={`translate(-16, 86) rotate(${leftUpperLeg})`}>
-        <rect x={-12} y={0} width={24} height={50} rx={12} fill={style.pants} stroke={OUTLINE} strokeWidth={STROKE} />
-        <g transform={`translate(0, 46) rotate(${leftLowerLeg})`}>
-          <rect x={-10} y={0} width={20} height={46} rx={10} fill={missingOneShoe ? style.skin : style.pants} stroke={OUTLINE} strokeWidth={STROKE} />
-          {/* Left foot / bare foot when missing one shoe */}
-          {missingOneShoe ? (
-            <ellipse cx={5} cy={49} rx={14} ry={8} fill={style.skin} stroke={OUTLINE} strokeWidth={4} />
-          ) : (
-            <path d="M -11 40 L 18 40 Q 24 44 21 53 L -12 53 Z" fill={style.shoe} stroke={OUTLINE} strokeWidth={4.5} strokeLinejoin="round" />
-          )}
-        </g>
-      </g>
-
-      {/* Right Leg */}
-      <g transform={`translate(16, 86) rotate(${rightUpperLeg})`}>
-        <rect x={-12} y={0} width={24} height={50} rx={12} fill={style.pants} stroke={OUTLINE} strokeWidth={STROKE} />
-        <g transform={`translate(0, 46) rotate(${rightLowerLeg})`}>
-          <rect x={-10} y={0} width={20} height={46} rx={10} fill={style.pants} stroke={OUTLINE} strokeWidth={STROKE} />
-          <path d="M -11 40 L 18 40 Q 24 44 21 53 L -12 53 Z" fill={style.shoe} stroke={OUTLINE} strokeWidth={4.5} strokeLinejoin="round" />
-        </g>
-      </g>
-
-      {/* Back/Left Arm */}
-      <g transform={`translate(-34, 14) rotate(${leftUpperArm})`}>
-        <rect x={-10} y={0} width={20} height={44} rx={10} fill={style.shirtShadow} stroke={OUTLINE} strokeWidth={STROKE} />
-        <g transform={`translate(0, 38) rotate(${leftLowerArm})`}>
-          <rect x={-9} y={0} width={18} height={38} rx={9} fill={style.skinShadow} stroke={OUTLINE} strokeWidth={STROKE} />
-          <circle cx={0} cy={40} r={10.5} fill={style.skin} stroke={OUTLINE} strokeWidth={4.5} />
-        </g>
-      </g>
-
-      {/* Torso */}
-      <g>
-        <path
-          d="M -38 8 Q -38 -6 -22 -8 L 22 -8 Q 38 -6 38 8 L 32 92 Q 30 98 20 98 L -20 98 Q -30 98 -32 92 Z"
-          fill={style.shirt}
-          stroke={OUTLINE}
-          strokeWidth={STROKE}
-          strokeLinejoin="round"
-        />
-        {/* Cel shadow on right side of torso */}
-        <path
-          d="M 14 -6 Q 34 -4 36 8 L 30 92 Q 28 96 20 96 L 12 96 Z"
-          fill={style.shirtShadow}
-          opacity={0.45}
-        />
-        {/* Collar */}
-        <path d="M -16 -8 Q 0 12 16 -8" fill="none" stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />
-        {/* Belt */}
-        <rect x={-32} y={84} width={64} height={11} rx={3} fill="#3B2E27" stroke={OUTLINE} strokeWidth={4} />
-        <rect x={-7} y={84} width={14} height={11} rx={2} fill="#FFD60A" stroke={OUTLINE} strokeWidth={3} />
-        {/* Sling strap */}
-        {hasSling && (
-          <path d="M -14 -8 L 26 42 L 10 56 L -34 10 Z" fill="#F8F5EE" stroke={OUTLINE} strokeWidth={4.5} strokeLinejoin="round" />
-        )}
-      </g>
-
-      {/* Front/Right Arm */}
-      <g transform={`translate(34, 14) rotate(${rightUpperArm})`}>
-        <rect x={-10} y={0} width={20} height={44} rx={10} fill={style.shirt} stroke={OUTLINE} strokeWidth={STROKE} />
-        <g transform={`translate(0, 38) rotate(${rightLowerArm})`}>
-          <rect x={-9} y={0} width={18} height={38} rx={9} fill={style.skin} stroke={OUTLINE} strokeWidth={STROKE} />
-          <circle cx={0} cy={40} r={10.5} fill={style.skin} stroke={OUTLINE} strokeWidth={4.5} />
-        </g>
-      </g>
-
-      {/* Neck */}
-      <rect x={-11} y={-24} width={22} height={22} rx={7} fill={style.skinShadow} stroke={OUTLINE} strokeWidth={STROKE} />
-
-      {/* Head Group */}
-      <g transform={`translate(0, -64) rotate(${headTilt})`}>
-        {/* Ears */}
-        <circle cx={-40} cy={-2} r={10} fill={style.skinShadow} stroke={OUTLINE} strokeWidth={4.5} />
-        <circle cx={40} cy={-2} r={10} fill={style.skin} stroke={OUTLINE} strokeWidth={4.5} />
-
-        {/* Face */}
-        <ellipse cx={0} cy={-2} rx={42} ry={44} fill={style.skin} stroke={OUTLINE} strokeWidth={STROKE} />
-        {/* Subtle cheek blush */}
-        <ellipse cx={-23} cy={8} rx={8} ry={4.5} fill="#FF8C8C" opacity={0.45} />
-        <ellipse cx={23} cy={8} rx={8} ry={4.5} fill="#FF8C8C" opacity={0.45} />
-
-        {/* Beard for father */}
-        {style.hasBeard && (
-          <path
-            d="M -32 10 Q -28 42 0 44 Q 28 42 32 10 Q 16 26 0 26 Q -16 26 -32 10 Z"
-            fill="#574233"
+        {/* Shirt V-neck & tie */}
+        <polygon points="-16,-76 16,-76 0,-22" fill={s.shirt} stroke={OUTLINE} strokeWidth={3.5} />
+        {s.hasTie && (
+          <polygon
+            points="-5,-68 5,-68 9,-22 0,-10 -9,-22"
+            fill={s.tieColor ?? '#E63946'}
             stroke={OUTLINE}
-            strokeWidth={4}
-            opacity={0.92}
+            strokeWidth={3}
           />
         )}
+        {/* Lapels */}
+        <path d="M -20 -74 L -6 -22 L -36 -38 Z" fill={s.coatShadow} stroke={OUTLINE} strokeWidth={3.5} />
+        <path d="M 20 -74 L 6 -22 L 36 -38 Z" fill={s.coatShadow} stroke={OUTLINE} strokeWidth={3.5} />
 
-        {/* Hair cap / bangs */}
-        <path
-          d={
-            style.isLongHair
-              ? `M -44 -8 Q -42 -54 0 -54 Q 42 -54 44 -8 Q 30 -32 12 -28 Q -6 -38 -20 -22 Q -34 -26 -44 -8 Z`
-              : `M -43 -10 Q -40 -52 0 -52 Q 40 -52 43 -10 Q 28 -30 6 -34 Q -16 -30 -43 -10 Z`
-          }
-          fill={style.hair}
-          stroke={OUTLINE}
-          strokeWidth={STROKE}
-          strokeLinejoin="round"
-        />
-
-        {/* Optional Fisherman Hat */}
-        {style.hasHat && (
-          <g transform="translate(0, -34)">
-            <ellipse cx={0} cy={4} rx={58} ry={12} fill={style.hatColor} stroke={OUTLINE} strokeWidth={4.5} />
-            <path d="M -34 2 Q -30 -28 0 -28 Q 30 -28 34 2 Z" fill={style.hatColor} stroke={OUTLINE} strokeWidth={4.5} />
-            <rect x={-33} y={-7} width={66} height={8} rx={3} fill="#C94B3A" stroke={OUTLINE} strokeWidth={3} />
+        {/* ID / Security badge */}
+        {s.hasBadge && (
+          <g transform="translate(22, -26)">
+            <rect x={-12} y={-10} width={24} height={28} rx={4} fill="#F8FAFC" stroke={OUTLINE} strokeWidth={3} />
+            <rect x={-7} y={-5} width={14} height={9} fill="#FFD60A" />
+            <line x1={-7} y1={10} x2={7} y2={10} stroke={OUTLINE} strokeWidth={2.5} />
           </g>
         )}
 
-        {/* Forehead bandage */}
-        {hasBandage && (
-          <g transform="translate(-14, -28) rotate(-14)">
-            <rect x={-16} y={-7} width={32} height={14} rx={4} fill="#FFFDF6" stroke={OUTLINE} strokeWidth={3.5} />
-            <line x1={-6} y1={-4} x2={-6} y2={4} stroke="#E86F7A" strokeWidth={2.5} />
-            <line x1={6} y1={-4} x2={6} y2={4} stroke="#E86F7A" strokeWidth={2.5} />
+        {/* Rope when tied */}
+        {pose === 'tied' && (
+          <g>
+            <line x1={-54} y1={-12} x2={54} y2={-6} stroke="#D4A373" strokeWidth={11} strokeLinecap="round" />
+            <line x1={-54} y1={8} x2={54} y2={14} stroke="#D4A373" strokeWidth={11} strokeLinecap="round" />
+            <line x1={-54} y1={28} x2={54} y2={34} stroke="#C68E57" strokeWidth={11} strokeLinecap="round" />
           </g>
         )}
 
-        {renderBrows()}
-        {renderEyes()}
+        {/* Front arm */}
+        <g transform={`translate(-42, -56) rotate(${leftArm})`}>
+          <rect x={-13} y={0} width={26} height={74} rx={12} fill={s.coat} stroke={OUTLINE} strokeWidth={STROKE} />
+          <circle cx={0} cy={78} r={13} fill={s.hasMask ? '#18181B' : s.skin} stroke={OUTLINE} strokeWidth={STROKE} />
+        </g>
 
-        {/* Optional glasses */}
-        {hasGlasses && (
-          <g fill="none" stroke={OUTLINE} strokeWidth={4}>
-            <circle cx={-15} cy={-8} r={13} fill="rgba(220,245,255,0.28)" />
-            <circle cx={15} cy={-8} r={13} fill="rgba(220,245,255,0.28)" />
-            <line x1={-2} y1={-8} x2={2} y2={-8} />
-          </g>
-        )}
+        {/* Head */}
+        <g transform={`translate(0, -82) rotate(${headTilt})`}>
+          <circle cx={0} cy={-44} r={46} fill={s.hasMask ? '#18181B' : s.skin} stroke={OUTLINE} strokeWidth={STROKE} />
 
-        {/* Cute cartoon nose */}
-        <path d="M 0 -2 Q 6 6 -2 9" fill="none" stroke={OUTLINE} strokeWidth={3.8} strokeLinecap="round" />
+          {s.hasMask ? (
+            <>
+              {/* Ski mask eye cutout */}
+              <rect x={-28} y={-58} width={56} height={22} rx={10} fill={s.skin} stroke={OUTLINE} strokeWidth={3.5} />
+              <circle cx={-12} cy={-47} r={5.5} fill={OUTLINE} />
+              <circle cx={12} cy={-47} r={5.5} fill={OUTLINE} />
+              <circle cx={-10} cy={-49} r={2} fill="#FFFFFF" />
+              <circle cx={14} cy={-49} r={2} fill="#FFFFFF" />
+              {/* Mask mouth opening */}
+              <ellipse cx={0} cy={-24} rx={12} ry={5} fill="#0F1117" stroke="#27272A" strokeWidth={3} />
+            </>
+          ) : (
+            <>
+              {/* Hair */}
+              <path
+                d="M -46 -46 Q -44 -94 0 -94 Q 44 -94 46 -46 Q 28 -68 0 -64 Q -28 -68 -46 -46 Z"
+                fill={s.hair}
+                stroke={OUTLINE}
+                strokeWidth={STROKE}
+              />
 
-        {renderMouth()}
+              {/* Eyes */}
+              {s.hasGlasses ? (
+                <g>
+                  <rect x={-32} y={eyeY + 68} width={28} height={18} rx={5} fill="#0F172A" stroke={OUTLINE} strokeWidth={4} />
+                  <rect x={4} y={eyeY + 68} width={28} height={18} rx={5} fill="#0F172A" stroke={OUTLINE} strokeWidth={4} />
+                  <line x1={-4} y1={eyeY + 75} x2={4} y2={eyeY + 75} stroke={OUTLINE} strokeWidth={4} />
+                  <line x1={-26} y1={eyeY + 72} x2={-18} y2={eyeY + 80} stroke="#60A5FA" strokeWidth={2.5} opacity={0.7} />
+                  <line x1={10} y1={eyeY + 72} x2={18} y2={eyeY + 80} stroke="#60A5FA" strokeWidth={2.5} opacity={0.7} />
+                </g>
+              ) : isBlinking ? (
+                <>
+                  <line x1={-20} y1={-46} x2={-6} y2={-46} stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />
+                  <line x1={6} y1={-46} x2={20} y2={-46} stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />
+                </>
+              ) : (
+                <>
+                  <circle cx={-14} cy={-46} r={expression === 'shocked' ? 8 : 5.8} fill="#FFFFFF" stroke={OUTLINE} strokeWidth={3} />
+                  <circle cx={-13} cy={-46} r={3.2} fill={OUTLINE} />
+                  <circle cx={14} cy={-46} r={expression === 'shocked' ? 8 : 5.8} fill="#FFFFFF" stroke={OUTLINE} strokeWidth={3} />
+                  <circle cx={15} cy={-46} r={3.2} fill={OUTLINE} />
+                </>
+              )}
+
+              {/* Eyebrows */}
+              {expression === 'angry' ? (
+                <>
+                  <line x1={-24} y1={-60} x2={-6} y2={-54} stroke={OUTLINE} strokeWidth={5} strokeLinecap="round" />
+                  <line x1={24} y1={-60} x2={6} y2={-54} stroke={OUTLINE} strokeWidth={5} strokeLinecap="round" />
+                </>
+              ) : expression === 'nervous' ? (
+                <>
+                  <line x1={-24} y1={-56} x2={-6} y2={-62} stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />
+                  <line x1={24} y1={-56} x2={6} y2={-62} stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />
+                </>
+              ) : (
+                <>
+                  <line x1={-23} y1={-58} x2={-7} y2={-58} stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />
+                  <line x1={7} y1={-58} x2={23} y2={-58} stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />
+                </>
+              )}
+
+              {/* Mouth */}
+              {expression === 'smirk' && (
+                <path d="M -12 -24 Q 4 -16 18 -27" fill="none" stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />
+              )}
+              {expression === 'shocked' && (
+                <ellipse cx={0} cy={-22} rx={10} ry={12} fill="#7F1D1D" stroke={OUTLINE} strokeWidth={4} />
+              )}
+              {expression === 'nervous' && (
+                <path d="M -14 -21 Q -6 -26 0 -21 Q 6 -16 14 -21" fill="none" stroke={OUTLINE} strokeWidth={4} strokeLinecap="round" />
+              )}
+              {expression === 'focused' && (
+                <line x1={-12} y1={-23} x2={12} y2={-23} stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />
+              )}
+              {expression === 'angry' && (
+                <path d="M -14 -18 Q 0 -28 14 -18" fill="none" stroke={OUTLINE} strokeWidth={4.5} strokeLinecap="round" />
+              )}
+              {expression === 'deadpan' && (
+                <line x1={-10} y1={-22} x2={10} y2={-22} stroke={OUTLINE} strokeWidth={4} strokeLinecap="round" />
+              )}
+              {expression === 'speaking' && (
+                <ellipse cx={0} cy={-22} rx={10} ry={4 + mouthTalk * 0.6} fill="#7F1D1D" stroke={OUTLINE} strokeWidth={3.5} />
+              )}
+
+              {/* Sweat drop when nervous */}
+              {expression === 'nervous' && (
+                <path
+                  d={`M 38 ${-58 + (frame % 24) * 1.1} Q 46 ${-46 + (frame % 24) * 1.1} 38 ${-38 + (frame % 24) * 1.1} Q 30 ${-46 + (frame % 24) * 1.1} 38 ${-58 + (frame % 24) * 1.1} Z`}
+                  fill="#60A5FA"
+                  stroke={OUTLINE}
+                  strokeWidth={2.5}
+                />
+              )}
+            </>
+          )}
+
+          {/* Guard cap */}
+          {s.hasCap && (
+            <g transform="translate(0, -76)">
+              <path d="M -46 6 Q 0 -36 46 6 Z" fill={s.capColor ?? '#1E3A8A'} stroke={OUTLINE} strokeWidth={5} />
+              <rect x={-50} y={4} width={104} height={12} rx={5} fill="#0F172A" stroke={OUTLINE} strokeWidth={4} />
+              <circle cx={0} cy={-8} r={7} fill="#FFD60A" stroke={OUTLINE} strokeWidth={2.5} />
+            </g>
+          )}
+
+          {/* FBI Fedora */}
+          {s.hasFedora && (
+            <g transform="translate(0, -78)">
+              <path d="M -38 2 L -28 -36 Q 0 -46 28 -36 L 38 2 Z" fill="#57402A" stroke={OUTLINE} strokeWidth={5} />
+              <rect x={-36} y={-8} width={72} height={10} fill="#1E293B" stroke={OUTLINE} strokeWidth={3} />
+              <ellipse cx={0} cy={4} rx={62} ry={12} fill="#785A3D" stroke={OUTLINE} strokeWidth={5} />
+            </g>
+          )}
+        </g>
       </g>
     </g>
   );

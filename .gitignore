@@ -6,3 +6,5 @@ __pycache__/
 *.pyc
 .DS_Store
 public/audio/*.mp3
+public/sfx/*.mp3
+public/music/

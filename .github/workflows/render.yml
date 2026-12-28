@@ -4,15 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       voice:
-        description: 'Voz de Edge TTS (opcional, por defecto usa scripts/script.json)'
+        description: 'Voz de Edge TTS (default: es-MX-JorgeNeural)'
         required: false
         type: string
-        default: ''
+        default: 'es-MX-JorgeNeural'
       rate:
-        description: 'Velocidad de voz Edge TTS (ej. +8%, opcional)'
+        description: 'Velocidad de voz Edge TTS (ej. +12%, +13%, +14%)'
         required: false
         type: string
-        default: ''
+        default: '+12%'
   push:
     branches:
       - main
@@ -54,7 +54,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Install system libraries for headless Chromium
+      - name: Install system libraries for ffmpeg & headless Chromium
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
@@ -75,26 +75,31 @@ jobs:
       - name: Install npm dependencies
         run: npm ci
 
-      - name: Generate Spanish voiceover MP3 and word timings
+      - name: Generate continuous voiceover MP3 and synced timings
         env:
           INPUT_VOICE: ${{ inputs.voice }}
           INPUT_RATE: ${{ inputs.rate }}
         run: |
-          ARGS=(
-            --script scripts/script.json
-            --audio-out public/audio/narration.mp3
-            --timing-out src/data/timing.json
-          )
-          if [ -n "$INPUT_VOICE" ]; then
-            ARGS+=(--voice "$INPUT_VOICE")
-          fi
-          if [ -n "$INPUT_RATE" ]; then
-            ARGS+=(--rate "$INPUT_RATE")
-          fi
-          python scripts/generate_audio.py "${ARGS[@]}"
+          VOICE="${INPUT_VOICE:-es-MX-JorgeNeural}"
+          RATE="${INPUT_RATE:-+12%}"
+          python scripts/generate_audio.py \
+            --script scripts/script.json \
+            --audio-out public/audio/narration.mp3 \
+            --timing-out src/data/timing.json \
+            --voice "$VOICE" \
+            --rate "$RATE"
 
-      - name: TypeScript check
-        run: npm run typecheck
+      - name: Generate procedural SFX library (no background music)
+        run: |
+          python scripts/generate_sfx.py \
+            --out-dir public/sfx \
+            --sync-timing src/data/timing.json
+          ls -lh public/sfx/
+
+      - name: Verify Python syntax & TypeScript types
+        run: |
+          python -m py_compile scripts/generate_audio.py scripts/generate_sfx.py
+          npm run typecheck
 
       - name: Ensure Remotion headless browser
         run: npx remotion browser ensure

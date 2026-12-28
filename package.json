@@ -2,13 +2,15 @@
   "name": "video-cartoon-remotion",
   "version": "1.0.0",
   "private": true,
-  "description": "Vertical 2D cartoon SVG storytelling videos in Spanish with Remotion and Edge TTS",
+  "description": "Motor automático de videos verticales 2D (1080x1920 @ 30fps) de casos reales con Remotion, Edge TTS y SFX",
   "scripts": {
     "start": "remotion studio",
     "studio": "remotion studio",
     "build": "remotion render src/index.ts CartoonStory out/video.mp4",
     "render": "remotion render src/index.ts CartoonStory out/video.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
     "audio": "python3 scripts/generate_audio.py",
+    "sfx": "python3 scripts/generate_sfx.py --sync-timing src/data/timing.json",
+    "prepare:media": "npm run audio && npm run sfx",
     "timing:estimate": "python3 scripts/generate_audio.py --estimate-only",
     "typecheck": "tsc --noEmit"
   },

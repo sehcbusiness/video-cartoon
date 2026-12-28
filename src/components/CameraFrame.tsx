@@ -9,30 +9,32 @@ export interface CameraFrameProps {
   fps: number;
   durationInFrames: number;
   sceneIndex?: number;
+  isFirstScene?: boolean;
+  isLastScene?: boolean;
   children: React.ReactNode;
 }
 
 export const CameraFrame: React.FC<CameraFrameProps> = ({
   camera,
-  mood = 'calm',
+  mood = 'noir',
   frame,
   fps,
   durationInFrames,
   sceneIndex = 0,
+  isFirstScene = false,
+  isLastScene = false,
   children,
 }) => {
   const safeDuration = Math.max(1, durationInFrames - 1);
   const progress = Math.min(1, Math.max(0, frame / safeDuration));
-  const phase = sceneIndex * 1.7;
+  const phase = sceneIndex * 1.9;
 
-  // Ensure continuous motion even when zoomFrom/zoomTo or pan values match.
   const zoomDelta = camera.zoomTo - camera.zoomFrom;
-  const fallbackZoomDir = sceneIndex % 2 === 0 ? 0.055 : -0.05;
-  const baseZoomFrom = camera.zoomFrom;
+  const fallbackZoomDir = sceneIndex % 2 === 0 ? 0.06 : -0.05;
   const baseZoomTo =
     Math.abs(zoomDelta) < 0.025 ? camera.zoomFrom + fallbackZoomDir : camera.zoomTo;
 
-  const baseZoom = interpolate(frame, [0, safeDuration], [baseZoomFrom, baseZoomTo], {
+  const baseZoom = interpolate(frame, [0, safeDuration], [camera.zoomFrom, baseZoomTo], {
     easing: Easing.inOut(Easing.sin),
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -57,27 +59,33 @@ export const CameraFrame: React.FC<CameraFrameProps> = ({
     extrapolateRight: 'clamp',
   });
 
-  // Gentle organic breathing/handheld camera drift across the entire shot
-  const driftAmp = mood === 'tension' ? 7 : mood === 'impact' ? 5.5 : 3.5;
+  const driftAmp =
+    mood === 'tension' ? 6.5 : mood === 'impact' ? 5.5 : mood === 'noir' ? 4.2 : 3.2;
   const driftX =
-    Math.sin(frame * 0.065 + phase) * driftAmp + Math.sin(frame * 0.145 + phase * 0.7) * (driftAmp * 0.35);
+    Math.sin(frame * 0.055 + phase) * driftAmp +
+    Math.sin(frame * 0.13 + phase * 0.6) * (driftAmp * 0.3);
   const driftY =
-    Math.cos(frame * 0.055 + phase * 1.1) * (driftAmp * 0.85) +
-    Math.sin(frame * 0.12 + phase) * (driftAmp * 0.25);
+    Math.cos(frame * 0.048 + phase * 1.1) * (driftAmp * 0.8) +
+    Math.sin(frame * 0.11 + phase) * (driftAmp * 0.25);
 
-  // Subtle snappy cut punch-in on entry
   const cutPunch = spring({
     frame,
     fps,
     config: {
       damping: mood === 'impact' ? 9 : 14,
-      stiffness: mood === 'impact' ? 250 : 200,
+      stiffness: mood === 'impact' ? 240 : 190,
     },
   });
-  const entryBoostAmp = mood === 'impact' ? 0.09 : mood === 'tension' ? 0.06 : 0.04;
+  const entryBoostAmp =
+    isFirstScene || mood === 'loop'
+      ? 0.025
+      : mood === 'impact'
+        ? 0.085
+        : mood === 'tension'
+          ? 0.055
+          : 0.038;
   const entryScaleBoost = interpolate(cutPunch, [0, 1], [1 + entryBoostAmp, 1]);
 
-  // Mood-specific camera micro-reactions (cut shake, tension tremor, triumph swell)
   const impactDecay = Math.exp(-frame / 7);
   let reactionX = 0;
   let reactionY = 0;
@@ -85,48 +93,55 @@ export const CameraFrame: React.FC<CameraFrameProps> = ({
   let reactionZoom = 0;
 
   if (mood === 'impact') {
-    // Punchy damped impact shake right at cut & brief secondary shudder
-    const midHitFrame = Math.round(safeDuration * 0.26);
-    const midDecay = frame >= midHitFrame ? Math.exp(-(frame - midHitFrame) / 6) * 0.65 : 0;
+    const midHitFrame = Math.round(safeDuration * 0.28);
+    const midDecay = frame >= midHitFrame ? Math.exp(-(frame - midHitFrame) / 6) * 0.6 : 0;
     const shakeStrength = impactDecay + midDecay;
-    reactionX = Math.sin(frame * 1.9 + phase) * 14 * shakeStrength;
-    reactionY = Math.cos(frame * 2.2 + phase) * 10 * shakeStrength;
-    reactionRot = Math.sin(frame * 1.6) * 1.35 * shakeStrength;
-    reactionZoom = midDecay * 0.035;
+    reactionX = Math.sin(frame * 1.95 + phase) * 13 * shakeStrength;
+    reactionY = Math.cos(frame * 2.25 + phase) * 9 * shakeStrength;
+    reactionRot = Math.sin(frame * 1.55) * 1.2 * shakeStrength;
+    reactionZoom = midDecay * 0.03;
   } else if (mood === 'tension') {
-    reactionX = Math.sin(frame * 0.95 + phase) * 3.2;
-    reactionY = Math.cos(frame * 1.15 + phase) * 2.6;
-    reactionRot = Math.sin(frame * 0.09 + phase) * 0.9 + Math.sin(frame * 1.4) * 0.55 * impactDecay;
-    reactionZoom = 0.015 * Math.sin(frame * 0.16);
+    reactionX = Math.sin(frame * 0.9 + phase) * 2.8;
+    reactionY = Math.cos(frame * 1.1 + phase) * 2.2;
+    reactionRot = Math.sin(frame * 0.08 + phase) * 0.85 + Math.sin(frame * 1.4) * 0.45 * impactDecay;
+    reactionZoom = 0.015 * Math.sin(frame * 0.14);
+  } else if (mood === 'noir' || mood === 'loop') {
+    reactionRot = Math.sin(frame * 0.045 + phase) * 0.55;
+    reactionZoom = Math.sin(progress * Math.PI) * 0.022;
   } else if (mood === 'triumph') {
-    reactionRot = interpolate(cutPunch, [0, 1], [0.85 * (sceneIndex % 2 === 0 ? 1 : -1), 0]);
-    reactionZoom = Math.sin(progress * Math.PI) * 0.03;
-  } else {
-    reactionRot =
-      Math.sin(frame * 0.05 + phase) * 0.45 +
-      interpolate(cutPunch, [0, 1], [0.7 * (sceneIndex % 2 === 0 ? 1 : -1), 0]);
+    reactionRot = interpolate(cutPunch, [0, 1], [0.75 * (sceneIndex % 2 === 0 ? 1 : -1), 0]);
+    reactionZoom = Math.sin(progress * Math.PI) * 0.028;
   }
 
-  // Subtle exit momentum push in final 6 frames so cuts flow smoothly
-  const exitPush = interpolate(frame, [Math.max(0, safeDuration - 6), safeDuration], [0, 0.02], {
-    easing: Easing.in(Easing.quad),
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  // Exit push eases smoothly except on final loop scene so repeat connects cleanly
+  const exitPush = isLastScene
+    ? 0
+    : interpolate(frame, [Math.max(0, safeDuration - 6), safeDuration], [0, 0.02], {
+        easing: Easing.in(Easing.quad),
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      });
 
-  // Safety overscale so continuous drift, pan, and rotation never expose frame edges
   const finalScale = Math.max(1.06, baseZoom * entryScaleBoost + reactionZoom + exitPush);
   const finalX = basePanX + driftX + reactionX;
   const finalY = basePanY + driftY + reactionY;
 
-  // Brief bright comic flash on cut
-  const flashPeak = mood === 'impact' ? 0.34 : mood === 'tension' ? 0.24 : 0.16;
-  const flashOpacity = interpolate(frame, [0, 5], [flashPeak, 0], {
-    extrapolateRight: 'clamp',
-  });
+  // Skip jarring flash on frame 0 so video loops seamlessly back to the start
+  const flashPeak =
+    isFirstScene || mood === 'loop'
+      ? 0
+      : mood === 'impact'
+        ? 0.28
+        : mood === 'tension'
+          ? 0.18
+          : 0.11;
+  const flashOpacity =
+    flashPeak > 0
+      ? interpolate(frame, [0, 5], [flashPeak, 0], {extrapolateRight: 'clamp'})
+      : 0;
 
   return (
-    <AbsoluteFill style={{overflow: 'hidden', backgroundColor: '#141414'}}>
+    <AbsoluteFill style={{overflow: 'hidden', backgroundColor: '#0B132B'}}>
       <div
         style={{
           width: 1080,
@@ -140,7 +155,7 @@ export const CameraFrame: React.FC<CameraFrameProps> = ({
       {flashOpacity > 0.01 && (
         <AbsoluteFill
           style={{
-            backgroundColor: '#FFFFFF',
+            backgroundColor: '#FFF7D6',
             opacity: flashOpacity,
             pointerEvents: 'none',
           }}

@@ -1,60 +1,59 @@
-# Video Cartoon (Remotion + Edge TTS)
+# Motor de Videos Verticales 2D — Casos Reales (Remotion + Edge TTS + SFX)
 
-Proyecto de **Remotion (1080×1920, 30 fps)** para generar videos verticales estilo historias ilustradas en **2D cartoon/vectorial (SVG)** con narración en español mediante **Edge TTS**, subtítulos tipo karaoke y renderizado automático en GitHub Actions (`out/video.mp4`).
+Motor 100% automático para producir videos verticales **1080×1920 @ 30 fps** estilo documental noir-comic en **2D SVG** con narración continua en español (**Edge TTS**), efectos de sonido procedurales (**sin música de fondo**) y renderizado en **GitHub Actions**, listo para operarse desde un **Samsung A17**.
 
-## Historia incluida
+## Historia base incluida
 
-**La niña que cayó 3.000 metros desde un avión (Juliane Koepcke, 1971)**
-- **14 escenas rápidas** (~3–4 s cada una, ~51 s en total).
-- Gancho directo en el segundo 0 sin saludos ni introducciones.
-- Personajes articulados reutilizables (`CartoonCharacter.tsx`) con contornos negros limpios (`strokeWidth: 4–6`), expresiones, parpadeo natural y animaciones con `interpolate` / `spring`.
-- Fondos vectoriales variados con capas de color, profundidad, lluvia, rayos, selva, río, atardecer y montañas.
-- Subtítulos tipo karaoke en zona segura superior/media con palabra activa resaltada en recuadro **azul o amarillo**.
+**El robo de Lufthansa (JFK, 1978)**
+- **20 escenas dinámicas** (~105–120 s de duración estimada con `es-MX-JorgeNeural` a `+12%`).
+- **Gancho brutal** en los primeros 3 segundos (`04:00 AM · $6,000,000 robados`).
+- **Narración continua en un solo párrafo**: sin pausas robóticas entre escenas, con recorte exacto de silencios extremos (`0.03s` al inicio y `0.25s` al final) y `WordBoundary` ajustado al milisegundo.
+- **Solo voz + SFX automáticos (sin `bg.mp3`)**: 18 efectos limpios generados con `ffmpeg` (`whoosh`, `impact`, `alarm`, `tick`, `riser`, `glass`, `footsteps`, `success`, `phone_ring`, `cash`, `lock`, `car`, `siren`, `heartbeat`, `paper`, `door`, `pop`, `clock_chime`) con volumen balanceado para que la voz siempre destaque.
+- **Subtítulos centrados** con palabra activa resaltada en recuadro de alto contraste.
+- **Cierre en bucle perfecto**: el final (`loop_bridge`) vuelve visual y narrativamente a la escena inicial (`airport_clock`) a las `03:00 → 04:00 AM`.
 
-## Estructura
+## Flujo automático desde celular (Samsung A17)
+
+1. Abre la app de **GitHub** → repositorio `sehcbusiness/video-cartoon`.
+2. Para **probar otra velocidad o voz** sin editar código:
+   - Ve a **Actions → Render Cartoon Video → Run workflow**.
+   - `voice`: por defecto `es-MX-JorgeNeural`.
+   - `rate`: por defecto `+12%` (puedes probar `+13%` o `+14%`).
+3. Para **cambiar de historia**:
+   - Edita `scripts/script.json` y haz commit a `main`.
+   - El workflow corre solo: `generate_audio.py` → `generate_sfx.py` → `typecheck` → render de Remotion → artifact `cartoon-video-mp4`.
+4. Descarga **`cartoon-video-mp4`** desde la ejecución en Actions para obtener `out/video.mp4`.
+
+## Estructura del motor
 
 ```text
-├── .github/workflows/render.yml   # Workflow que genera audio, verifica TS y renderiza out/video.mp4
+├── .github/workflows/render.yml   # Pipeline automático (workflow_dispatch + push a main)
 ├── scripts/
-│   ├── script.json                # Guion, escenas, voz, cámara y etiquetas tipo píldora
-│   └── generate_audio.py          # Genera public/audio/narration.mp3 y src/data/timing.json con Edge TTS
+│   ├── script.json                # Guion largo (Lufthansa 1978), escenas, cámara y SFX
+│   ├── generate_audio.py          # Voz continua Edge TTS + trim ffmpeg + WordBoundary
+│   └── generate_sfx.py            # Librería procedural de 18 SFX con ffmpeg (sin música)
 ├── src/
 │   ├── components/
-│   │   ├── CartoonBackgrounds.tsx # Cielos, nubes, selva, rayos, lluvia, ondas de río
-│   │   ├── CartoonCharacter.tsx   # Personajes 2D SVG articulados y reutilizables
-│   │   ├── Scenes.tsx             # 14 escenas ilustradas conectadas por sceneType
-│   │   ├── CameraFrame.tsx        # Zoom/paneo suave y transición rápida por escena
-│   │   ├── InfoPill.tsx           # Etiquetas tipo píldora con datos/fechas
-│   │   └── KaraokeCaptions.tsx    # Subtítulos karaoke con resaltado azul/amarillo
-│   ├── data/timing.json           # Tiempos por escena y por palabra (generado automáticamente)
-│   ├── StoryVideo.tsx             # Composición principal
-│   ├── Root.tsx                   # Registro de CartoonStory (1080x1920 @ 30fps)
-│   ├── index.ts                   # Entry point de Remotion
+│   │   ├── CartoonBackgrounds.tsx # Aeropuerto, ciudad, blueprint, reloj, teléfono, billetes
+│   │   ├── CartoonCharacter.tsx   # Personajes articulados noir (Burke, DeSimone, topo, guardia, enmascarado, agente FBI)
+│   │   ├── Scenes.tsx             # 20 escenas ilustradas reutilizables + puente en bucle
+│   │   ├── CameraFrame.tsx        # Zoom/paneo continuo, sacudidas y cortes fluidos
+│   │   ├── InfoPill.tsx           # Capítulo + píldora de fecha/dato clave
+│   │   └── KaraokeCaptions.tsx    # Subtítulos centrados con palabra resaltada
+│   ├── data/timing.json           # Tiempos estimados / sincronizados por palabra y SFX
+│   ├── StoryVideo.tsx             # Composición principal (solo voz + SFX, sin bg music)
+│   ├── Root.tsx                   # Registro CartoonStory (1080x1920 @ 30fps)
+│   ├── index.ts                   # Entry point
 │   └── types.ts                   # Tipos TypeScript
 ├── remotion.config.ts
 ├── requirements.txt
 └── package.json
 ```
 
-## Cómo cambiar de historia
-
-1. Edita [`scripts/script.json`](scripts/script.json): cambia `title`, `voice`, `rate` y la lista `scenes` (texto, `badge`, `badgeColor`, `highlightColor`, `camera` y `sceneType`).
-2. Si agregas nuevos `sceneType`, añádelos en `src/types.ts` y `src/components/Scenes.tsx`.
-3. Haz push a `main` o ejecuta manualmente **Actions → Render Cartoon Video → Run workflow**.
-4. Descarga el artifact `cartoon-video-mp4` con `out/video.mp4`.
-
-## Uso local (opcional)
+## Verificación rápida sin renderizar video
 
 ```bash
-npm ci
-pip install -r requirements.txt
-python3 scripts/generate_audio.py
+python3 -m py_compile scripts/generate_audio.py scripts/generate_sfx.py
+python3 scripts/generate_audio.py --estimate-only
 npm run typecheck
-npm run render
-```
-
-Para recalcular tiempos estimados sin llamar a Edge TTS:
-
-```bash
-npm run timing:estimate
 ```

@@ -1,341 +1,355 @@
 {
-  "title": "La niña que cayó 3.000 metros desde un avión",
-  "subtitle": "El milagro real de Juliane Koepcke (1971)",
-  "voice": "es-CO-GonzaloNeural",
+  "title": "El robo de Lufthansa (JFK, 1978)",
+  "subtitle": "Seis millones de dólares desaparecieron sin disparar un tiro",
+  "voice": "es-MX-JorgeNeural",
   "rate": "+12%",
   "pitch": "+0Hz",
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "leadInSeconds": 0.0,
+  "leadInSeconds": 0.03,
   "tailOutSeconds": 0.25,
-  "backgroundMusic": {
-    "src": "music/bg.mp3",
-    "volume": 0.12,
-    "loop": true
-  },
+  "loopSeamless": true,
   "scenes": [
     {
-      "id": "scene-01-hook-fall",
-      "sceneType": "storm_fall",
-      "text": "En plena tormenta, esta adolescente cayó tres mil metros sin paracaídas.",
-      "badge": "3.000 m DE CAÍDA",
-      "badgeColor": "yellow",
-      "highlightColor": "yellow",
-      "cameraMood": "tension",
-      "sfx": [
-        {
-          "file": "wind_storm.mp3",
-          "offsetSec": 0.0,
-          "volume": 0.35
-        }
-      ],
-      "durationInSeconds": 3.8,
-      "camera": {
-        "zoomFrom": 1.0,
-        "zoomTo": 1.13,
-        "panXFrom": 0,
-        "panXTo": -20,
-        "panYFrom": -12,
-        "panYTo": 22
-      }
-    },
-    {
-      "id": "scene-02-lightning-strike",
-      "sceneType": "plane_lightning",
-      "text": "Un rayo partió su avión sobre la selva peruana en 1971.",
-      "badge": "24 DIC 1971",
+      "id": "scene-01-hook-airport-clock",
+      "sceneType": "airport_clock",
+      "chapter": "GANCHO",
+      "text": "A las cuatro de la mañana, seis millones de dólares en efectivo ya no están en el aeropuerto,",
+      "badge": "04:00 AM · JFK",
       "badgeColor": "red",
-      "highlightColor": "blue",
-      "cameraMood": "impact",
-      "sfx": [
-        {
-          "file": "thunder.mp3",
-          "offsetSec": 0.2,
-          "volume": 0.55
-        }
-      ],
-      "durationInSeconds": 3.7,
-      "camera": {
-        "zoomFrom": 1.04,
-        "zoomTo": 1.15,
-        "panXFrom": 24,
-        "panXTo": -22,
-        "panYFrom": 10,
-        "panYTo": -12
-      }
-    },
-    {
-      "id": "scene-03-spinning-seat",
-      "sceneType": "spinning_cabin",
-      "text": "Atada a su asiento, giró entre nubes eléctricas y restos ardiendo.",
-      "badge": "VUELO 508",
-      "badgeColor": "yellow",
-      "highlightColor": "yellow",
-      "cameraMood": "tension",
-      "sfx": [
-        {
-          "file": "alarm.mp3",
-          "offsetSec": 0.1,
-          "volume": 0.32
-        }
-      ],
-      "durationInSeconds": 3.8,
-      "camera": {
-        "zoomFrom": 1.12,
-        "zoomTo": 1.02,
-        "panXFrom": -18,
-        "panXTo": 18,
-        "panYFrom": 18,
-        "panYTo": -14
-      }
-    },
-    {
-      "id": "scene-04-freefall-canopy",
-      "sceneType": "abyss_descent",
-      "text": "En segundos, el vacío la tragó hacia un abismo verde interminable.",
-      "badge": "AMAZONAS · PERÚ",
-      "badgeColor": "emerald",
-      "highlightColor": "blue",
-      "cameraMood": "tension",
-      "sfx": [
-        {
-          "file": "whoosh.mp3",
-          "offsetSec": 0.0,
-          "volume": 0.4
-        }
-      ],
-      "durationInSeconds": 3.8,
-      "camera": {
-        "zoomFrom": 1.0,
-        "zoomTo": 1.17,
-        "panXFrom": -10,
-        "panXTo": 12,
-        "panYFrom": -28,
-        "panYTo": 24
-      }
-    },
-    {
-      "id": "scene-05-treetop-cushion",
-      "sceneType": "treetop_impact",
-      "text": "Las copas gigantes de los árboles frenaron su brutal caída.",
-      "badge": "IMPACTO AMORTIGUADO",
-      "badgeColor": "emerald",
       "highlightColor": "yellow",
       "cameraMood": "impact",
       "sfx": [
-        {
-          "file": "impact_leaves.mp3",
-          "offsetSec": 0.15,
-          "volume": 0.5
-        }
+        { "file": "impact.mp3", "offsetSec": 0.0, "volume": 0.28, "event": "hook_hit" },
+        { "file": "tick.mp3", "offsetSec": 0.55, "volume": 0.18, "event": "clock_tick_1" },
+        { "file": "tick.mp3", "offsetSec": 1.35, "volume": 0.18, "event": "clock_tick_2" },
+        { "file": "clock_chime.mp3", "offsetSec": 2.4, "volume": 0.20, "event": "four_am_chime" }
       ],
-      "durationInSeconds": 3.6,
-      "camera": {
-        "zoomFrom": 1.1,
-        "zoomTo": 1.0,
-        "panXFrom": 16,
-        "panXTo": -16,
-        "panYFrom": -20,
-        "panYTo": 16
-      }
+      "durationInSeconds": 5.5,
+      "camera": { "zoomFrom": 1.0, "zoomTo": 1.14, "panXFrom": 0, "panXTo": -18, "panYFrom": -12, "panYTo": 16 }
     },
     {
-      "id": "scene-06-wake-up-mud",
-      "sceneType": "jungle_wakeup",
-      "text": "Despertó sola en el barro, con la clavícula rota y sin lentes.",
-      "badge": "25 DIC 1971",
-      "badgeColor": "blue",
-      "highlightColor": "yellow",
-      "cameraMood": "calm",
-      "durationInSeconds": 3.9,
-      "camera": {
-        "zoomFrom": 1.02,
-        "zoomTo": 1.12,
-        "panXFrom": -20,
-        "panXTo": 16,
-        "panYFrom": 12,
-        "panYTo": -14
-      }
-    },
-    {
-      "id": "scene-07-one-sandal",
-      "sceneType": "one_sandal",
-      "text": "Tenía diecisiete años, una sola sandalia y ningún mapa.",
-      "badge": "17 AÑOS",
+      "id": "scene-02-hook-phone-call",
+      "sceneType": "phone_call",
+      "chapter": "GANCHO",
+      "text": "y todo empezó por una llamada a las tres en punto,",
+      "badge": "03:00 AM · LLAMADA",
       "badgeColor": "yellow",
-      "highlightColor": "blue",
-      "cameraMood": "calm",
-      "durationInSeconds": 3.4,
-      "camera": {
-        "zoomFrom": 1.0,
-        "zoomTo": 1.11,
-        "panXFrom": 18,
-        "panXTo": -14,
-        "panYFrom": -8,
-        "panYTo": 12
-      }
+      "highlightColor": "red",
+      "cameraMood": "tension",
+      "sfx": [
+        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.20, "event": "cut_whoosh" },
+        { "file": "phone_ring.mp3", "offsetSec": 0.25, "volume": 0.26, "event": "rotary_ring" }
+      ],
+      "durationInSeconds": 3.8,
+      "camera": { "zoomFrom": 1.06, "zoomTo": 1.16, "panXFrom": 20, "panXTo": -16, "panYFrom": 10, "panYTo": -10 }
     },
     {
-      "id": "scene-08-father-rule",
-      "sceneType": "father_flashback",
-      "text": "Entonces recordó la regla de su padre biólogo.",
-      "badge": "REGLA DE ORO",
+      "id": "scene-03-vault-blueprint",
+      "sceneType": "vault_blueprint",
+      "chapter": "EL OBJETIVO",
+      "text": "en diciembre de mil novecientos setenta y ocho, el edificio doscientos sesenta y uno de Lufthansa guardaba fortunas recién llegadas de Alemania,",
+      "badge": "DIC 1978 · EDIF. 261",
       "badgeColor": "blue",
       "highlightColor": "yellow",
-      "cameraMood": "calm",
+      "cameraMood": "noir",
       "sfx": [
-        {
-          "file": "chime.mp3",
-          "offsetSec": 0.1,
-          "volume": 0.35
-        }
+        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "blueprint_in" },
+        { "file": "paper.mp3", "offsetSec": 0.45, "volume": 0.22, "event": "blueprint_unfold" },
+        { "file": "pop.mp3", "offsetSec": 2.2, "volume": 0.16, "event": "target_pin" }
       ],
-      "durationInSeconds": 3.1,
-      "camera": {
-        "zoomFrom": 1.09,
-        "zoomTo": 1.0,
-        "panXFrom": -16,
-        "panXTo": 16,
-        "panYFrom": 0,
-        "panYTo": -10
-      }
+      "durationInSeconds": 7.4,
+      "camera": { "zoomFrom": 1.0, "zoomTo": 1.12, "panXFrom": -20, "panXTo": 18, "panYFrom": 8, "panYTo": -12 }
     },
     {
-      "id": "scene-09-follow-stream",
-      "sceneType": "stream_walk",
-      "text": "Si te pierdes en la selva, sigue el agua corriente abajo.",
-      "badge": "RUMBO AL RÍO",
+      "id": "scene-04-crew-planning",
+      "sceneType": "crew_planning",
+      "chapter": "EL PLAN",
+      "text": "Jimmy Burke y Tommy DeSimone armaron el golpe dentro de Nueva York desde un bar escondido,",
+      "badge": "BURKE & DESIMONE",
+      "badgeColor": "red",
+      "highlightColor": "yellow",
+      "cameraMood": "noir",
+      "sfx": [
+        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
+        { "file": "impact.mp3", "offsetSec": 1.5, "volume": 0.19, "event": "table_slam" },
+        { "file": "pop.mp3", "offsetSec": 3.2, "volume": 0.14, "event": "name_tag" }
+      ],
+      "durationInSeconds": 5.8,
+      "camera": { "zoomFrom": 1.08, "zoomTo": 1.01, "panXFrom": 18, "panXTo": -18, "panYFrom": -8, "panYTo": 10 }
+    },
+    {
+      "id": "scene-05-inside-man",
+      "sceneType": "inside_man",
+      "chapter": "LOS CÓMPLICES",
+      "text": "usaron empleados que conocían cada turno, cada clave y cada movimiento de las bóvedas,",
+      "badge": "CÓMPLICE INTERNO",
+      "badgeColor": "emerald",
+      "highlightColor": "emerald",
+      "cameraMood": "tension",
+      "sfx": [
+        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
+        { "file": "lock.mp3", "offsetSec": 1.6, "volume": 0.22, "event": "keycard_click" },
+        { "file": "tick.mp3", "offsetSec": 3.4, "volume": 0.15, "event": "shift_tick" }
+      ],
+      "durationInSeconds": 5.4,
+      "camera": { "zoomFrom": 1.0, "zoomTo": 1.13, "panXFrom": -14, "panXTo": 16, "panYFrom": 12, "panYTo": -10 }
+    },
+    {
+      "id": "scene-06-cargo-truck",
+      "sceneType": "cargo_truck",
+      "chapter": "EL GOLPE",
+      "text": "esa madrugada helada, una camioneta negra cruzó la zona de carga sin levantar sospechas,",
+      "badge": "03:12 AM · ACCESO",
       "badgeColor": "blue",
-      "highlightColor": "blue",
-      "cameraMood": "calm",
+      "highlightColor": "yellow",
+      "cameraMood": "tension",
       "sfx": [
-        {
-          "file": "river.mp3",
-          "offsetSec": 0.0,
-          "volume": 0.25
-        }
+        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
+        { "file": "car.mp3", "offsetSec": 0.35, "volume": 0.22, "event": "van_approach" },
+        { "file": "door.mp3", "offsetSec": 3.8, "volume": 0.20, "event": "van_door" }
       ],
-      "durationInSeconds": 3.6,
-      "camera": {
-        "zoomFrom": 1.0,
-        "zoomTo": 1.12,
-        "panXFrom": -24,
-        "panXTo": 24,
-        "panYFrom": 6,
-        "panYTo": -8
-      }
+      "durationInSeconds": 5.4,
+      "camera": { "zoomFrom": 1.02, "zoomTo": 1.12, "panXFrom": -28, "panXTo": 24, "panYFrom": 0, "panYTo": -8 }
     },
     {
-      "id": "scene-10-river-danger",
-      "sceneType": "caiman_river",
-      "text": "Caminó entre serpientes y ríos llenos de caimanes sin rendirse.",
-      "badge": "PELIGRO CONSTANTE",
+      "id": "scene-07-masked-breach",
+      "sceneType": "masked_breach",
+      "chapter": "EL GOLPE",
+      "text": "hombres enmascarados entraron en silencio aprovechando el cambio de guardia en la bodega,",
+      "badge": "ENTRADA SILENCIOSA",
+      "badgeColor": "red",
+      "highlightColor": "red",
+      "cameraMood": "tension",
+      "sfx": [
+        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
+        { "file": "footsteps.mp3", "offsetSec": 0.4, "volume": 0.22, "event": "sneak_steps" },
+        { "file": "door.mp3", "offsetSec": 2.9, "volume": 0.22, "event": "bay_door_open" }
+      ],
+      "durationInSeconds": 5.2,
+      "camera": { "zoomFrom": 1.1, "zoomTo": 1.02, "panXFrom": 16, "panXTo": -16, "panYFrom": -12, "panYTo": 12 }
+    },
+    {
+      "id": "scene-08-vault-doors",
+      "sceneType": "vault_doors",
+      "chapter": "LA BÓVEDA",
+      "text": "sin disparar un solo tiro dentro del edificio, abrieron la puerta blindada con el código exacto,",
+      "badge": "0 DISPAROS",
+      "badgeColor": "emerald",
+      "highlightColor": "emerald",
+      "cameraMood": "impact",
+      "sfx": [
+        { "file": "riser.mp3", "offsetSec": 0.2, "volume": 0.18, "event": "vault_tension" },
+        { "file": "lock.mp3", "offsetSec": 2.5, "volume": 0.26, "event": "vault_unlock" },
+        { "file": "impact.mp3", "offsetSec": 3.4, "volume": 0.22, "event": "vault_swing" }
+      ],
+      "durationInSeconds": 5.8,
+      "camera": { "zoomFrom": 1.0, "zoomTo": 1.16, "panXFrom": 0, "panXTo": 12, "panYFrom": 14, "panYTo": -14 }
+    },
+    {
+      "id": "scene-09-guards-tied",
+      "sceneType": "guards_tied",
+      "chapter": "LA BÓVEDA",
+      "text": "mientras los guardias quedaban atados en el suelo frío, cada segundo pesaba como plomo,",
+      "badge": "GUARDIAS REDUCIDOS",
       "badgeColor": "red",
       "highlightColor": "yellow",
       "cameraMood": "tension",
-      "durationInSeconds": 3.7,
-      "camera": {
-        "zoomFrom": 1.02,
-        "zoomTo": 1.14,
-        "panXFrom": 24,
-        "panXTo": -22,
-        "panYFrom": -10,
-        "panYTo": 10
-      }
+      "sfx": [
+        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
+        { "file": "heartbeat.mp3", "offsetSec": 0.6, "volume": 0.24, "event": "tension_pulse_1" },
+        { "file": "heartbeat.mp3", "offsetSec": 2.4, "volume": 0.24, "event": "tension_pulse_2" }
+      ],
+      "durationInSeconds": 5.4,
+      "camera": { "zoomFrom": 1.08, "zoomTo": 1.01, "panXFrom": -18, "panXTo": 16, "panYFrom": 10, "panYTo": -6 }
     },
     {
-      "id": "scene-11-night-rain",
-      "sceneType": "night_storm_jungle",
-      "text": "Soportó tormentas nocturnas, insectos y fiebre durante días eternos.",
-      "badge": "NOCHES DE SELVA",
-      "badgeColor": "blue",
-      "highlightColor": "blue",
+      "id": "scene-10-cash-stacks",
+      "sceneType": "cash_stacks",
+      "chapter": "EL BOTÍN",
+      "text": "sacaron docenas de cajas llenas de billetes sin rastrear, listas para perderse en la noche,",
+      "badge": "$6.000.000 EFECTIVO",
+      "badgeColor": "emerald",
+      "highlightColor": "emerald",
+      "cameraMood": "impact",
+      "sfx": [
+        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
+        { "file": "cash.mp3", "offsetSec": 0.45, "volume": 0.24, "event": "bills_count" },
+        { "file": "impact.mp3", "offsetSec": 2.8, "volume": 0.20, "event": "crate_drop" }
+      ],
+      "durationInSeconds": 5.4,
+      "camera": { "zoomFrom": 1.0, "zoomTo": 1.15, "panXFrom": 14, "panXTo": -14, "panYFrom": 16, "panYTo": -18 }
+    },
+    {
+      "id": "scene-11-silent-escape",
+      "sceneType": "silent_escape",
+      "chapter": "LA FUGA",
+      "text": "en poco más de una hora se esfumaron con todo antes de que sonara una sola alarma,",
+      "badge": "64 MINUTOS",
+      "badgeColor": "yellow",
+      "highlightColor": "yellow",
       "cameraMood": "tension",
       "sfx": [
-        {
-          "file": "rain.mp3",
-          "offsetSec": 0.0,
-          "volume": 0.28
-        }
+        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.20, "event": "escape_whoosh" },
+        { "file": "car.mp3", "offsetSec": 0.8, "volume": 0.22, "event": "getaway_drive" },
+        { "file": "tick.mp3", "offsetSec": 3.1, "volume": 0.16, "event": "clock_clear" }
       ],
-      "durationInSeconds": 3.7,
-      "camera": {
-        "zoomFrom": 1.11,
-        "zoomTo": 1.02,
-        "panXFrom": -18,
-        "panXTo": 18,
-        "panYFrom": -14,
-        "panYTo": 10
-      }
+      "durationInSeconds": 5.4,
+      "camera": { "zoomFrom": 1.04, "zoomTo": 1.13, "panXFrom": 24, "panXTo": -26, "panYFrom": -6, "panYTo": 8 }
     },
     {
-      "id": "scene-12-boat-hut",
-      "sceneType": "canoe_hut",
-      "text": "Al décimo día halló una canoa junto a una choza.",
-      "badge": "DÍA 10",
-      "badgeColor": "yellow",
+      "id": "scene-12-morning-alarm",
+      "sceneType": "morning_alarm",
+      "chapter": "EL DESCUBRIMIENTO",
+      "text": "al amanecer saltaron las alarmas en el aeropuerto y la policía descubrió la bóveda vacía,",
+      "badge": "BÓVEDA VACÍA",
+      "badgeColor": "red",
+      "highlightColor": "red",
+      "cameraMood": "impact",
+      "sfx": [
+        { "file": "alarm.mp3", "offsetSec": 0.1, "volume": 0.22, "event": "vault_alarm" },
+        { "file": "siren.mp3", "offsetSec": 1.8, "volume": 0.20, "event": "police_siren" }
+      ],
+      "durationInSeconds": 5.4,
+      "camera": { "zoomFrom": 1.12, "zoomTo": 1.0, "panXFrom": -12, "panXTo": 12, "panYFrom": -12, "panYTo": 10 }
+    },
+    {
+      "id": "scene-13-evidence-board",
+      "sceneType": "evidence_board",
+      "chapter": "EL GIRO",
+      "text": "creían que el golpe perfecto era llevarse dinero en efectivo bajo una regla estricta de silencio,",
+      "badge": "REGLA DE SILENCIO",
+      "badgeColor": "blue",
       "highlightColor": "yellow",
-      "cameraMood": "triumph",
-      "durationInSeconds": 3.4,
-      "camera": {
-        "zoomFrom": 1.0,
-        "zoomTo": 1.12,
-        "panXFrom": -20,
-        "panXTo": 16,
-        "panYFrom": 10,
-        "panYTo": -12
-      }
+      "cameraMood": "noir",
+      "sfx": [
+        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
+        { "file": "paper.mp3", "offsetSec": 0.8, "volume": 0.20, "event": "pin_photo" },
+        { "file": "pop.mp3", "offsetSec": 2.9, "volume": 0.15, "event": "string_connect" }
+      ],
+      "durationInSeconds": 5.8,
+      "camera": { "zoomFrom": 1.0, "zoomTo": 1.12, "panXFrom": -18, "panXTo": 18, "panYFrom": 6, "panYTo": -10 }
     },
     {
-      "id": "scene-13-rescue",
-      "sceneType": "fishermen_rescue",
-      "text": "Al amanecer siguiente, unos pescadores locales la encontraron con vida.",
-      "badge": "DÍA 11 · RESCATE",
-      "badgeColor": "emerald",
+      "id": "scene-14-luxury-cars",
+      "sceneType": "luxury_cars",
+      "chapter": "EL ERROR",
+      "text": "pero el exceso de confianza hizo que muchos compraran autos lujosos y llamaran toda la atención,",
+      "badge": "LUJO INEXPLICABLE",
+      "badgeColor": "yellow",
+      "highlightColor": "red",
+      "cameraMood": "tension",
+      "sfx": [
+        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
+        { "file": "car.mp3", "offsetSec": 0.65, "volume": 0.23, "event": "luxury_rev" },
+        { "file": "glass.mp3", "offsetSec": 2.7, "volume": 0.18, "event": "glint_flash" }
+      ],
+      "durationInSeconds": 5.8,
+      "camera": { "zoomFrom": 1.05, "zoomTo": 1.15, "panXFrom": 22, "panXTo": -20, "panYFrom": 8, "panYTo": -8 }
+    },
+    {
+      "id": "scene-15-reckless-spending",
+      "sceneType": "reckless_spending",
+      "chapter": "EL ERROR",
+      "text": "gastaban sin medida en fiestas y apuestas, dibujando un blanco gigante sobre sus propias espaldas,",
+      "badge": "GASTOS DELATORES",
+      "badgeColor": "red",
+      "highlightColor": "yellow",
+      "cameraMood": "tension",
+      "sfx": [
+        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
+        { "file": "cash.mp3", "offsetSec": 0.5, "volume": 0.22, "event": "spend_spray" },
+        { "file": "glass.mp3", "offsetSec": 2.5, "volume": 0.18, "event": "champagne_clink" }
+      ],
+      "durationInSeconds": 5.8,
+      "camera": { "zoomFrom": 1.0, "zoomTo": 1.14, "panXFrom": -16, "panXTo": 16, "panYFrom": -10, "panYTo": 14 }
+    },
+    {
+      "id": "scene-16-fbi-surveillance",
+      "sceneType": "fbi_surveillance",
+      "chapter": "LA CAZA",
+      "text": "mientras celebraban, los agentes seguían cada billete y cada nombre desde las sombras,",
+      "badge": "FBI · VIGILANCIA",
+      "badgeColor": "blue",
       "highlightColor": "blue",
-      "cameraMood": "triumph",
+      "cameraMood": "noir",
       "sfx": [
-        {
-          "file": "relief.mp3",
-          "offsetSec": 0.1,
-          "volume": 0.38
-        }
+        { "file": "riser.mp3", "offsetSec": 0.15, "volume": 0.18, "event": "radar_riser" },
+        { "file": "pop.mp3", "offsetSec": 1.9, "volume": 0.16, "event": "target_lock" },
+        { "file": "tick.mp3", "offsetSec": 3.4, "volume": 0.16, "event": "camera_shutter" }
       ],
-      "durationInSeconds": 3.7,
-      "camera": {
-        "zoomFrom": 1.08,
-        "zoomTo": 1.0,
-        "panXFrom": 18,
-        "panXTo": -16,
-        "panYFrom": -8,
-        "panYTo": 6
-      }
+      "durationInSeconds": 5.2,
+      "camera": { "zoomFrom": 1.1, "zoomTo": 1.0, "panXFrom": 16, "panXTo": -16, "panYFrom": -6, "panYTo": 10 }
     },
     {
-      "id": "scene-14-survivor-finale",
-      "sceneType": "finale_survivor",
-      "text": "De noventa y dos pasajeros, Juliane Koepcke fue la única sobreviviente.",
-      "badge": "1 / 92 SOBREVIVIÓ",
+      "id": "scene-17-domino-fall",
+      "sceneType": "domino_fall",
+      "chapter": "LA CAÍDA",
+      "text": "el miedo rompió el pacto, la sospecha dividió a la banda y todos comenzaron a caer,",
+      "badge": "EFECTO DOMINÓ",
+      "badgeColor": "red",
+      "highlightColor": "red",
+      "cameraMood": "impact",
+      "sfx": [
+        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
+        { "file": "impact.mp3", "offsetSec": 0.8, "volume": 0.20, "event": "domino_1" },
+        { "file": "impact.mp3", "offsetSec": 1.65, "volume": 0.22, "event": "domino_2" },
+        { "file": "glass.mp3", "offsetSec": 2.8, "volume": 0.20, "event": "trust_shatter" }
+      ],
+      "durationInSeconds": 5.4,
+      "camera": { "zoomFrom": 1.02, "zoomTo": 1.15, "panXFrom": -24, "panXTo": 22, "panYFrom": -8, "panYTo": 12 }
+    },
+    {
+      "id": "scene-18-golden-handcuffs",
+      "sceneType": "golden_handcuffs",
+      "chapter": "LA CONDENA",
+      "text": "el botín que prometía libertad terminó convirtiéndose en su propia condena,",
+      "badge": "PROPIA CONDENA",
+      "badgeColor": "red",
+      "highlightColor": "yellow",
+      "cameraMood": "noir",
+      "sfx": [
+        { "file": "whoosh.mp3", "offsetSec": 0.0, "volume": 0.18, "event": "cut_whoosh" },
+        { "file": "lock.mp3", "offsetSec": 1.6, "volume": 0.26, "event": "handcuff_snap" },
+        { "file": "siren.mp3", "offsetSec": 2.8, "volume": 0.16, "event": "distant_siren" }
+      ],
+      "durationInSeconds": 4.8,
+      "camera": { "zoomFrom": 1.0, "zoomTo": 1.14, "panXFrom": 0, "panXTo": 0, "panYFrom": 14, "panYTo": -14 }
+    },
+    {
+      "id": "scene-19-vanished-cash",
+      "sceneType": "vanished_cash",
+      "chapter": "EL MISTERIO",
+      "text": "al final, de esos seis millones de dólares apenas quedó rastro,",
+      "badge": "SIN RASTRO",
+      "badgeColor": "emerald",
+      "highlightColor": "emerald",
+      "cameraMood": "noir",
+      "sfx": [
+        { "file": "riser.mp3", "offsetSec": 0.2, "volume": 0.18, "event": "loop_setup_riser" },
+        { "file": "whoosh.mp3", "offsetSec": 2.1, "volume": 0.20, "event": "cash_vanish" }
+      ],
+      "durationInSeconds": 4.4,
+      "camera": { "zoomFrom": 1.08, "zoomTo": 1.0, "panXFrom": -12, "panXTo": 12, "panYFrom": 6, "panYTo": -8 }
+    },
+    {
+      "id": "scene-20-loop-bridge",
+      "sceneType": "loop_bridge",
+      "chapter": "BUCLE",
+      "text": "y todo volvió a empezar por una llamada a las tres en punto, cuando a las cuatro de la mañana seis millones de dólares en efectivo ya no estaban en el aeropuerto",
+      "badge": "03:00 → 04:00 AM",
       "badgeColor": "yellow",
       "highlightColor": "yellow",
-      "cameraMood": "triumph",
+      "cameraMood": "loop",
       "sfx": [
-        {
-          "file": "success.mp3",
-          "offsetSec": 0.1,
-          "volume": 0.42
-        }
+        { "file": "phone_ring.mp3", "offsetSec": 1.6, "volume": 0.22, "event": "loop_phone_ring" },
+        { "file": "tick.mp3", "offsetSec": 4.2, "volume": 0.18, "event": "loop_tick_1" },
+        { "file": "tick.mp3", "offsetSec": 5.2, "volume": 0.18, "event": "loop_tick_2" },
+        { "file": "success.mp3", "offsetSec": 6.4, "volume": 0.18, "event": "loop_resolve" }
       ],
-      "durationInSeconds": 4.0,
-      "camera": {
-        "zoomFrom": 1.0,
-        "zoomTo": 1.11,
-        "panXFrom": -8,
-        "panXTo": 8,
-        "panYFrom": 16,
-        "panYTo": -16
-      }
+      "durationInSeconds": 8.2,
+      "camera": { "zoomFrom": 1.12, "zoomTo": 1.0, "panXFrom": 14, "panXTo": 0, "panYFrom": 12, "panYTo": -12 }
     }
   ]
 }

@@ -1,8 +1,8 @@
 import React from 'react';
 
-const OUTLINE = '#141414';
+export const OUTLINE = '#0F1117';
 
-export const SkyBackdrop: React.FC<{
+export const NoirBackdrop: React.FC<{
   id: string;
   topColor: string;
   midColor?: string;
@@ -12,54 +12,366 @@ export const SkyBackdrop: React.FC<{
     <defs>
       <linearGradient id={id} x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stopColor={topColor} />
-        {midColor && <stop offset="55%" stopColor={midColor} />}
+        {midColor && <stop offset="52%" stopColor={midColor} />}
         <stop offset="100%" stopColor={bottomColor} />
       </linearGradient>
     </defs>
-    <rect x={-100} y={-100} width={1280} height={2120} fill={`url(#${id})`} />
+    <rect x={-120} y={-120} width={1320} height={2160} fill={`url(#${id})`} />
   </>
 );
 
-export const CartoonCloud: React.FC<{
-  x: number;
-  y: number;
-  scale?: number;
+export const CitySkyline: React.FC<{
+  yBase?: number;
   fill?: string;
-  shadow?: string;
-}> = ({x, y, scale = 1, fill = '#FFFFFF', shadow = '#DCE7F3'}) => (
-  <g transform={`translate(${x}, ${y}) scale(${scale})`}>
-    <path
-      d="M -95 28 Q -120 28 -118 2 Q -116 -24 -86 -26 Q -74 -64 -32 -64 Q 0 -64 16 -40 Q 48 -52 72 -28 Q 108 -28 112 2 Q 116 28 84 28 Z"
-      fill={fill}
-      stroke={OUTLINE}
-      strokeWidth={5}
-      strokeLinejoin="round"
-    />
-    <path
-      d="M -92 14 Q -40 28 24 22 Q 72 26 98 10 Q 98 25 80 26 L -88 26 Z"
-      fill={shadow}
-      opacity={0.7}
-    />
+  windowColor?: string;
+  offsetX?: number;
+}> = ({yBase = 1040, fill = '#0B1224', windowColor = '#FFB703', offsetX = 0}) => {
+  const towers = [
+    {x: -40, w: 120, h: 280},
+    {x: 90, w: 95, h: 390},
+    {x: 195, w: 130, h: 310},
+    {x: 335, w: 85, h: 460},
+    {x: 430, w: 140, h: 340},
+    {x: 580, w: 105, h: 420},
+    {x: 695, w: 135, h: 295},
+    {x: 840, w: 95, h: 440},
+    {x: 945, w: 160, h: 330},
+  ];
+  return (
+    <g transform={`translate(${offsetX}, 0)`}>
+      {towers.map((t, idx) => (
+        <g key={idx}>
+          <rect
+            x={t.x}
+            y={yBase - t.h}
+            width={t.w}
+            height={t.h + 900}
+            fill={fill}
+            stroke={OUTLINE}
+            strokeWidth={4}
+          />
+          {Array.from({length: 6}).map((_, row) =>
+            Array.from({length: 3}).map((__, col) => {
+              const lit = (idx * 7 + row * 3 + col * 5) % 4 === 0;
+              if (!lit) return null;
+              return (
+                <rect
+                  key={`${row}-${col}`}
+                  x={t.x + 16 + col * 24}
+                  y={yBase - t.h + 28 + row * 36}
+                  width={12}
+                  height={16}
+                  rx={2}
+                  fill={windowColor}
+                  opacity={0.75}
+                />
+              );
+            })
+          )}
+        </g>
+      ))}
+    </g>
+  );
+};
+
+export const BlueprintGrid: React.FC<{opacity?: number; color?: string}> = ({
+  opacity = 0.22,
+  color = '#60A5FA',
+}) => (
+  <g opacity={opacity}>
+    {Array.from({length: 16}).map((_, idx) => (
+      <line
+        key={`v-${idx}`}
+        x1={idx * 80 - 60}
+        y1={-100}
+        x2={idx * 80 - 60}
+        y2={2020}
+        stroke={color}
+        strokeWidth={idx % 4 === 0 ? 3 : 1.5}
+      />
+    ))}
+    {Array.from({length: 26}).map((_, idx) => (
+      <line
+        key={`h-${idx}`}
+        x1={-100}
+        y1={idx * 80 - 60}
+        x2={1180}
+        y2={idx * 80 - 60}
+        stroke={color}
+        strokeWidth={idx % 4 === 0 ? 3 : 1.5}
+      />
+    ))}
   </g>
 );
 
-export const LightningBolt: React.FC<{
+export const AirportRunway: React.FC<{
+  yHorizon?: number;
+  frame: number;
+  lampColor?: string;
+}> = ({yHorizon = 940, frame, lampColor = '#FFB703'}) => {
+  const pulse = 0.6 + 0.4 * Math.sin(frame * 0.2);
+  return (
+    <g>
+      {/* Tarmac */}
+      <rect x={-120} y={yHorizon} width={1320} height={1100} fill="#141824" stroke={OUTLINE} strokeWidth={5} />
+      {/* Perspective runway */}
+      <polygon
+        points={`420,${yHorizon} 660,${yHorizon} 1180,1920 -100,1920`}
+        fill="#1E2433"
+        stroke={OUTLINE}
+        strokeWidth={4}
+      />
+      {/* Dashed center line */}
+      {Array.from({length: 7}).map((_, i) => {
+        const shift = ((frame * 0.08 + i * 0.16) % 1);
+        const y = yHorizon + 40 + shift * shift * 920;
+        const h = 18 + shift * 52;
+        const w = 6 + shift * 16;
+        return (
+          <rect
+            key={i}
+            x={540 - w / 2}
+            y={y}
+            width={w}
+            height={h}
+            rx={4}
+            fill="#FFD60A"
+            opacity={0.75}
+          />
+        );
+      })}
+      {/* Sodium-vapor runway side lights */}
+      {Array.from({length: 5}).map((_, i) => {
+        const t = (i + 1) / 5.4;
+        const y = yHorizon + t * t * 650;
+        const spread = 130 + t * 470;
+        const r = 6 + t * 11;
+        return (
+          <g key={i}>
+            <circle cx={540 - spread} cy={y} r={r * 2.4} fill={lampColor} opacity={0.18 * pulse} />
+            <circle cx={540 - spread} cy={y} r={r} fill={lampColor} stroke={OUTLINE} strokeWidth={2.5} />
+            <circle cx={540 + spread} cy={y} r={r * 2.4} fill={lampColor} opacity={0.18 * pulse} />
+            <circle cx={540 + spread} cy={y} r={r} fill={lampColor} stroke={OUTLINE} strokeWidth={2.5} />
+          </g>
+        );
+      })}
+      {/* JFK Control Tower silhouette */}
+      <g transform="translate(830, 620)">
+        <rect x={28} y={70} width={34} height={260} fill="#10172A" stroke={OUTLINE} strokeWidth={5} />
+        <polygon points="0,70 90,70 112,20 -22,20" fill="#1C2541" stroke={OUTLINE} strokeWidth={5} />
+        <rect x={4} y={32} width={82} height={24} rx={4} fill="#FFD60A" opacity={0.75} stroke={OUTLINE} strokeWidth={3} />
+        <line x1={45} y1={20} x2={45} y2={-48} stroke={OUTLINE} strokeWidth={5} />
+        <circle cx={45} cy={-50} r={9} fill="#E63946" opacity={0.55 + 0.45 * Math.sin(frame * 0.28)} />
+        <circle cx={45} cy={-50} r={24} fill="#E63946" opacity={0.18 + 0.16 * Math.sin(frame * 0.28)} />
+      </g>
+    </g>
+  );
+};
+
+export const AnalogClock: React.FC<{
+  x: number;
+  y: number;
+  radius?: number;
+  hourAngle: number;
+  minuteAngle: number;
+  accent?: string;
+  label?: string;
+  glow?: boolean;
+}> = ({x, y, radius = 175, hourAngle, minuteAngle, accent = '#E63946', label, glow = true}) => (
+  <g transform={`translate(${x}, ${y})`}>
+    {glow && <circle cx={0} cy={0} r={radius + 36} fill="#FFD60A" opacity={0.14} />}
+    <circle cx={0} cy={0} r={radius + 14} fill="#1E293B" stroke={OUTLINE} strokeWidth={9} />
+    <circle cx={0} cy={0} r={radius} fill="#F8FAFC" stroke={OUTLINE} strokeWidth={7} />
+    {/* Tick marks */}
+    {Array.from({length: 12}).map((_, idx) => {
+      const ang = (idx * 30 * Math.PI) / 180;
+      const isMajor = idx % 3 === 0;
+      const r1 = radius - (isMajor ? 34 : 22);
+      const r2 = radius - 10;
+      return (
+        <line
+          key={idx}
+          x1={Math.sin(ang) * r1}
+          y1={-Math.cos(ang) * r1}
+          x2={Math.sin(ang) * r2}
+          y2={-Math.cos(ang) * r2}
+          stroke={OUTLINE}
+          strokeWidth={isMajor ? 9 : 5}
+          strokeLinecap="round"
+        />
+      );
+    })}
+    {/* Hour hand */}
+    <g transform={`rotate(${hourAngle})`}>
+      <line x1={0} y1={14} x2={0} y2={-radius * 0.52} stroke={OUTLINE} strokeWidth={14} strokeLinecap="round" />
+    </g>
+    {/* Minute hand */}
+    <g transform={`rotate(${minuteAngle})`}>
+      <line x1={0} y1={18} x2={0} y2={-radius * 0.74} stroke={accent} strokeWidth={10} strokeLinecap="round" />
+    </g>
+    <circle cx={0} cy={0} r={14} fill={accent} stroke={OUTLINE} strokeWidth={5} />
+    {label && (
+      <g transform={`translate(0, ${radius + 52})`}>
+        <rect x={-110} y={-28} width={220} height={54} rx={14} fill={OUTLINE} />
+        <text
+          x={0}
+          y={10}
+          textAnchor="middle"
+          fill="#FFD60A"
+          fontSize={36}
+          fontWeight={900}
+          fontFamily="Montserrat, sans-serif"
+        >
+          {label}
+        </text>
+      </g>
+    )}
+  </g>
+);
+
+export const RotaryPhone: React.FC<{
+  x: number;
+  y: number;
+  scale?: number;
+  shake?: number;
+  ringFrame?: number;
+}> = ({x, y, scale = 1, shake = 0, ringFrame = 0}) => {
+  const wave1 = (ringFrame * 0.04) % 1;
+  const wave2 = ((ringFrame * 0.04) + 0.5) % 1;
+  return (
+    <g transform={`translate(${x}, ${y}) scale(${scale})`}>
+      {/* Sound waves */}
+      {ringFrame > 0 && (
+        <>
+          <circle
+            cx={0}
+            cy={-40}
+            r={120 + wave1 * 180}
+            fill="none"
+            stroke="#FFD60A"
+            strokeWidth={7}
+            opacity={(1 - wave1) * 0.75}
+          />
+          <circle
+            cx={0}
+            cy={-40}
+            r={120 + wave2 * 180}
+            fill="none"
+            stroke="#E63946"
+            strokeWidth={7}
+            opacity={(1 - wave2) * 0.75}
+          />
+        </>
+      )}
+      <g transform={`rotate(${shake})`}>
+        {/* Phone body */}
+        <path
+          d="M -115 95 L -82 -20 Q 0 -46 82 -20 L 115 95 Q 118 125 82 125 L -82 125 Q -118 125 -115 95 Z"
+          fill="#1F2937"
+          stroke={OUTLINE}
+          strokeWidth={8}
+          strokeLinejoin="round"
+        />
+        {/* Highlight */}
+        <path d="M -85 88 L -64 -2 Q -20 -18 22 -14" fill="none" stroke="#475569" strokeWidth={6} strokeLinecap="round" />
+        {/* Rotary dial */}
+        <circle cx={0} cy={46} r={54} fill="#E2E8F0" stroke={OUTLINE} strokeWidth={6} />
+        <circle cx={0} cy={46} r={24} fill="#1F2937" stroke={OUTLINE} strokeWidth={5} />
+        {Array.from({length: 9}).map((_, idx) => {
+          const ang = (-140 + idx * 32) * (Math.PI / 180);
+          return (
+            <circle
+              key={idx}
+              cx={Math.cos(ang) * 39}
+              cy={46 + Math.sin(ang) * 39}
+              r={6.5}
+              fill="#0F1117"
+            />
+          );
+        })}
+        {/* Handset lifted slightly when ringing */}
+        <g transform={`translate(0, ${-Math.abs(shake) * 2.2 - 18}) rotate(${shake * 1.4})`}>
+          <path
+            d="M -145 -18 Q -152 -78 -80 -80 L 80 -80 Q 152 -78 145 -18 L 106 -14 Q 100 -42 62 -44 L -62 -44 Q -100 -42 -106 -14 Z"
+            fill="#E63946"
+            stroke={OUTLINE}
+            strokeWidth={8}
+            strokeLinejoin="round"
+          />
+        </g>
+      </g>
+    </g>
+  );
+};
+
+export const CashBundle: React.FC<{
   x: number;
   y: number;
   scale?: number;
   rotation?: number;
-  opacity?: number;
-}> = ({x, y, scale = 1, rotation = 0, opacity = 1}) => (
-  <g transform={`translate(${x}, ${y}) rotate(${rotation}) scale(${scale})`} opacity={opacity}>
-    <polygon
-      points="0,-160 -62,-10 -8,-10 -46,160 68,-34 10,-34 52,-160"
-      fill="#FFE45E"
-      stroke={OUTLINE}
-      strokeWidth={5}
-      strokeLinejoin="round"
-    />
-    <polygon points="8,-135 -36,-22 8,-22 -18,108 42,-28 2,-28" fill="#FFFBE0" />
+}> = ({x, y, scale = 1, rotation = 0}) => (
+  <g transform={`translate(${x}, ${y}) rotate(${rotation}) scale(${scale})`}>
+    <rect x={-58} y={-20} width={116} height={54} rx={8} fill="#047857" stroke={OUTLINE} strokeWidth={5} />
+    <rect x={-58} y={-32} width={116} height={46} rx={8} fill="#10B981" stroke={OUTLINE} strokeWidth={5} />
+    <rect x={-16} y={-32} width={32} height={46} fill="#FFD60A" stroke={OUTLINE} strokeWidth={4} />
+    <circle cx={0} cy={-9} r={10} fill="#047857" />
+    <text
+      x={0}
+      y={-3}
+      textAnchor="middle"
+      fill="#FFD60A"
+      fontSize={16}
+      fontWeight={900}
+      fontFamily="Montserrat, sans-serif"
+    >
+      $
+    </text>
   </g>
+);
+
+export const FlyingBills: React.FC<{
+  frame: number;
+  count?: number;
+  speed?: number;
+  opacity?: number;
+  direction?: 'up' | 'drift';
+}> = ({frame, count = 12, speed = 1, opacity = 0.85, direction = 'drift'}) => (
+  <g opacity={opacity}>
+    {Array.from({length: count}).map((_, idx) => {
+      const seed = idx * 173 + 51;
+      const baseX = (seed * 3) % 1020 + 30;
+      const sway = Math.sin(frame * 0.05 * speed + idx * 1.4) * 52;
+      const y =
+        direction === 'up'
+          ? 1250 - ((frame * (2.4 + (idx % 4) * 0.8) * speed + seed * 3) % 1400)
+          : ((frame * (2.6 + (idx % 4) * 0.9) * speed + seed * 3) % 1400) - 100;
+      const rot = Math.sin(frame * 0.07 + idx * 2.1) * 32 + idx * 17;
+      const s = 0.55 + (idx % 3) * 0.16;
+      return (
+        <g key={idx} transform={`translate(${baseX + sway}, ${y}) rotate(${rot}) scale(${s})`}>
+          <rect x={-38} y={-18} width={76} height={36} rx={5} fill="#10B981" stroke={OUTLINE} strokeWidth={4} />
+          <rect x={-26} y={-10} width={52} height={20} rx={3} fill="#34D399" opacity={0.7} />
+          <circle cx={0} cy={0} r={8} fill="#065F46" />
+        </g>
+      );
+    })}
+  </g>
+);
+
+export const SpotlightCone: React.FC<{
+  cx: number;
+  topY: number;
+  bottomWidth: number;
+  bottomY: number;
+  color?: string;
+  opacity?: number;
+}> = ({cx, topY, bottomWidth, bottomY, color = '#FFE699', opacity = 0.18}) => (
+  <polygon
+    points={`${cx - 18},${topY} ${cx + 18},${topY} ${cx + bottomWidth / 2},${bottomY} ${cx - bottomWidth / 2},${bottomY}`}
+    fill={color}
+    opacity={opacity}
+    pointerEvents="none"
+  />
 );
 
 export const SpeedLines: React.FC<{
@@ -67,14 +379,14 @@ export const SpeedLines: React.FC<{
   color?: string;
   count?: number;
   vertical?: boolean;
-}> = ({frame, color = 'rgba(255,255,255,0.45)', count = 14, vertical = true}) => (
+}> = ({frame, color = 'rgba(255,255,255,0.32)', count = 14, vertical = false}) => (
   <g>
     {Array.from({length: count}).map((_, idx) => {
       const seed = (idx * 173 + 97) % 1000;
-      const offset = ((frame * (26 + (idx % 5) * 7) + seed * 2) % 2100) - 100;
+      const offset = ((frame * (24 + (idx % 5) * 6) + seed * 2) % 1600) - 200;
       if (vertical) {
         const x = 40 + ((idx * 97 + (idx % 3) * 41) % 1000);
-        const len = 130 + (idx % 4) * 55;
+        const len = 120 + (idx % 4) * 50;
         return (
           <line
             key={idx}
@@ -88,8 +400,8 @@ export const SpeedLines: React.FC<{
           />
         );
       }
-      const y = 80 + ((idx * 137) % 1760);
-      const len = 160 + (idx % 4) * 60;
+      const y = 260 + ((idx * 91) % 860);
+      const len = 150 + (idx % 4) * 65;
       return (
         <line
           key={idx}
@@ -106,272 +418,17 @@ export const SpeedLines: React.FC<{
   </g>
 );
 
-export const JungleLayer: React.FC<{
-  yBase: number;
-  color: string;
-  highlightColor?: string;
-  offsetX?: number;
-  height?: number;
-  trees?: number;
-}> = ({yBase, color, highlightColor, offsetX = 0, height = 340, trees = 7}) => (
-  <g transform={`translate(${offsetX}, 0)`}>
-    <path
-      d={`M -160 ${yBase + height} L -160 ${yBase + 60} ${Array.from({length: trees + 3})
-        .map((_, idx) => {
-          const cx = -120 + idx * (1380 / trees);
-          const peak = yBase - ((idx % 3) * 45 + (idx % 2) * 28);
-          return `Q ${cx + 55} ${peak} ${cx + 125} ${yBase + 45}`;
-        })
-        .join(' ')} L 1400 ${yBase + height} Z`}
-      fill={color}
-      stroke={OUTLINE}
-      strokeWidth={5}
-      strokeLinejoin="round"
-    />
-    {highlightColor &&
-      Array.from({length: trees}).map((_, idx) => {
-        const cx = 40 + idx * (1200 / trees);
-        const cy = yBase + 85 + (idx % 2) * 32;
-        return (
-          <ellipse
-            key={idx}
-            cx={cx}
-            cy={cy}
-            rx={62 + (idx % 3) * 14}
-            ry={24}
-            fill={highlightColor}
-            opacity={0.35}
-          />
-        );
-      })}
-  </g>
-);
-
-export const TropicalLeaf: React.FC<{
-  x: number;
-  y: number;
-  scale?: number;
-  rotation?: number;
-  fill?: string;
-  vein?: string;
-}> = ({x, y, scale = 1, rotation = 0, fill = '#2FB36D', vein = '#1A6E40'}) => (
-  <g transform={`translate(${x}, ${y}) rotate(${rotation}) scale(${scale})`}>
-    <path
-      d="M 0 0 Q -65 -55 -20 -135 Q 25 -180 42 -210 Q 70 -145 58 -65 Q 48 -15 0 0 Z"
-      fill={fill}
-      stroke={OUTLINE}
-      strokeWidth={4.5}
-      strokeLinejoin="round"
-    />
-    <path d="M 2 -4 Q 18 -95 38 -194" fill="none" stroke={vein} strokeWidth={4} strokeLinecap="round" />
-    <path d="M 10 -65 L -18 -95 M 16 -102 L 45 -118 M 20 -136 L -2 -158" stroke={vein} strokeWidth={3} strokeLinecap="round" />
-  </g>
-);
-
-export const SunRays: React.FC<{
-  cx: number;
-  cy: number;
-  frame: number;
-  color?: string;
-  opacity?: number;
-}> = ({cx, cy, frame, color = '#FFF5B8', opacity = 0.25}) => (
-  <g transform={`translate(${cx}, ${cy}) rotate(${frame * 0.12})`} opacity={opacity}>
-    {Array.from({length: 12}).map((_, idx) => (
-      <polygon
-        key={idx}
-        points="0,0 -85,-1400 85,-1400"
-        fill={color}
-        transform={`rotate(${idx * 30})`}
-      />
-    ))}
-  </g>
-);
-
-export const AnimatedRain: React.FC<{frame: number; count?: number; opacity?: number}> = ({
-  frame,
-  count = 42,
-  opacity = 0.55,
-}) => (
-  <g opacity={opacity}>
-    {Array.from({length: count}).map((_, idx) => {
-      const startX = (idx * 179 + 33) % 1220 - 60;
-      const startY = ((frame * (32 + (idx % 4) * 8) + idx * 149) % 2100) - 120;
-      return (
-        <line
-          key={idx}
-          x1={startX}
-          y1={startY}
-          x2={startX - 24}
-          y2={startY + 62}
-          stroke="#B8E1FF"
-          strokeWidth={idx % 3 === 0 ? 4.5 : 3}
-          strokeLinecap="round"
-        />
-      );
-    })}
-  </g>
-);
-
-export const RiverRipples: React.FC<{
-  yStart: number;
-  height: number;
-  frame: number;
-  color?: string;
-}> = ({yStart, height, frame, color = 'rgba(255,255,255,0.45)'}) => (
-  <g>
-    {Array.from({length: 10}).map((_, idx) => {
-      const ry = yStart + ((idx * height) / 10 + 18);
-      const rx = ((frame * (4.5 + (idx % 3) * 1.4) + idx * 190) % 1300) - 120;
-      const len = 75 + (idx % 3) * 45;
-      return (
-        <path
-          key={idx}
-          d={`M ${rx} ${ry} Q ${rx + len * 0.25} ${ry - 8} ${rx + len * 0.5} ${ry} T ${rx + len} ${ry}`}
-          fill="none"
-          stroke={color}
-          strokeWidth={5}
-          strokeLinecap="round"
-        />
-      );
-    })}
-  </g>
-);
-
-export type ParticleVariant = 'rain_mist' | 'sparks' | 'leaves' | 'light_motes' | 'spray' | 'fireflies';
-
-export const AmbientParticles: React.FC<{
-  variant: ParticleVariant;
+export const AmbientDust: React.FC<{
   frame: number;
   count?: number;
   color?: string;
-  secondaryColor?: string;
-  opacity?: number;
-}> = ({variant, frame, count = 16, color, secondaryColor, opacity = 0.85}) => {
-  if (variant === 'sparks') {
-    const main = color ?? '#FFE066';
-    const alt = secondaryColor ?? '#FF7B29';
-    return (
-      <g opacity={opacity}>
-        {Array.from({length: count}).map((_, idx) => {
-          const seedX = (idx * 197 + 113) % 1080;
-          const speed = 11 + (idx % 4) * 5;
-          const y = 1780 - ((frame * speed + idx * 173) % 1750);
-          const x = seedX + Math.sin(frame * 0.22 + idx * 1.7) * 34;
-          const len = 14 + (idx % 3) * 10;
-          const angle = Math.sin(frame * 0.15 + idx) * 24 - 16;
-          return (
-            <line
-              key={idx}
-              x1={x}
-              y1={y}
-              x2={x + Math.sin((angle * Math.PI) / 180) * len}
-              y2={y - Math.cos((angle * Math.PI) / 180) * len}
-              stroke={idx % 3 === 0 ? alt : main}
-              strokeWidth={idx % 2 === 0 ? 5 : 3.5}
-              strokeLinecap="round"
-            />
-          );
-        })}
-      </g>
-    );
-  }
-
-  if (variant === 'leaves') {
-    const main = color ?? '#52B788';
-    const alt = secondaryColor ?? '#95D5B2';
-    return (
-      <g opacity={opacity}>
-        {Array.from({length: count}).map((_, idx) => {
-          const baseX = (idx * 157 + 60) % 1080;
-          const y = ((frame * (5 + (idx % 3) * 2.2) + idx * 191) % 2080) - 80;
-          const x = baseX + Math.sin(frame * 0.08 + idx * 1.3) * 48;
-          const rot = frame * (3.5 + (idx % 4) * 1.5) + idx * 42;
-          const sc = 0.65 + (idx % 3) * 0.28;
-          return (
-            <g key={idx} transform={`translate(${x}, ${y}) rotate(${rot}) scale(${sc})`}>
-              <path
-                d="M -18 0 Q 0 -14 20 0 Q 0 14 -18 0 Z"
-                fill={idx % 2 === 0 ? main : alt}
-                stroke={OUTLINE}
-                strokeWidth={2.8}
-                strokeLinejoin="round"
-              />
-            </g>
-          );
-        })}
-      </g>
-    );
-  }
-
-  if (variant === 'spray' || variant === 'rain_mist') {
-    const main = color ?? '#DFF6FF';
-    return (
-      <g opacity={opacity}>
-        {Array.from({length: count}).map((_, idx) => {
-          const x = (idx * 139 + 41) % 1120 - 20;
-          const isMist = variant === 'rain_mist';
-          const y = isMist
-            ? ((frame * (18 + (idx % 4) * 6) + idx * 167) % 2060) - 70
-            : 1320 + ((idx * 89) % 520) - ((frame * (6 + (idx % 3) * 3) + idx * 47) % 260);
-          const r = isMist ? 4 + (idx % 3) * 2 : 5 + (idx % 4) * 2.5;
-          const driftX = x + Math.sin(frame * 0.12 + idx) * (isMist ? 10 : 18);
-          return (
-            <circle
-              key={idx}
-              cx={driftX}
-              cy={y}
-              r={r}
-              fill={main}
-              opacity={0.35 + (idx % 4) * 0.12}
-            />
-          );
-        })}
-      </g>
-    );
-  }
-
-  if (variant === 'fireflies') {
-    const main = color ?? '#FFE66D';
-    return (
-      <g opacity={opacity}>
-        {Array.from({length: count}).map((_, idx) => {
-          const fx = 90 + ((idx * 131 + 27) % 900) + Math.sin(frame * 0.09 + idx * 1.4) * 34;
-          const fy = 680 + ((idx * 157 + 53) % 1020) + Math.cos(frame * 0.07 + idx * 1.1) * 26;
-          const pulse = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(frame * 0.24 + idx * 1.9));
-          return (
-            <g key={idx} opacity={pulse}>
-              <circle cx={fx} cy={fy} r={16 + (idx % 2) * 5} fill={main} opacity={0.32} />
-              <circle cx={fx} cy={fy} r={5} fill="#FFFBE0" />
-            </g>
-          );
-        })}
-      </g>
-    );
-  }
-
-  // Default: light_motes
-  const moteColor = color ?? '#FFF7C2';
-  return (
-    <g opacity={opacity}>
-      {Array.from({length: count}).map((_, idx) => {
-        const baseX = (idx * 149 + 71) % 1080;
-        const speed = 1.8 + (idx % 4) * 0.9;
-        const y = 1880 - ((frame * speed + idx * 163) % 1840);
-        const x = baseX + Math.sin(frame * 0.06 + idx * 1.8) * 28;
-        const r = 4 + (idx % 4) * 2.5;
-        const twinkle = 0.28 + 0.45 * (0.5 + 0.5 * Math.sin(frame * 0.16 + idx));
-        return (
-          <circle
-            key={idx}
-            cx={x}
-            cy={y}
-            r={r}
-            fill={moteColor}
-            opacity={twinkle}
-          />
-        );
-      })}
-    </g>
-  );
-};
-
+}> = ({frame, count = 20, color = '#FDE68A'}) => (
+  <g opacity={0.45}>
+    {Array.from({length: count}).map((_, idx) => {
+      const x = ((idx * 151 + 40 + Math.sin(frame * 0.02 + idx) * 28) % 1040) + 20;
+      const y = 180 + ((idx * 89 + frame * (0.4 + (idx % 3) * 0.25)) % 980);
+      const r = 2.5 + (idx % 3) * 2;
+      return <circle key={idx} cx={x} cy={y} r={r} fill={color} opacity={0.35 + (idx % 4) * 0.14} />;
+    })}
+  </g>
+);

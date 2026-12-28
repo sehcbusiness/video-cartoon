@@ -1,8 +1,8 @@
 export type BadgeColor = 'yellow' | 'blue' | 'red' | 'emerald';
 
-export type HighlightColor = 'yellow' | 'blue';
+export type HighlightColor = 'yellow' | 'blue' | 'red' | 'emerald';
 
-export type CameraMood = 'calm' | 'tension' | 'impact' | 'triumph';
+export type CameraMood = 'calm' | 'tension' | 'impact' | 'triumph' | 'noir' | 'loop';
 
 export interface CameraPreset {
   zoomFrom: number;
@@ -14,25 +14,32 @@ export interface CameraPreset {
 }
 
 export type SceneType =
-  | 'storm_fall'
-  | 'plane_lightning'
-  | 'spinning_cabin'
-  | 'abyss_descent'
-  | 'treetop_impact'
-  | 'jungle_wakeup'
-  | 'one_sandal'
-  | 'father_flashback'
-  | 'stream_walk'
-  | 'caiman_river'
-  | 'night_storm_jungle'
-  | 'canoe_hut'
-  | 'fishermen_rescue'
-  | 'finale_survivor';
+  | 'airport_clock'
+  | 'phone_call'
+  | 'vault_blueprint'
+  | 'crew_planning'
+  | 'inside_man'
+  | 'cargo_truck'
+  | 'masked_breach'
+  | 'vault_doors'
+  | 'guards_tied'
+  | 'cash_stacks'
+  | 'silent_escape'
+  | 'morning_alarm'
+  | 'evidence_board'
+  | 'luxury_cars'
+  | 'reckless_spending'
+  | 'fbi_surveillance'
+  | 'domino_fall'
+  | 'golden_handcuffs'
+  | 'vanished_cash'
+  | 'loop_bridge';
 
 export interface SfxCue {
   file: string;
   offsetSec?: number;
   volume?: number;
+  event?: string;
 }
 
 export interface ResolvedSfxCue {
@@ -40,13 +47,7 @@ export interface ResolvedSfxCue {
   startSec: number;
   volume: number;
   sceneId: string;
-}
-
-export interface BackgroundMusicConfig {
-  src: string;
-  enabled: boolean;
-  volume: number;
-  loop?: boolean;
+  event?: string;
 }
 
 export interface SceneTiming {
@@ -56,6 +57,7 @@ export interface SceneTiming {
   badge: string;
   badgeColor: BadgeColor;
   highlightColor: HighlightColor;
+  chapter?: string;
   camera: CameraPreset;
   cameraMood?: CameraMood;
   sfx?: SfxCue[];
@@ -78,8 +80,8 @@ export interface TimingData {
   rate: string;
   audioFile: string;
   hasAudio: boolean;
-  backgroundMusic?: BackgroundMusicConfig;
-  sfx?: ResolvedSfxCue[];
+  loopSeamless?: boolean;
+  sfx: ResolvedSfxCue[];
   fps: number;
   width: number;
   height: number;
